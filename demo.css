@@ -44,6 +44,12 @@ button { font: inherit; letter-spacing: inherit; color: inherit; background: non
 
 /* Header */
 .top { display: flex; align-items: center; gap: .5rem; height: 7.375rem; padding-inline: 2rem; }
+/* The page header sticks. The empty space above the logo scrolls away first, and the same amount is cut off
+   below, so it stays drawn as designed at the top of the page and is only 4.75rem tall once it sticks. */
+.site > .top { position: sticky; top: -1.3125rem; z-index: 5; background: var(--cream); clip-path: inset(0 0 1.3125rem); }
+.site > .top::after { content: ''; position: absolute; inset: auto 0 1.3125rem; height: 1px; background: var(--hair); opacity: 0; transition: opacity .15s; }
+.site > .top.stuck::after { opacity: 1; }
+html { scroll-padding-top: 4.75rem; }
 .logo { margin-right: auto; border-radius: .25rem; }
 .logo img { width: 7.25rem; height: auto; }
 .round { flex: none; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: var(--blush); color: var(--brick); }
@@ -233,7 +239,7 @@ textarea.box { height: 9rem; padding-block: 1rem; line-height: 1.5625rem; resize
 .nav:focus-visible { box-shadow: none; }
 .nav::backdrop { background: var(--cream); }
 @keyframes nav { from { opacity: 0; transform: translateY(-.75rem); } }
-.nav .top { flex: none; }
+.nav .top { flex: none; margin-top: var(--up, 0); } /* lines up with the page header, also when that is stuck */
 .go { display: grid; justify-items: center; gap: clamp(1rem, 5vh, 3rem); margin-block: auto; }
 .go nav { display: grid; justify-items: center; gap: clamp(.5rem, 3.4vh, 2rem); }
 .go nav a { border-radius: .5rem; font-weight: 600; font-size: 2rem; line-height: 2.5rem; letter-spacing: 0; color: var(--brick); }

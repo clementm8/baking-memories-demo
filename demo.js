@@ -124,11 +124,16 @@
     now = name;
   };
 
+  const bar = $('.site > .top');
+  const stick = () => bar.classList.toggle('stuck', bar.offsetTop > 0);
+  addEventListener('scroll', stick, { passive: true });
+
   let closing;
   const lock = on => { document.documentElement.style.overflow = on ? 'hidden' : ''; };
   const openNav = () => {
     clearTimeout(closing);
     nav.classList.remove('closing');
+    nav.style.setProperty('--up', `${Math.min(0, bar.getBoundingClientRect().top)}px`);
     lock(true);
     if (!nav.open) nav.showModal();
     nav.focus({ preventScroll: true }); // the menu itself, so no outline shows around the × on phones

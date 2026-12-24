@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<title>Baking Memories demo</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FEFBF5">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,400..700&family=Kalam:wght@700&display=swap">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body>
+
+<!-- Icons, copied from the Figma components -->
+<svg class="defs" aria-hidden="true">
+  <symbol id="i-phone" viewBox="0 0 44 44"><path d="M16.1667 14.5H18.6667L20.3333 18.6667L18.25 19.9167C18.7109 21.0396 19.3902 22.0599 20.2485 22.9182C21.1068 23.7765 22.127 24.4558 23.25 24.9167L24.5 22.8333L28.6667 24.5V27C28.6667 27.442 28.4911 27.866 28.1785 28.1785C27.866 28.4911 27.442 28.6667 27 28.6667C23.7494 28.4691 20.6835 27.0887 18.3807 24.786C16.0779 22.4832 14.6975 19.4173 14.5 16.1667C14.5 15.7246 14.6756 15.3007 14.9882 14.9882C15.3007 14.6756 15.7246 14.5 16.1667 14.5Z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 44 44"><path d="M16.1667 16.167H27.8333C28.7538 16.167 29.5 16.9132 29.5 17.8337V26.167C29.5 27.0875 28.7538 27.8337 27.8333 27.8337H16.1667C15.2462 27.8337 14.5 27.0875 14.5 26.167V17.8337C14.5 16.9132 15.2462 16.167 16.1667 16.167Z"/><path d="M14.5 17.833L22 22.833L29.5 17.833"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 44 44"><path stroke-width="2.25" d="M28.875 22H15.125M20.625 27.5L15.125 22L20.625 16.5"/></symbol>
+  <symbol id="i-next" viewBox="0 0 44 44"><path stroke-width="2.25" d="M15.125 22H28.875M23.375 16.5L28.875 22L23.375 27.5"/></symbol>
+  <symbol id="i-down" viewBox="0 0 32 32"><path stroke-width="2" d="M16 11V21M20 17L16 21L12 17"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path stroke-width="2" d="M6 9.5L12 15.5L18 9.5"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><path stroke-width="2" d="M5 4H19C20.1046 4 21 4.89543 21 6V20C21 21.1046 20.1046 22 19 22H5C3.89543 22 3 21.1046 3 20V6C3 4.89543 3.89543 4 5 4ZM16 2V6M8 2V6M3 10H21"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 44 44"><path stroke-width="2.08333" d="M22 16.167V27.8337M16.166 22H27.8327"/></symbol>
+  <symbol id="i-x" viewBox="0 0 44 44"><path stroke-width="2" d="M17 17L27 27M27 17L17 27"/></symbol>
+  <symbol id="i-check" viewBox="0 0 20 20"><path stroke-width="2.08333" d="M16.6654 5L7.4987 14.1667L3.33203 10"/></symbol>
+  <symbol id="i-info" viewBox="0 0 20 20"><path d="M17.5 10C17.5 14.1421 14.1421 17.5 10 17.5C5.85786 17.5 2.5 14.1421 2.5 10C2.5 5.85786 5.85786 2.5 10 2.5C14.1421 2.5 17.5 5.85786 17.5 10ZM10 9.16699V13.3337M10 6.66699H10.0083"/></symbol>
+  <symbol id="i-instagram" viewBox="0 0 48 48"><path d="M20.6667 16.5H27.3333C29.6345 16.5 31.5 18.3655 31.5 20.6667V27.3333C31.5 29.6345 29.6345 31.5 27.3333 31.5H20.6667C18.3655 31.5 16.5 29.6345 16.5 27.3333V20.6667C16.5 18.3655 18.3655 16.5 20.6667 16.5Z"/><path d="M27.3327 24.0003C27.3327 25.8413 25.8403 27.3337 23.9993 27.3337C22.1584 27.3337 20.666 25.8413 20.666 24.0003C20.666 22.1594 22.1584 20.667 23.9993 20.667C25.8403 20.667 27.3327 22.1594 27.3327 24.0003Z"/><path d="M29.084 19.417C29.084 19.6931 28.8601 19.917 28.584 19.917C28.3078 19.917 28.084 19.6931 28.084 19.417C28.084 19.1408 28.3078 18.917 28.584 18.917C28.8601 18.917 29.084 19.1408 29.084 19.417Z"/></symbol>
+  <symbol id="i-facebook" viewBox="0 0 48 48"><path d="M25.6673 20.6663H28.1673V17.333H25.6673C24.7833 17.333 23.9354 17.6842 23.3103 18.3093C22.6852 18.9344 22.334 19.7823 22.334 20.6663V23.1663H19.834V26.4997H22.334V31.4997H25.6673V26.4997H28.1673L29.0007 23.1663H25.6673V21.083C25.6673 20.9725 25.7112 20.8665 25.7894 20.7884C25.8675 20.7102 25.9735 20.6663 26.084 20.6663H25.6673Z"/></symbol>
+  <symbol id="i-tiktok" viewBox="0 0 48 48"><path d="M25.6673 16.5V26.0833C25.6673 26.6602 25.4963 27.2241 25.1758 27.7037C24.8553 28.1834 24.3998 28.5572 23.8668 28.778C23.3339 28.9987 22.7474 29.0565 22.1816 28.944C21.6159 28.8314 21.0962 28.5536 20.6883 28.1457C20.2804 27.7378 20.0026 27.2181 19.89 26.6523C19.7775 26.0866 19.8352 25.5001 20.056 24.9672C20.2768 24.4342 20.6506 23.9787 21.1302 23.6582C21.6099 23.3377 22.1738 23.1667 22.7507 23.1667"/><path d="M25.666 16.5C26.0827 19 27.7493 20.6667 30.2493 20.6667"/></symbol>
+</svg>
+
+<div class="site">
+  <header class="top">
+    <a class="logo" href="#home" aria-label="Baking Memories, home"><img src="img/wordmark.svg" width="116" height="55" alt=""></a>
+    <a class="round" href="tel:+15879265935" aria-label="Call (587) 926-5935"><svg class="i"><use href="#i-phone"/></svg></a>
+    <button class="burger" id="open-nav" aria-label="Open the menu" aria-haspopup="dialog"><span></span><span></span><span></span></button>
+  </header>
+
+  <main class="page" data-page="home">
+    <section class="hero">
+      <img class="badge" src="img/badge.svg" width="190" height="135" alt="Baking Memories, custom baking, est 1994">
+      <h1 class="long">Homemade Baking<br>in Edmonton</h1>
+      <p>Submit an order form online.<br>Pay and pick up in North Edmonton.</p>
+      <div class="pair"><a class="btn main" href="#custom-order">Start an order</a><a class="btn line" href="#menu">See the menu</a></div>
+      <div class="car" data-car="hero"></div>
+    </section>
+
+    <section class="hello">
+      <h2>HI! I’m Jenn</h2>
+      <img class="wide" src="img/home-jenn.webp" width="379" height="298" loading="lazy" alt="Jenn in the kitchen, holding two big bags of dough">
+      <div class="story">
+        <p>I’ve been baking since I was little and now I run this business out of my kitchen.</p>
+        <p>Every order is baked with love. If you’re looking for custom baking for birthday parties, weddings, or even Christmas events, you’re at the right place.</p>
+      </div>
+      <a class="btn line" href="#about-me">Read my story</a>
+    </section>
+
+    <section class="picks">
+      <h2>Menu</h2>
+      <ul class="items" data-items="home"></ul>
+      <a class="btn line" href="#menu">See the full menu</a>
+    </section>
+
+    <section class="reviews" data-part="reviews"></section>
+    <section class="faq" data-part="faq"></section>
+  </main>
+
+  <main class="page" data-page="menu" hidden>
+    <section class="menu">
+      <h1>Menu</h1>
+      <ul class="items" data-items="menu"></ul>
+      <div class="custom-link"><h2>Want something custom?</h2><a class="btn line" href="#custom-order">Start a custom order</a></div>
+    </section>
+
+    <section class="ask-form" data-form="order" data-spot="order-form">
+      <div class="ask">
+        <h2>Place your order</h2>
+        <form class="card form" novalidate>
+          <div class="set" role="group" aria-labelledby="set-1">
+            <p class="legend" id="set-1">Your order</p>
+            <div class="rows" id="rows"></div>
+            <button class="add" id="add-item" type="button"><span class="round"><svg class="i"><use href="#i-plus"/></svg></span>Add another item</button>
+            <div class="field"><label for="pickup-date">Pickup date</label><div class="box date"><span>Choose a date</span><svg class="i"><use href="#i-calendar"/></svg><input id="pickup-date" type="date"></div></div>
+            <div class="field"><label for="order-notes">Notes <small>(optional)</small></label><input class="box" id="order-notes" placeholder="For example, with pecans"></div>
+          </div>
+          <div class="set" role="group" aria-labelledby="set-2">
+            <p class="legend" id="set-2">About you</p>
+            <div class="field"><label for="order-name">Full name</label><input class="box" id="order-name" placeholder="First and last name" autocomplete="name"></div>
+            <div class="field"><label for="order-phone">Phone number</label><input class="box" id="order-phone" type="tel" placeholder="For example, (780) 555-0123" autocomplete="tel"></div>
+            <div class="field"><label for="order-email">Email</label><input class="box" id="order-email" type="email" placeholder="name@example.com" autocomplete="email"></div>
+            <div class="field"><label for="order-allergies">Allergies <small>(optional)</small></label><input class="box" id="order-allergies" placeholder="For example, nuts or gluten"></div>
+          </div>
+          <div class="finish"><button class="btn main send">Send my order</button><p>Submitting this form does not guarantee availability or pricing. Your order is only confirmed once availability is approved and payment is completed.</p></div>
+        </form>
+      </div>
+      <div class="done" hidden>
+        <div class="card sent" tabindex="-1">
+          <span class="tick"><svg class="i"><use href="#i-check"/></svg></span>
+          <h2>Thank you!</h2>
+          <p class="got">I have your order. I’ll review it and get back to you with availability.</p>
+          <p class="call">Any questions before then? Call me at <span>(587) 926-5935.</span></p>
+        </div>
+        <p class="demo">This is a demo, so nothing was sent.</p>
+      </div>
+    </section>
+  </main>
+
+  <main class="page" data-page="custom-order" hidden>
+    <section class="custom">
+      <div class="intro">
+        <h1>Custom Order</h1>
+        <p>All designs are done by me, by hand. No&nbsp;design is too complicated. Let me know what you have in mind and I’ll bring it to life!</p>
+        <div class="pair"><a class="btn main" href="#custom-form">Start an order</a></div>
+      </div>
+      <div class="work" data-spot="my-work">
+        <h2>My Work</h2>
+        <div class="gallery"><h3>Cakes</h3><div class="car" data-car="cakes"></div></div>
+        <div class="gallery"><h3>Cookies</h3><div class="car" data-car="cookies"></div></div>
+        <div class="gallery"><h3>More Baking</h3><div class="car" data-car="more"></div></div>
+      </div>
+    </section>
+
+    <section class="ask-form" data-form="custom" data-spot="custom-form">
+      <div class="ask">
+        <div class="intro"><h2>Start an order</h2><p>For custom cakes, cookies, and more. Please fill out the form with as many details as possible: theme, colours, date, and any inspiration you’d like to share.</p></div>
+        <form class="card form" novalidate>
+          <div class="set" role="group" aria-labelledby="set-3">
+            <p class="legend" id="set-3">About you</p>
+            <div class="field"><label for="custom-name">Full name</label><input class="box" id="custom-name" placeholder="First and last name" autocomplete="name"></div>
+            <div class="field"><label for="custom-phone">Phone number</label><input class="box" id="custom-phone" type="tel" placeholder="For example, (780) 555-0123" autocomplete="tel"></div>
+            <div class="field"><label for="custom-email">Email</label><input class="box" id="custom-email" type="email" placeholder="name@example.com" autocomplete="email"></div>
+          </div>
+          <div class="set" role="group" aria-labelledby="set-4">
+            <p class="legend" id="set-4">Your event</p>
+            <div class="field"><label for="event-date">Event date</label><div class="box date"><span>Choose a date</span><svg class="i"><use href="#i-calendar"/></svg><input id="event-date" type="date"></div></div>
+            <div class="field types" role="radiogroup" aria-labelledby="types-label"><span class="label" id="types-label">Event type</span><div class="pills" id="types"></div></div>
+            <div class="field"><label for="custom-quantity">Quantity <small>(optional)</small></label><input class="box" id="custom-quantity" placeholder="For example, 2 dozen"></div>
+          </div>
+          <div class="set" role="group" aria-labelledby="set-5">
+            <p class="legend" id="set-5">Your idea</p>
+            <div class="field"><label for="custom-idea">Theme and description</label><textarea class="box" id="custom-idea" placeholder="Theme, colours, size, and anything else you have in mind"></textarea></div>
+            <div class="field"><label for="custom-photos">Inspiration photos <small>(optional)</small></label><div class="photos" id="photos"><label class="drop" for="custom-photos"><span class="round"><svg class="i"><use href="#i-plus"/></svg></span><b>Add photos</b></label></div><input class="file" id="custom-photos" type="file" accept="image/*" multiple></div>
+            <div class="field"><label for="custom-allergies">Allergies <small>(optional)</small></label><input class="box" id="custom-allergies" placeholder="For example, nuts or gluten"></div>
+          </div>
+          <div class="finish"><button class="btn main send">Send my request</button><p>Submitting this form does not guarantee availability or pricing. Your order is only confirmed once availability is approved and payment is completed.</p></div>
+        </form>
+      </div>
+      <div class="done" hidden>
+        <div class="card sent" tabindex="-1">
+          <span class="tick"><svg class="i"><use href="#i-check"/></svg></span>
+          <h2>Thank you!</h2>
+          <p class="got">I have your request. I’ll review it and get back to you with availability and a custom quote.</p>
+          <p class="call">Any questions before then? Call me at <span>(587) 926-5935.</span></p>
+        </div>
+        <p class="demo">This is a demo, so nothing was sent.</p>
+      </div>
+    </section>
+
+    <section class="reviews" data-part="reviews"></section>
+    <section class="faq" data-part="faq"></section>
+  </main>
+
+  <main class="page" data-page="about-me" hidden>
+    <section class="about">
+      <h1>About Me</h1>
+      <div class="car one" data-car="about"></div>
+      <div class="story">
+        <p>I’ve been baking since I was little, and that lifelong love is what inspired me to create <strong>Baking Memories</strong>.</p>
+        <p>Some of my favourite moments have come from the cakes I’ve created for my daughters and nephew on their birthdays. Those early family traditions are really where Baking Memories began.</p>
+        <p>My girls have grown up watching me bake, and now we make time for our own baking days together. It’s something special we share, and I love that those moments continue to shape our family traditions.</p>
+        <p>Over the years, many customers have even joined me in the kitchen for a baking day. They enjoy it because it’s a fun way to learn, connect, bake, and share memories.</p>
+      </div>
+      <div class="pair"><a class="btn main" href="#custom-order">Start an order</a><a class="btn line" href="#my-work">See my work</a></div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <img src="img/badge-cream.svg" width="190" height="135" alt="Baking Memories, custom baking, est 1994">
+    <div class="contact">
+      <div class="social" data-social></div>
+      <a href="mailto:bakingmemories1994@gmail.com"><span class="round"><svg class="i"><use href="#i-mail"/></svg></span>bakingmemories1994@gmail.com</a>
+      <a href="tel:+15879265935"><span class="round"><svg class="i"><use href="#i-phone"/></svg></span>(587) 926-5935</a>
+    </div>
+    <hr>
+    <div class="legal">
+      <p class="note"><svg class="i"><use href="#i-info"/></svg>Ask about allergies when you order.</p>
+      <p>© 2026 Baking Memories · Edmonton, AB</p>
+    </div>
+  </footer>
+</div>
+
+<dialog class="nav" id="nav" aria-label="Menu" tabindex="-1">
+  <div class="top">
+    <a class="logo" href="#home" aria-label="Baking Memories, home"><img src="img/wordmark.svg" width="116" height="55" alt=""></a>
+    <a class="round" href="tel:+15879265935" aria-label="Call (587) 926-5935"><svg class="i"><use href="#i-phone"/></svg></a>
+    <button class="burger open" id="close-nav" aria-label="Close the menu"><span></span><span></span></button>
+  </div>
+  <div class="go">
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#menu">Menu</a>
+      <a href="#custom-order">Custom Order</a>
+      <a href="#about-me">About Me</a>
+    </nav>
+    <a class="btn main" href="#custom-order">Start an order</a>
+  </div>
+  <div class="contact">
+    <a href="tel:+15879265935"><span class="round"><svg class="i"><use href="#i-phone"/></svg></span>(587) 926-5935</a>
+    <a href="mailto:bakingmemories1994@gmail.com"><span class="round"><svg class="i"><use href="#i-mail"/></svg></span>bakingmemories1994@gmail.com</a>
+  </div>
+</dialog>
+
+<script src="demo.js"></script>
+</body>
+</html>

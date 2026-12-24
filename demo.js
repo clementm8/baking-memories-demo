@@ -1,0 +1,235 @@
+{
+  const $ = (q, root = document) => root.querySelector(q);
+  const $$ = (q, root = document) => [...root.querySelectorAll(q)];
+  const icon = name => `<svg class="i"><use href="#i-${name}"/></svg>`;
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* ---------- Content that shows in more than one place ---------- */
+
+  const items = [
+    { id: 'gift-boxes', name: 'Gift Boxes', home: true, price: '$22 per dozen', note: 'Save $4 on the 3 dozen box', alt: 'Open gift box of assorted Christmas baking', text: 'Each dozen has 2 each of shortbread, thumbprints, crescents, butter tarts, and sugar cookies, plus 1 Nanaimo bar and 1 Turtle square. Tissue and a gift tag included.' },
+    { id: 'christmas-party-platter', name: 'Christmas Party Platter', home: true, price: '$70', note: '3 dozen', alt: 'Wrapped platter of Christmas treats with a red ribbon', text: 'Three dozen assorted Christmas treats on one platter.' },
+    { id: 'christmas-classics', name: 'Christmas Classics', price: '$12 a dozen', note: '$11 a dozen when you order 3 or more', alt: 'Rows of shortbread, thumbprints and almond crescents', text: 'Whipped shortbread, thumbprints, and almond crescents.' },
+    { id: 'butter-tarts', name: 'Butter Tarts', price: '$14 a dozen', note: '$13 a dozen when you order 3 or more', alt: 'Racks of butter tarts', text: 'With raisins, pecans, both, or plain.' },
+    { id: 'nanaimo-bars-and-turtle-squares', name: 'Nanaimo Bars and Turtle Squares', price: '$12 a dozen', note: '$11 a dozen when you order 3 or more', alt: 'A Nanaimo bar held up close', text: 'Gluten friendly Turtle squares available.' },
+    { id: 'decorated-sugar-cookies', name: 'Decorated Sugar Cookies', price: '$36 a dozen', note: '$34 a dozen when you order 3 or more', alt: 'Christmas sugar cookies decorated by hand', text: 'Decorated by hand. Gluten friendly available.' },
+    { id: 'cookie-decorating-kit', name: 'Cookie Decorating Kit', home: true, price: '$30', note: '12 cookies', alt: 'Bags of coloured icing on a counter', text: '12 plain cookies to decorate, with 3 bags of icing and sprinkles. Gluten friendly available.' }
+  ];
+
+  /* [question, then one entry per paragraph of the answer] */
+  const questions = [
+    ['Do you accommodate allergies or dietary restrictions?', 'Yes! Just let me know about any allergies or things you do not like when you order, and I will swap them out for you. I also offer gluten friendly sugar cookies.'],
+    ['Is every order made fresh to order?', 'Yes, everything is baked fresh in my kitchen.', 'At Christmas I bake ahead and freeze for up to two weeks, and freezing is part of the process. Cakes, cupcakes, and cookies decorate better, and the icing sets better, when they have been chilled first.'],
+    ['Do you sell cake stands?', 'No, I do not sell cake stands. Every cake comes on a cake board, ready to serve.'],
+    ['Can I send inspiration photos for my cake?', 'Yes, please do! Inspiration photos are welcome, and they help me create exactly what you are picturing. Send them with your order.'],
+    ['Do you offer delivery, or is it pickup only?', 'Pickup in Edmonton is preferred, especially for Christmas baking.', 'Delivery is available at a cost for custom orders, and can be negotiated in certain circumstances. I also make one delivery trip to Calgary at Christmas.']
+  ];
+
+  /* [photo, description, label shown on the photo]. The second photo starts in the middle, as in the design. */
+  const spider = ['spider-cake', 'Spider-Man cake in red and blue'];
+  const galleries = {
+    hero: [['wedding-cake', 'Two-tier wedding cake with roses', 'Wedding cake'], ['jersey-cookie', 'Sugar cookie iced as a hockey jersey', 'Decorated sugar cookie'], [...spider, 'Birthday cake']],
+    cakes: [['cake-1', 'Round robot cake in white and orange'], spider, ['cake-3', 'Two-tier wedding cake with roses']],
+    cookies: [['cookies-1', 'Christmas sweater cookies'], ['cookies-2', 'Snow globe cookies'], ['cookies-3', 'Christmas tree cookies']],
+    more: [['more-1', 'Pan of cinnamon buns'], ['more-2', 'Racks of butter tarts'], ['more-3', 'Cinnamon buns packed to go']],
+    about: [['about-jenn', 'Jenn in the kitchen, holding two big bags of dough'], ['about-mom', 'Jenn and her mom with boxes of baking', 'Christmas Market 2026, with my mom']]
+  };
+
+  const social = [
+    ['instagram', 'Instagram', 'https://www.instagram.com/bakingmemories1994'],
+    ['facebook', 'Facebook', 'https://www.facebook.com/bakingmemories1994'],
+    ['tiktok', 'TikTok'] // The address on the current site is broken, so this one has no link yet.
+  ];
+
+  for (const ul of $$('[data-items]')) ul.innerHTML = items.filter(i => ul.dataset.items === 'menu' || i.home).map(i => `
+    <li class="card item">
+      <img src="img/item-${i.id}.webp" width="377" height="284" loading="lazy" alt="${i.alt}">
+      <div class="text"><h3>${i.name}</h3><p>${i.text}</p></div>
+      <div class="buy"><div><strong>${i.price}</strong><small>${i.note}</small></div><a class="btn line" href="#order-form" data-item="${i.name}" aria-label="Order ${i.name}">Order</a></div>
+    </li>`).join('');
+
+  const review = (quote, name, what) => `<blockquote>${quote}</blockquote><cite>${name}</cite><small>${what}</small>`;
+  for (const box of $$('[data-part=reviews]')) box.innerHTML = `
+    <h2>Reviews</h2>
+    <div class="quotes">
+      <div class="card big"><img src="img/review-cake.webp" width="162" height="300" loading="lazy" alt="Four-tier wedding cake in sunset colours"><div>${review('“Jenn went above and beyond my expectations. She made a masterpiece that was beautiful and absolutely delicious!”', 'Michelle', 'Wedding cake')}</div></div>
+      <div class="card">${review('“She made the most beautiful specialty cookies for my daughter’s wedding and baby shower, and they were absolutely perfect for both occasions!”', 'Michelle', 'Wedding and baby shower cookies')}</div>
+      <div class="card">${review('“Christmas morning wouldn’t be the same without her cinnamon buns. They’ve become a tradition in our family that we look forward to every year.”', 'Patti', 'Cinnamon buns')}</div>
+    </div>
+    <p class="stars"><img src="img/stars.svg" width="126" height="22" alt="">5.0 on Google</p>
+    <a class="btn line" href="https://share.google/gN1J8Z1OR7b7aXRw3" target="_blank" rel="noopener">See my reviews on Google</a>`;
+
+  for (const box of $$('[data-part=faq]')) box.innerHTML = `<h2>Questions?</h2><ul>${questions.map(([q, ...answer]) => `
+    <li class="card"><button type="button" aria-expanded="false">${q}<span class="round">${icon('down')}</span></button><div class="answer"><div>${answer.map(p => `<p>${p}</p>`).join('')}</div></div></li>`).join('')}</ul>`;
+
+  for (const box of $$('[data-social]')) box.innerHTML = social.map(([id, name, url]) => url ? `<a href="${url}" target="_blank" rel="noopener" aria-label="${name}">${icon(id)}</a>` : `<span role="img" aria-label="${name}">${icon(id)}</span>`).join('');
+
+  document.addEventListener('click', e => {
+    const b = e.target.closest('.faq button');
+    if (b) b.setAttribute('aria-expanded', b.getAttribute('aria-expanded') !== 'true');
+  });
+
+  /* ---------- Carousels ---------- */
+
+  const carousels = $$('[data-car]').map(car => {
+    const name = car.dataset.car, list = galleries[name], n = list.length, start = name === 'about' ? 0 : 1;
+    // Five copies of the photos in a row, so there is always one on each side. It jumps back to the middle copy at rest.
+    const one = copy => list.map(([src, alt, label]) => `<figure${copy === 2 ? '' : ' aria-hidden="true"'}><img src="img/${src}.webp" width="264" height="300" ${name === 'hero' ? '' : 'loading="lazy" '}decoding="sync" alt="${copy === 2 ? alt : ''}">${label ? `<figcaption>${label}</figcaption>` : ''}</figure>`).join('');
+    car.innerHTML = `<div class="track" tabindex="0" role="group" aria-label="Photos">${[0, 1, 2, 3, 4].map(one).join('')}</div>
+      <div class="arrows"><button class="round" type="button" aria-label="Previous photo">${icon('prev')}</button><button class="round" type="button" aria-label="Next photo">${icon('next')}</button></div>`;
+
+    const track = $('.track', car), slides = [...track.children];
+    let pitch = 0, target = null, held = false, timer;
+    const at = () => Math.round(track.scrollLeft / pitch);
+    const paint = () => { const x = track.scrollLeft / pitch; slides.forEach((s, i) => s.style.setProperty('--d', Math.min(1, Math.abs(i - x)).toFixed(3))); };
+    const place = i => { track.scrollLeft = i * pitch; paint(); };
+    const rest = () => { if (held || !pitch) return; target = null; const i = at(), home = 2 * n + i % n; if (i !== home) place(home); };
+    const wait = () => { clearTimeout(timer); timer = setTimeout(rest, 160); };
+    const go = by => { target = Math.max(0, Math.min(slides.length - 1, (target ?? at()) + by)); track.scrollTo({ left: target * pitch, behavior: still.matches ? 'auto' : 'smooth' }); };
+
+    track.addEventListener('scroll', () => { if (pitch) { paint(); wait(); } }, { passive: true });
+    track.addEventListener('touchstart', () => { held = true; target = null; }, { passive: true });
+    for (const end of ['touchend', 'touchcancel']) track.addEventListener(end, e => { held = e.touches.length > 0; wait(); }, { passive: true });
+    track.addEventListener('keydown', e => { const by = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (by) { e.preventDefault(); go(by); } });
+    const [prev, next] = $$('.arrows button', car);
+    prev.addEventListener('click', () => go(-1));
+    next.addEventListener('click', () => go(1));
+
+    // Measures again whenever the page is shown or the phone is turned, and stays on the same photo.
+    const centre = s => { const r = s.getBoundingClientRect(); return r.left + r.width / 2; };
+    const measure = () => { const was = pitch, i = was ? at() : 2 * n + start; pitch = centre(slides[1]) - centre(slides[0]); if (pitch && Math.abs(pitch - was) > .01) place(i); };
+    const sizes = new ResizeObserver(measure);
+    sizes.observe(track);
+    return measure;
+  });
+
+  /* ---------- Pages ---------- */
+
+  const pages = $$('[data-page]'), nav = $('#nav');
+  const spots = Object.fromEntries($$('[data-spot]').map(s => [s.dataset.spot, s.closest('[data-page]').dataset.page]));
+  const here = () => { const h = location.hash.slice(1); return spots[h] || pages.some(p => p.dataset.page === h) ? h : 'home'; };
+  const scrolls = new Map();
+  let now = null, clicked = false;
+  history.scrollRestoration = 'manual';
+
+  const show = (name, back) => {
+    const page = spots[name] || name, changed = !pages.some(p => p.dataset.page === page && !p.hidden);
+    if (changed) for (const p of pages) { p.hidden = p.dataset.page !== page; p.classList.toggle('enter', !p.hidden); }
+    if (changed) { carousels.forEach(measure => measure()); $$('[data-form]').forEach(reopen); }
+    for (const a of $$('nav a', nav)) a.hash === '#' + page ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
+    const behavior = changed || back || still.matches ? 'instant' : 'smooth';
+    if (back) scrollTo({ top: scrolls.get(name) || 0, behavior });
+    else if (spots[name]) $(`[data-spot="${name}"]`).scrollIntoView({ behavior });
+    else scrollTo({ top: 0, behavior });
+    now = name;
+  };
+
+  let closing;
+  const lock = on => { document.documentElement.style.overflow = on ? 'hidden' : ''; };
+  const openNav = () => {
+    clearTimeout(closing);
+    nav.classList.remove('closing');
+    lock(true);
+    if (!nav.open) nav.showModal();
+    nav.focus({ preventScroll: true }); // the menu itself, so no outline shows around the × on phones
+    nav.scrollTop = 0;
+  };
+  const closeNav = () => {
+    if (!nav.open) return;
+    clearTimeout(closing);
+    nav.classList.add('closing');
+    closing = setTimeout(() => nav.close(), still.matches ? 0 : 140);
+  };
+  nav.addEventListener('close', () => { nav.classList.remove('closing'); lock(false); });
+  nav.addEventListener('cancel', e => { e.preventDefault(); closeNav(); });
+  $('#open-nav').addEventListener('click', openNav);
+  $('#close-nav').addEventListener('click', closeNav);
+
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    if (a.dataset.item) choose(a.dataset.item);
+    lock(false);
+    closeNav();
+    const name = a.hash.slice(1);
+    if (name === here() && (location.hash || name === 'home')) { e.preventDefault(); show(name); }
+    else clicked = true;
+  });
+  addEventListener('hashchange', () => { scrolls.set(now, scrollY); show(here(), !clicked); clicked = false; });
+
+  /* ---------- Forms: they look and feel real, but nothing is sent ---------- */
+
+  const set = (el, value) => { if (el.value === value) return; el.value = value; for (const type of ['input', 'change']) el.dispatchEvent(new Event(type, { bubbles: true })); };
+
+  const rows = $('#rows'), add = $('#add-item');
+  rows.innerHTML = items.map((_, n) => `
+    <div class="row"${n ? ' hidden' : ''}>
+      <div class="field"><label for="item-${n + 1}">Item</label><div class="box pick"><select id="item-${n + 1}" required><option value="">Choose an item</option>${items.map(i => `<option>${i.name}</option>`).join('')}</select>${icon('chevron')}</div></div>
+      <div class="qty"><div class="field"><label for="quantity-${n + 1}">Quantity</label><input class="box" id="quantity-${n + 1}" placeholder="For example, 2 dozen"></div><button class="round" type="button" aria-label="Remove this item">${icon('x')}</button></div>
+    </div>`).join('');
+  const list = [...rows.children], open = () => list.filter(r => !r.hidden);
+  const values = r => [$('select', r).value, $('input', r).value];
+  const fill = (r, [item, quantity]) => { set($('select', r), item); set($('input', r), quantity); };
+  const tidy = () => { rows.classList.toggle('many', open().length > 1); add.hidden = open().length === list.length; };
+
+  add.addEventListener('click', () => { list.find(r => r.hidden).hidden = false; tidy(); });
+  rows.addEventListener('click', e => {
+    const b = e.target.closest('.qty button');
+    if (!b) return;
+    const all = open(), kept = all.filter(r => r !== b.closest('.row')).map(values);
+    all.forEach((r, i) => { fill(r, kept[i] || ['', '']); r.hidden = i >= Math.max(1, kept.length); });
+    tidy();
+  });
+  // Values put back after an update of the page show their row again.
+  rows.addEventListener('input', e => { const i = list.indexOf(e.target.closest('.row')); if (e.target.value) list.slice(0, i + 1).forEach(r => { r.hidden = false; }); tidy(); });
+
+  // "Order" on a menu item puts that item in the form.
+  function choose(name) {
+    reopen($('[data-form=order]'));
+    if (open().some(r => $('select', r).value === name)) return;
+    const r = open().find(r => !$('select', r).value) || list.find(r => r.hidden);
+    if (r) { r.hidden = false; set($('select', r), name); tidy(); }
+  }
+
+  $('#types').innerHTML = [['Birthday', 'Wedding'], ['Shower', 'Holiday', 'Other']].map(row => `<div>${row.map(t => `<label><input type="radio" name="event-type" id="type-${t.toLowerCase()}" value="${t}">${icon('check')}<span>${t}</span></label>`).join('')}</div>`).join('');
+
+  const drawDate = input => {
+    const [y, m, d] = input.value.split('-').map(Number), box = input.parentNode;
+    box.classList.toggle('filled', !!input.value);
+    $('span', box).textContent = input.value ? new Date(y, m - 1, d).toLocaleDateString('en-CA', { month: 'long', day: 'numeric', year: 'numeric' }) : 'Choose a date';
+  };
+  for (const input of $$('input[type=date]')) for (const type of ['input', 'change']) input.addEventListener(type, () => drawDate(input));
+
+  // Chosen photos only show on this phone. They are not uploaded.
+  const photos = $('#photos'), picker = $('#custom-photos');
+  let shots = [];
+  const drawPhotos = () => {
+    $$('.thumb', photos).forEach(t => t.remove());
+    photos.classList.toggle('has', shots.length > 0);
+    $('.drop', photos).insertAdjacentHTML('beforebegin', shots.map((src, i) => `<div class="thumb"><img src="${src}" alt="Your photo ${i + 1}"><button type="button" data-shot="${i}" aria-label="Remove photo ${i + 1}">${icon('x')}</button></div>`).join(''));
+  };
+  const dropShots = gone => { gone.forEach(URL.revokeObjectURL); shots = shots.filter(s => !gone.includes(s)); drawPhotos(); };
+  picker.addEventListener('change', () => { shots.push(...[...picker.files].map(f => URL.createObjectURL(f))); picker.value = ''; drawPhotos(); });
+  photos.addEventListener('click', e => { const b = e.target.closest('[data-shot]'); if (b) dropShots([shots[b.dataset.shot]]); });
+
+  // A function declaration, because the page code above calls it too.
+  function reopen(box) { $('.ask', box).hidden = false; $('.done', box).hidden = true; }
+
+  for (const box of $$('[data-form]')) $('form', box).addEventListener('submit', e => {
+    e.preventDefault();
+    e.target.reset();
+    if (box.dataset.form === 'order') { list.forEach((r, i) => { r.hidden = i > 0; }); tidy(); } else dropShots([...shots]);
+    $$('input[type=date]', box).forEach(drawDate);
+    $('.ask', box).hidden = true;
+    $('.done', box).hidden = false;
+    $('.sent', box).focus({ preventScroll: true });
+    box.scrollIntoView({ behavior: 'instant' });
+  });
+
+  /* ---------- Start ---------- */
+
+  show(here());
+  for (const p of pages) p.classList.remove('enter');
+  // Fetch the other screens' photos once this one is ready, so they are there when a page opens.
+  addEventListener('load', () => setTimeout(() => $$('img[loading=lazy]').forEach(img => { img.loading = 'eager'; }), 300));
+}

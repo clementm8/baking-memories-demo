@@ -11,8 +11,8 @@
     { id: 'christmas-party-platter', name: 'Christmas Party Platter', home: true, price: '$70 per box', alt: 'Wrapped platter of Christmas treats with a red ribbon', text: 'Three dozen assorted Christmas treats on one platter.' },
     { id: 'christmas-classics', name: 'Christmas Classics', price: '$12 per box', alt: 'Rows of shortbread, thumbprints and almond crescents', text: 'Whipped shortbread, thumbprints, and almond crescents.' },
     { id: 'butter-tarts', name: 'Butter Tarts', price: '$14 per box', alt: 'Trays of butter tarts', text: 'With raisins, pecans, both, or plain.' },
-    { id: 'nanaimo-bars-and-turtle-squares', name: 'Nanaimo Bars and Turtle Squares', price: '$12 per box', note: '1 dozen per box<br>$11 per box when you order 3 or more', alt: 'A Nanaimo bar held up close', text: 'Gluten friendly Turtle squares available.' },
-    { id: 'decorated-sugar-cookies', name: 'Decorated Sugar Cookies', price: '$36 per box', note: '1 dozen per box<br>$34 per box when you order 3 or more', alt: 'Christmas sugar cookies decorated by hand', text: 'Decorated by hand. Gluten friendly available.' },
+    { id: 'nanaimo-bars-and-turtle-squares', name: 'Nanaimo Bars and Turtle Squares', price: '$12 per box', alt: 'A Nanaimo bar held up close', text: 'Gluten friendly Turtle squares available.' },
+    { id: 'decorated-sugar-cookies', name: 'Decorated Sugar Cookies', price: '$36 per box', alt: 'Christmas sugar cookies decorated by hand', text: 'Decorated by hand. Gluten friendly available.' },
     { id: 'cookie-decorating-kit', name: 'Cookie Decorating Kit', home: true, price: '$30 per box', alt: 'Bags of coloured icing on a counter', text: '12 plain cookies to decorate, with 3 bags of icing and sprinkles. Gluten friendly available.' }
   ];
 

@@ -30,7 +30,8 @@
   const galleries = {
     hero: [['wedding-cake', 'Two-tier wedding cake with roses', 'Wedding cakes'], ['jersey-cookie', 'Sugar cookie iced as a hockey jersey', 'Cookies'], [...spider, 'Birthday cakes'],
       ['hero-gift-boxes', 'Open gift box of assorted Christmas baking', 'Gift boxes'], ['hero-cupcakes', 'Cupcakes with white and blue buttercream flowers', 'Cupcakes'],
-      ['hero-butter-tarts', 'Racks of butter tarts', 'Butter tarts'], ['hero-cinnamon-buns', 'Pan of cinnamon buns', 'Cinnamon buns']],
+      ['hero-butter-tarts', 'Trays of butter tarts', 'Butter tarts'], ['hero-party-platters', 'Wrapped platter of baking with a gingerbread house and a red ribbon', 'Party platters'],
+      ['hero-cinnamon-buns', 'Cinnamon bun on a plate with coloured dots', 'Cinnamon buns']],
     cakes: [['cake-1', 'Round robot cake in white and orange'], spider, ['cake-3', 'Two-tier wedding cake with roses']],
     cookies: [['cookies-1', 'Christmas sweater cookies'], ['cookies-2', 'Snow globe cookies'], ['cookies-3', 'Christmas tree cookies']],
     more: [['more-1', 'Pan of cinnamon buns'], ['more-2', 'Racks of butter tarts'], ['more-3', 'Cinnamon buns packed to go']],

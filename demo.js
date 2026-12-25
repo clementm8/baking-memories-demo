@@ -7,13 +7,13 @@
   /* ---------- Content that shows in more than one place ---------- */
 
   const items = [
-    { id: 'gift-boxes', name: 'Gift Boxes', home: true, price: '$22 per dozen', note: 'Save $4 on the 3 dozen box', alt: 'Open gift box of assorted Christmas baking', text: 'Each dozen has 2 each of shortbread, thumbprints, crescents, butter tarts, and sugar cookies, plus 1 Nanaimo bar and 1 Turtle square. Tissue and a gift tag included.' },
-    { id: 'christmas-party-platter', name: 'Christmas Party Platter', home: true, price: '$70', note: '3 dozen', alt: 'Wrapped platter of Christmas treats with a red ribbon', text: 'Three dozen assorted Christmas treats on one platter.' },
-    { id: 'christmas-classics', name: 'Christmas Classics', price: '$12 a dozen', note: '$11 a dozen when you order 3 or more', alt: 'Rows of shortbread, thumbprints and almond crescents', text: 'Whipped shortbread, thumbprints, and almond crescents.' },
-    { id: 'butter-tarts', name: 'Butter Tarts', price: '$14 a dozen', note: '$13 a dozen when you order 3 or more', alt: 'Racks of butter tarts', text: 'With raisins, pecans, both, or plain.' },
-    { id: 'nanaimo-bars-and-turtle-squares', name: 'Nanaimo Bars and Turtle Squares', price: '$12 a dozen', note: '$11 a dozen when you order 3 or more', alt: 'A Nanaimo bar held up close', text: 'Gluten friendly Turtle squares available.' },
-    { id: 'decorated-sugar-cookies', name: 'Decorated Sugar Cookies', price: '$36 a dozen', note: '$34 a dozen when you order 3 or more', alt: 'Christmas sugar cookies decorated by hand', text: 'Decorated by hand. Gluten friendly available.' },
-    { id: 'cookie-decorating-kit', name: 'Cookie Decorating Kit', home: true, price: '$30', note: '12 cookies', alt: 'Bags of coloured icing on a counter', text: '12 plain cookies to decorate, with 3 bags of icing and sprinkles. Gluten friendly available.' }
+    { id: 'gift-boxes', name: 'Gift Boxes', home: true, price: '$22 per box', note: 'Save $4 on the 3 dozen box<br>$62 for 3 boxes', alt: 'Open gift box of assorted Christmas baking', text: 'Each dozen has 2 each of shortbread, thumbprints, crescents, butter tarts, and sugar cookies, plus 1 Nanaimo bar and 1 Turtle square. Tissue and a gift tag included.' },
+    { id: 'christmas-party-platter', name: 'Christmas Party Platter', home: true, price: '$70 per box', alt: 'Wrapped platter of Christmas treats with a red ribbon', text: 'Three dozen assorted Christmas treats on one platter.' },
+    { id: 'christmas-classics', name: 'Christmas Classics', price: '$12 per box', note: '1 dozen per box<br>$11 per box when you order 3 or more', alt: 'Rows of shortbread, thumbprints and almond crescents', text: 'Whipped shortbread, thumbprints, and almond crescents.' },
+    { id: 'butter-tarts', name: 'Butter Tarts', price: '$14 per box', note: '1 dozen per box<br>$13 per box when you order 3 or more', alt: 'Racks of butter tarts', text: 'With raisins, pecans, both, or plain.' },
+    { id: 'nanaimo-bars-and-turtle-squares', name: 'Nanaimo Bars and Turtle Squares', price: '$12 per box', note: '1 dozen per box<br>$11 per box when you order 3 or more', alt: 'A Nanaimo bar held up close', text: 'Gluten friendly Turtle squares available.' },
+    { id: 'decorated-sugar-cookies', name: 'Decorated Sugar Cookies', price: '$36 per box', note: '1 dozen per box<br>$34 per box when you order 3 or more', alt: 'Christmas sugar cookies decorated by hand', text: 'Decorated by hand. Gluten friendly available.' },
+    { id: 'cookie-decorating-kit', name: 'Cookie Decorating Kit', home: true, price: '$30 per box', alt: 'Bags of coloured icing on a counter', text: '12 plain cookies to decorate, with 3 bags of icing and sprinkles. Gluten friendly available.' }
   ];
 
   /* [question, then one entry per paragraph of the answer] */
@@ -48,7 +48,7 @@
     <li class="card item">
       <img src="img/item-${i.id}.webp" width="377" height="284" loading="lazy" alt="${i.alt}">
       <div class="text"><h3>${i.name}</h3><p>${i.text}</p></div>
-      <div class="buy"><div><strong>${i.price}</strong><small>${i.note}</small></div><a class="btn line" href="#order-form" data-item="${i.name}" aria-label="Order ${i.name}">Order</a></div>
+      <div class="buy"><div><strong>${i.price}</strong>${i.note ? `<small>${i.note}</small>` : ''}</div><a class="btn line" href="#order-form" data-item="${i.name}" aria-label="Order ${i.name}">Order</a></div>
     </li>`).join('');
 
   const review = (quote, name, what) => `<blockquote>${quote}</blockquote><cite>${name}</cite><small>${what}</small>`;
@@ -174,7 +174,7 @@
   rows.innerHTML = items.map((_, n) => `
     <div class="row"${n ? ' hidden' : ''}>
       <div class="field"><label for="item-${n + 1}">Item</label><div class="box pick"><select id="item-${n + 1}" required><option value="">Choose an item</option>${items.map(i => `<option>${i.name}</option>`).join('')}</select>${icon('chevron')}</div></div>
-      <div class="qty"><div class="field"><label for="quantity-${n + 1}">Quantity</label><input class="box" id="quantity-${n + 1}" placeholder="For example, 2 dozen"></div><button class="round" type="button" aria-label="Remove this item">${icon('x')}</button></div>
+      <div class="qty"><div class="field"><label for="quantity-${n + 1}">Quantity</label><input class="box" id="quantity-${n + 1}" placeholder="For example, 2 boxes"></div><button class="round" type="button" aria-label="Remove this item">${icon('x')}</button></div>
     </div>`).join('');
   const list = [...rows.children], open = () => list.filter(r => !r.hidden);
   const values = r => [$('select', r).value, $('input', r).value];

@@ -7,7 +7,7 @@
   /* ---------- Content that shows in more than one place ---------- */
 
   const items = [
-    { id: 'gift-boxes', name: 'Gift Boxes', home: true, price: '$22 per box', note: 'Save $4 on the 3 dozen box<br>$62 for 3 boxes', alt: 'Open gift box of assorted Christmas baking', text: 'Each dozen has 2 each of shortbread, thumbprints, crescents, butter tarts, and sugar cookies, plus 1 Nanaimo bar and 1 Turtle square. Tissue and a gift tag included.' },
+    { id: 'gift-boxes', name: 'Gift Boxes', home: true, price: '$22 per box', note: '$62 for 3 boxes', alt: 'Open gift box of assorted Christmas baking', text: 'Each dozen has 2 each of shortbread, thumbprints, crescents, butter tarts, and sugar cookies, plus 1 Nanaimo bar and 1 Turtle square. Tissue and a gift tag included.' },
     { id: 'christmas-party-platter', name: 'Christmas Party Platter', home: true, price: '$70 per box', alt: 'Wrapped platter of Christmas treats with a red ribbon', text: 'Three dozen assorted Christmas treats on one platter.' },
     { id: 'christmas-classics', name: 'Christmas Classics', price: '$12 per box', note: '1 dozen per box<br>$11 per box when you order 3 or more', alt: 'Rows of shortbread, thumbprints and almond crescents', text: 'Whipped shortbread, thumbprints, and almond crescents.' },
     { id: 'butter-tarts', name: 'Butter Tarts', price: '$14 per box', note: '1 dozen per box<br>$13 per box when you order 3 or more', alt: 'Trays of butter tarts', text: 'With raisins, pecans, both, or plain.' },

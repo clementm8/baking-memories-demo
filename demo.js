@@ -28,7 +28,7 @@
   /* [photo, description, label shown on the photo]. The second photo starts in the middle, as in the design. */
   const spider = ['spider-cake', 'Spider-Man cake in red and blue'];
   const galleries = {
-    hero: [['wedding-cake', 'Two-tier wedding cake with roses', 'Wedding cake'], ['jersey-cookie', 'Sugar cookie iced as a hockey jersey', 'Decorated sugar cookie'], [...spider, 'Birthday cake']],
+    hero: [['wedding-cake', 'Two-tier wedding cake with roses', 'Wedding cakes'], ['jersey-cookie', 'Sugar cookie iced as a hockey jersey', 'Decorated sugar cookies'], [...spider, 'Birthday cakes']],
     cakes: [['cake-1', 'Round robot cake in white and orange'], spider, ['cake-3', 'Two-tier wedding cake with roses']],
     cookies: [['cookies-1', 'Christmas sweater cookies'], ['cookies-2', 'Snow globe cookies'], ['cookies-3', 'Christmas tree cookies']],
     more: [['more-1', 'Pan of cinnamon buns'], ['more-2', 'Racks of butter tarts'], ['more-3', 'Cinnamon buns packed to go']],

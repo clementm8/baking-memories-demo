@@ -43,15 +43,18 @@ button { font: inherit; letter-spacing: inherit; color: inherit; background: non
 @media (min-width: 28.5rem) { body, .nav::backdrop { background: var(--blush) !important; } }
 
 /* Header */
-.top { display: flex; align-items: center; gap: .5rem; height: 7.375rem; padding-inline: 2rem; }
-/* The page header sticks. The empty space above the logo scrolls away first, and the same amount is cut off
-   below, so it stays drawn as designed at the top of the page and is only 4.75rem tall once it sticks. */
-.site > .top { position: sticky; top: -1.3125rem; z-index: 5; background: var(--cream); clip-path: inset(0 0 1.3125rem); }
+.top { display: flex; align-items: center; justify-content: space-between; height: 7.375rem; padding-inline: 2rem; }
+/* The page header sticks. The top of it scrolls away first. Once it sticks, the same amount is cut off below,
+   so it is drawn as designed at the top of the page and only 4.75rem tall after that. */
+.site > .top { position: sticky; top: -1.3125rem; z-index: 5; background: var(--cream); }
+.site > .top.stuck { clip-path: inset(0 0 1.3125rem); }
 .site > .top::after { content: ''; position: absolute; inset: auto 0 1.3125rem; height: 1px; background: var(--hair); opacity: 0; transition: opacity .15s; }
 .site > .top.stuck::after { opacity: 1; }
 html { scroll-padding-top: 4.75rem; }
-.logo { margin-right: auto; border-radius: .25rem; }
-.logo img { width: 7.25rem; height: auto; }
+.logo { display: grid; border-radius: .25rem; transition: translate .15s; }
+.logo img { grid-area: 1 / 1; width: 7.9375rem; height: auto; transition: opacity .15s; }
+.stuck .logo { translate: 0 -.3125rem; } /* the short bar has no room for the arched text */
+.stuck .arch { opacity: 0; }
 .round { flex: none; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: var(--blush); color: var(--brick); }
 .round .i { width: 2.75rem; height: 2.75rem; }
 .burger { display: grid; align-content: center; justify-items: end; gap: .3125rem; width: 2.75rem; height: 2.75rem; border-radius: .5rem; }
@@ -87,8 +90,7 @@ html { scroll-padding-top: 4.75rem; }
 
 /* Home */
 .hero { display: grid; justify-items: center; gap: 1.5rem; text-align: center; color: var(--dark); }
-.badge { width: 11.875rem; height: auto; }
-.hero .car { justify-self: stretch; margin-top: 1rem; color: var(--ink); }
+.hero .car { justify-self: stretch; color: var(--ink); }
 .hello, .picks { display: grid; justify-items: center; gap: 2rem; }
 .wide { width: 100%; border-radius: 1.5rem; }
 .story { color: var(--soft); text-align: center; }

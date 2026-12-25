@@ -133,6 +133,7 @@
   const openNav = () => {
     clearTimeout(closing);
     nav.classList.remove('closing');
+    $('.top', nav).classList.toggle('stuck', bar.classList.contains('stuck'));
     nav.style.setProperty('--up', `${Math.min(0, bar.getBoundingClientRect().top)}px`);
     lock(true);
     if (!nav.open) nav.showModal();

@@ -31,8 +31,9 @@
   const galleries = {
     hero: [['wedding-cake', 'Two-tier wedding cake with roses', 'Wedding cakes'], ['jersey-cookie', 'Sugar cookie iced as a hockey jersey', 'Cookies'], [...spider, 'Birthday cakes'],
       ['hero-gift-boxes', 'Open gift box of assorted Christmas baking', 'Gift boxes'], ['hero-cupcakes', 'Cupcakes with white and blue buttercream flowers', 'Cupcakes'],
-      ['hero-butter-tarts', 'Trays of butter tarts', 'Butter tarts'], ['hero-party-platters', 'Wrapped platter of baking with a gingerbread house and a red ribbon', 'Party platters'],
-      ['hero-cinnamon-buns', 'Cinnamon bun on a plate with coloured dots', 'Cinnamon buns']],
+      ['hero-butter-tarts', 'Trays of butter tarts', 'Butter tarts'], ['hero-nanaimo-bars', 'Nanaimo bar held up close, showing its three layers', 'Nanaimo bars'], ['hero-party-platters', 'Wrapped platter of baking with a gingerbread house and a red ribbon', 'Party platters'],
+      ['hero-cinnamon-buns', 'Cinnamon bun on a plate with coloured dots', 'Cinnamon buns'], ['hero-turtle-squares', 'Turtle square held up in front of a full tray', 'Turtle squares'],
+      ['hero-christmas-classics', 'Rows of shortbread, thumbprints and almond crescents', 'Christmas classics']],
     cakes: [['cake-1', 'Round robot cake in white and orange'], spider, ['cake-3', 'Two-tier wedding cake with roses'], ['cake-ski-hill', 'Ski hill cake with skiers, trees and trail signs'], ['cake-sunset', 'Four-tier wedding cake in sunset colours with sunflowers'],
       ['cake-star-wars', 'Star Wars cake with a stormtrooper'], ['cake-powerpuff', 'Powerpuff Girls cake in piped icing'], ['cake-beach', 'Beach cake with palm trees and blue buttercream waves'], ['cake-minecraft', 'Minecraft cake with a figure and candles on top'], ['cake-roses', 'White cake with pink buttercream roses']],
     cookies: [['cookies-1', 'Christmas sweater cookies'], ['cookies-2', 'Snow globe cookies'], ['cookies-3', 'Christmas tree cookies'], ['cookies-oilers', 'Edmonton Oilers logo and jersey cookies'], ['cookies-toy-story', 'Toy Story cookies for a baby shower'],

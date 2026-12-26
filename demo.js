@@ -175,7 +175,7 @@
   rows.innerHTML = items.map((_, n) => `
     <div class="row"${n ? ' hidden' : ''}>
       <div class="field"><label for="item-${n + 1}">Item</label><div class="box pick"><select id="item-${n + 1}" required><option value="">Choose an item</option>${items.map(i => `<option>${i.name}</option>`).join('')}</select>${icon('chevron')}</div></div>
-      <div class="qty"><div class="field"><label for="quantity-${n + 1}">Quantity</label><input class="box" id="quantity-${n + 1}" placeholder="For example, 2 boxes"></div><button class="round" type="button" aria-label="Remove this item">${icon('x')}</button></div>
+      <div class="qty"><div class="field"><label for="quantity-${n + 1}">Quantity <small>(boxes)</small></label><input class="box" id="quantity-${n + 1}" inputmode="numeric" pattern="[0-9]*" autocomplete="off" placeholder="For example, 2"></div><button class="round" type="button" aria-label="Remove this item">${icon('x')}</button></div>
     </div>`).join('');
   const list = [...rows.children], open = () => list.filter(r => !r.hidden);
   const values = r => [$('select', r).value, $('input', r).value];
@@ -190,8 +190,10 @@
     all.forEach((r, i) => { fill(r, kept[i] || ['', '']); r.hidden = i >= Math.max(1, kept.length); });
     tidy();
   });
+  // Quantity takes a whole number of boxes, 1 to 999. Anything else typed or pasted is left out ("2 boxes" becomes 2).
+  const whole = el => { const n = (el.value.match(/[1-9]\d*/) || [''])[0].slice(0, 3); if (el.value !== n) el.value = n; };
   // Values put back after an update of the page show their row again.
-  rows.addEventListener('input', e => { const i = list.indexOf(e.target.closest('.row')); if (e.target.value) list.slice(0, i + 1).forEach(r => { r.hidden = false; }); tidy(); });
+  rows.addEventListener('input', e => { if (e.target.matches('input')) whole(e.target); const i = list.indexOf(e.target.closest('.row')); if (e.target.value) list.slice(0, i + 1).forEach(r => { r.hidden = false; }); tidy(); });
 
   // "Order" on a menu item puts that item in the form.
   function choose(name) {

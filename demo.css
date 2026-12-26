@@ -226,7 +226,9 @@ textarea.box { height: 9rem; padding-block: 1rem; line-height: 1.5625rem; resize
 .got { width: 17.75rem; }
 [data-form=order] .got { width: 18.5rem; }
 .call { width: 15.5rem; color: var(--note); }
+[data-form=order] .call { width: 17.75rem; }
 .call span { white-space: nowrap; }
+.call a { color: var(--brick); text-decoration: underline; text-underline-offset: .15em; }
 .demo { margin-top: -2rem; font-size: max(13px, .875rem); line-height: 1.25rem; text-align: center; color: var(--hint); }
 
 /* About Me */
@@ -237,6 +239,7 @@ textarea.box { height: 9rem; padding-block: 1rem; line-height: 1.5625rem; resize
 .foot { display: grid; justify-items: center; gap: 1.5rem; padding: 3rem 2rem 2rem; background: var(--deep); color: var(--cream); text-align: center; }
 .foot > img { width: 11.875rem; height: auto; }
 .foot .contact { display: grid; justify-items: center; gap: 2.0625rem; }
+.foot .contact > a { justify-self: start; }
 .contact a { display: flex; align-items: center; gap: .75rem; border-radius: 99px; }
 .social { display: flex; gap: .75rem; }
 .social > * { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; }

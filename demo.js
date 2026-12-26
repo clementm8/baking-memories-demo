@@ -33,9 +33,12 @@
       ['hero-gift-boxes', 'Open gift box of assorted Christmas baking', 'Gift boxes'], ['hero-cupcakes', 'Cupcakes with white and blue buttercream flowers', 'Cupcakes'],
       ['hero-butter-tarts', 'Trays of butter tarts', 'Butter tarts'], ['hero-party-platters', 'Wrapped platter of baking with a gingerbread house and a red ribbon', 'Party platters'],
       ['hero-cinnamon-buns', 'Cinnamon bun on a plate with coloured dots', 'Cinnamon buns']],
-    cakes: [['cake-1', 'Round robot cake in white and orange'], spider, ['cake-3', 'Two-tier wedding cake with roses']],
-    cookies: [['cookies-1', 'Christmas sweater cookies'], ['cookies-2', 'Snow globe cookies'], ['cookies-3', 'Christmas tree cookies']],
-    more: [['more-1', 'Pan of cinnamon buns'], ['more-2', 'Racks of butter tarts'], ['more-3', 'Cinnamon buns packed to go']],
+    cakes: [['cake-1', 'Round robot cake in white and orange'], spider, ['cake-3', 'Two-tier wedding cake with roses'], ['cake-ski-hill', 'Ski hill cake with skiers, trees and trail signs'],
+      ['cake-star-wars', 'Star Wars cake with a stormtrooper'], ['cake-beach', 'Beach cake with palm trees and blue buttercream waves'], ['cake-minecraft', 'Minecraft cake with a figure and candles on top'], ['cake-roses', 'White cake with pink buttercream roses']],
+    cookies: [['cookies-1', 'Christmas sweater cookies'], ['cookies-2', 'Snow globe cookies'], ['cookies-3', 'Christmas tree cookies'], ['cookies-toy-story', 'Toy Story cookies for a baby shower'],
+      ['cookies-coffee-bureau', 'Cookies with a coffee shop’s logo, packed in gift boxes'], ['cookies-paris', 'Pink Eiffel Tower and heart cookies'], ['jersey-cookie', 'Sugar cookie iced as a hockey jersey'], ['cookies-gnomes', 'Gnome cookies with red and green hats']],
+    cupcakes: [['cupcakes-snowboarders', 'Chocolate cupcakes with snowboarders on top'], ['cupcakes-flowers', 'Cupcakes with white and blue buttercream flowers'], ['cupcakes-star-wars', 'Star Wars cupcakes around a Death Star cake'],
+      ['cupcakes-snowboards', 'Cupcakes with colourful snowboards and boots'], ['cupcakes-goggles', 'Cupcakes with red ski goggles']],
     about: [['about-jenn', 'Jenn in the kitchen, holding two big bags of dough', 'Baker/Owner'], ['about-mom', 'Jenn and her mom with boxes of baking', 'Christmas Market 2026, with my mom']]
   };
 
@@ -246,7 +249,7 @@
 
   tidy();
 
-  $('#types').innerHTML = [['Birthday', 'Wedding'], ['Shower', 'Holiday', 'Other']].map(line => pills('event-type', 'type', line)).join('');
+  $('#types').innerHTML = [['Birthday', 'Baby Shower'], ['Wedding', 'Holiday', 'Other']].map(line => pills('event-type', 'type', line)).join('');
 
   const drawDate = input => {
     const [y, m, d] = input.value.split('-').map(Number), box = input.parentNode;

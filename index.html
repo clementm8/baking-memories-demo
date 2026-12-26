@@ -44,7 +44,7 @@
       <h1 class="long">Homemade Baking<br>in Edmonton</h1>
       <div class="car" data-car="hero"></div>
       <p>Submit an order form online.<br>Pay and pick up in North Edmonton.</p>
-      <div class="pair"><a class="btn main" href="#custom-order">Start an order</a><a class="btn line" href="#menu">See the menu</a></div>
+      <div class="pair"><a class="btn main" href="#menu">Order from Menu</a><a class="btn line" href="#custom-order">Start custom order</a></div>
     </section>
 
     <section class="hello">
@@ -82,7 +82,7 @@
             <div class="rows" id="rows"></div>
             <button class="add" id="add-item" type="button"><span class="round"><svg class="i"><use href="#i-plus"/></svg></span>Add another item</button>
             <div class="field"><label for="pickup-date">Pickup date</label><div class="box date"><span>Choose a date</span><svg class="i"><use href="#i-calendar"/></svg><input id="pickup-date" type="date"></div></div>
-            <div class="field"><label for="order-notes">Notes <small>(optional)</small></label><textarea class="box" id="order-notes" placeholder="For example, with pecans"></textarea></div>
+            <div class="field"><label for="order-notes">Notes <small>(optional)</small></label><textarea class="box" id="order-notes" placeholder="For example, a gift message"></textarea></div>
           </div>
           <div class="set" role="group" aria-labelledby="set-2">
             <p class="legend" id="set-2">About you</p>
@@ -132,16 +132,13 @@
             <div class="field"><label for="custom-email">Email</label><input class="box" id="custom-email" type="email" placeholder="name@example.com" autocomplete="email"></div>
           </div>
           <div class="set" role="group" aria-labelledby="set-4">
-            <p class="legend" id="set-4">Your event</p>
-            <div class="field"><label for="event-date">Event date</label><div class="box date"><span>Choose a date</span><svg class="i"><use href="#i-calendar"/></svg><input id="event-date" type="date"></div></div>
-            <div class="field types" role="radiogroup" aria-labelledby="types-label"><span class="label" id="types-label">Event type</span><div class="pills" id="types"></div></div>
-            <div class="field"><label for="custom-quantity">Quantity <small>(optional)</small></label><input class="box" id="custom-quantity" placeholder="For example, 2 dozen"></div>
-          </div>
-          <div class="set" role="group" aria-labelledby="set-5">
-            <p class="legend" id="set-5">Your idea</p>
+            <p class="legend" id="set-4">Your order</p>
+            <div class="field"><label for="custom-order-info">Order info</label><input class="box" id="custom-order-info" placeholder="For example, a birthday cake"></div>
             <div class="field"><label for="custom-idea">Theme and description</label><textarea class="box" id="custom-idea" placeholder="Theme, colours, size, and anything else you have in mind"></textarea></div>
+            <div class="field types" role="radiogroup" aria-labelledby="types-label"><span class="label" id="types-label">Event type</span><div class="pills" id="types"></div></div>
+            <div class="field"><label for="event-date">Event date</label><div class="box date"><span>Choose a date</span><svg class="i"><use href="#i-calendar"/></svg><input id="event-date" type="date"></div></div>
             <div class="field"><label for="custom-photos">Inspiration photos <small>(optional)</small></label><div class="photos" id="photos"><label class="drop" for="custom-photos"><span class="round"><svg class="i"><use href="#i-plus"/></svg></span><b>Add photos</b></label></div><input class="file" id="custom-photos" type="file" accept="image/*" multiple></div>
-            <div class="field"><label for="custom-allergies">Allergies <small>(optional)</small></label><input class="box" id="custom-allergies" placeholder="For example, nuts or gluten"></div>
+            <div class="field"><label for="custom-notes">Additional notes <small>(optional)</small></label><textarea class="box" id="custom-notes" placeholder="For example, a nut allergy"></textarea></div>
           </div>
           <div class="finish"><button class="btn main send">Send my request</button><p>Submitting this form does not guarantee availability or pricing. Your order is only confirmed once availability is approved and payment is completed.</p></div>
         </form>
@@ -150,15 +147,15 @@
         <div class="card sent" tabindex="-1">
           <span class="tick"><svg class="i"><use href="#i-check"/></svg></span>
           <h2>Thank you!</h2>
-          <p class="got">I have your request. I’ll review it and get back to you with availability and a custom quote.</p>
-          <p class="call">Any questions before then? Call me at <span>(587) 926-5935.</span></p>
+          <p class="got">I got your request and I’ll follow up with a custom quote very soon.</p>
+          <p class="call">Any questions in the meantime? Check out my <a href="#custom-faq">FAQ</a> or reach me at <span><a href="tel:+15879265935">(587) 926-5935</a>.</span></p>
         </div>
         <p class="demo">This is a demo, so nothing was sent.</p>
       </div>
     </section>
 
     <section class="reviews" data-part="reviews"></section>
-    <section class="faq" data-part="faq"></section>
+    <section class="faq" data-part="faq" data-spot="custom-faq"></section>
   </main>
 
   <main class="page" data-page="about-me" hidden>

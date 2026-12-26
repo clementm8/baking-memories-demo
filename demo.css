@@ -223,10 +223,8 @@ textarea.box { height: 9rem; padding-block: 1rem; line-height: 1.5625rem; resize
 .sent { display: grid; justify-items: center; gap: 1.5rem; padding: 3rem 1.5rem; text-align: center; outline: 0; box-shadow: none; }
 .tick { display: grid; place-items: center; width: 5rem; height: 5rem; border-radius: 50%; background: var(--blush); color: var(--brick); }
 .tick .i { width: 2.5rem; height: 2.5rem; }
-.got { width: 17.75rem; }
-[data-form=order] .got { width: 18.5rem; }
-.call { width: 15.5rem; color: var(--note); }
-[data-form=order] .call { width: 17.75rem; }
+.got { width: 18.5rem; }
+.call { width: 17.75rem; color: var(--note); }
 .call span { white-space: nowrap; }
 .call a { color: var(--brick); text-decoration: underline; text-underline-offset: .15em; }
 .demo { margin-top: -2rem; font-size: max(13px, .875rem); line-height: 1.25rem; text-align: center; color: var(--hint); }

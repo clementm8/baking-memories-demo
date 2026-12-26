@@ -273,7 +273,7 @@ textarea.box { height: 9rem; padding-block: 1rem; line-height: 1.5625rem; resize
 .nav::backdrop { background: var(--cream); }
 @keyframes nav { from { opacity: 0; transform: translateY(-.75rem); } }
 .nav .top { flex: none; margin-top: var(--up, 0); } /* lines up with the page header, also when that is stuck */
-.go { display: grid; justify-items: center; gap: clamp(1rem, 5vh, 3rem); margin-block: auto; }
+.go { margin-block: auto; }
 .go nav { display: grid; justify-items: center; gap: clamp(.5rem, 3.4vh, 2rem); }
 .go nav a { border-radius: .5rem; font-weight: 600; font-size: 2rem; line-height: 2.5rem; letter-spacing: 0; color: var(--brick); }
 .go nav a[aria-current] { text-decoration: underline; text-decoration-thickness: .08em; text-underline-offset: .19em; text-decoration-skip-ink: none; }

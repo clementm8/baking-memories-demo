@@ -7,13 +7,13 @@
   /* ---------- Content that shows in more than one place ---------- */
 
   const items = [
-    { id: 'gift-boxes', name: 'Gift Boxes', home: true, price: '$22 per box', note: '$62 for 3 boxes', alt: 'Open gift box of assorted Christmas baking', text: 'Each dozen has 2 each of shortbread, thumbprints, crescents, butter tarts, and sugar cookies, plus 1 Nanaimo bar and 1 Turtle square. Tissue and a gift tag included.' },
-    { id: 'christmas-party-platter', name: 'Christmas Party Platter', home: true, price: '$70 per box', alt: 'Wrapped platter of Christmas treats with a red ribbon', text: 'Three dozen assorted Christmas treats on one platter.' },
-    { id: 'christmas-classics', name: 'Christmas Classics', price: '$12 per box', alt: 'Rows of shortbread, thumbprints and almond crescents', text: 'Whipped shortbread, thumbprints, and almond crescents.' },
-    { id: 'butter-tarts', name: 'Butter Tarts', price: '$14 per box', alt: 'Trays of butter tarts', text: 'With raisins, pecans, both, or plain.' },
-    { id: 'nanaimo-bars-and-turtle-squares', name: 'Nanaimo Bars and Turtle Squares', price: '$12 per box', alt: 'A Nanaimo bar held up close', text: 'Gluten friendly Turtle squares available.' },
-    { id: 'decorated-sugar-cookies', name: 'Decorated Sugar Cookies', price: '$36 per box', alt: 'Christmas sugar cookies decorated by hand', text: 'Decorated by hand. Gluten friendly available.' },
-    { id: 'cookie-decorating-kit', name: 'Cookie Decorating Kit', home: true, price: '$30 per box', alt: 'Bags of coloured icing on a counter', text: '12 plain cookies to decorate, with 3 bags of icing and sprinkles. Gluten friendly available.' }
+    { id: 'gift-boxes', name: 'Gift Boxes', count: '12 items', home: true, price: '$22 per box', alt: 'Open gift box of assorted Christmas baking', text: 'Each box has 2 each of shortbread, thumbprints, crescents, butter tarts, and sugar cookies, plus 1 Nanaimo bar and 1 Turtle square. Tissue and a gift tag included.' },
+    { id: 'christmas-party-platter', name: 'Christmas Party Platter', count: '36 items', home: true, price: '$70 per box', alt: 'Wrapped platter of Christmas treats with a red ribbon', text: 'Assorted Christmas treats on one platter.' },
+    { id: 'christmas-classics', name: 'Christmas Classics', count: '12 items', price: '$12 per box', alt: 'Rows of shortbread, thumbprints and almond crescents', text: 'Whipped shortbread, thumbprints, and almond crescents.' },
+    { id: 'butter-tarts', name: 'Butter Tarts', count: '12 items', price: '$14 per box', alt: 'Trays of butter tarts', text: 'With raisins, pecans, both, or plain.' },
+    { id: 'nanaimo-bars-and-turtle-squares', name: 'Nanaimo Bars and Turtle Squares', count: '12 items', price: '$12 per box', alt: 'A Nanaimo bar held up close', text: 'Gluten friendly Turtle squares available.' },
+    { id: 'decorated-sugar-cookies', name: 'Decorated Sugar Cookies', count: '12 items', price: '$36 per box', alt: 'Christmas sugar cookies decorated by hand', text: 'Decorated by hand. Gluten friendly available.' },
+    { id: 'cookie-decorating-kit', name: 'Cookie Decorating Kit', count: '12 cookies', home: true, price: '$30 per box', alt: 'Bags of coloured icing on a counter', text: '12 plain cookies to decorate, with 3 bags of icing and sprinkles. Gluten friendly available.' }
   ];
 
   /* [question, then one entry per paragraph of the answer] */
@@ -47,8 +47,8 @@
   for (const ul of $$('[data-items]')) ul.innerHTML = items.filter(i => ul.dataset.items === 'menu' || i.home).map(i => `
     <li class="card item">
       <img src="img/item-${i.id}.webp" width="377" height="284" loading="lazy" alt="${i.alt}">
-      <div class="text"><h3>${i.name}</h3><p>${i.text}</p></div>
-      <div class="buy"><div><strong>${i.price}</strong>${i.note ? `<small>${i.note}</small>` : ''}</div><a class="btn line" href="#order-form" data-item="${i.name}" aria-label="Order ${i.name}">Order</a></div>
+      <div class="text"><h3>${i.name} <span>(${i.count})</span></h3><p>${i.text}</p></div>
+      <div class="buy"><strong>${i.price}</strong><a class="btn line" href="#order-form" data-item="${i.name}" aria-label="Order ${i.name}">Order</a></div>
     </li>`).join('');
 
   const review = (quote, name, what) => `<blockquote>${quote}</blockquote><cite>${name}</cite><small>${what}</small>`;
@@ -239,6 +239,70 @@
 
   show(here());
   for (const p of pages) p.classList.remove('enter');
+  /* ---------- The light round the edge of Clem's credit, from the Avenue Boxing Club footer ---------- */
+
+  {
+    const pill = $('.credit .pill'), canvas = $('canvas', pill), born = performance.now();
+    const plain = () => pill.classList.add('plain'); // a CSS ring, for phones without WebGL
+    const gl = canvas.getContext('webgl', { alpha: true, antialias: false, depth: false, stencil: false, premultipliedAlpha: true, powerPreference: 'low-power' });
+    const program = gl?.createProgram();
+    const add = (type, code) => { const s = gl.createShader(type); gl.shaderSource(s, code); gl.compileShader(s); gl.attachShader(program, s); };
+    if (program) {
+      add(gl.VERTEX_SHADER, 'attribute vec2 a_pos; varying vec2 v_uv; void main() { v_uv = a_pos * .5 + .5; gl_Position = vec4(a_pos, 0., 1.); }');
+      add(gl.FRAGMENT_SHADER, `precision mediump float;
+        varying vec2 v_uv; uniform vec2 u_res; uniform float u_time, u_radius, u_stroke, u_pad;
+        float box(vec2 p, vec2 b, float r) { vec2 q = abs(p) - b + r; return min(max(q.x, q.y), 0.) + length(max(q, 0.)) - r; }
+        void main() {
+          vec2 p = v_uv * u_res - .5 * u_res;
+          float d = box(p, .5 * u_res - vec2(u_pad), u_radius);
+          float stroke = 1. - smoothstep(0., 1.25, abs(d) - u_stroke * .5);
+          float glow = exp(-max(abs(d) - u_stroke * .2, 0.) * .35);
+          float sweep = pow(.5 + .5 * cos(atan(p.y, p.x) - u_time * 1.35), 8.);
+          vec3 col = mix(vec3(.96, .96, .97) * .75, vec3(1., .85, .38), sweep);
+          float alpha = min(1., max(stroke * (.55 + .45 * sweep), glow * (.22 + .55 * sweep)));
+          gl_FragColor = vec4(col * alpha, alpha);
+        }`);
+      gl.bindAttribLocation(program, 0, 'a_pos');
+      gl.linkProgram(program);
+    }
+    if (!program || !gl.getProgramParameter(program, gl.LINK_STATUS)) plain();
+    else {
+      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(0);
+      gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+      gl.useProgram(program);
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+      const at = name => gl.getUniformLocation(program, name);
+      const res = at('u_res'), time = at('u_time'), radius = at('u_radius'), stroke = at('u_stroke'), pad = at('u_pad');
+      let frame = 0, last = 0, seen = false, lost = false;
+      const draw = now => {
+        if (lost) return;
+        const dpr = Math.min(devicePixelRatio || 1, 1.25), h0 = canvas.clientHeight;
+        const w = Math.max(1, Math.round(canvas.clientWidth * dpr)), h = Math.max(1, Math.round(h0 * dpr));
+        if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; gl.viewport(0, 0, w, h); }
+        gl.clearColor(0, 0, 0, 0);
+        gl.clear(gl.COLOR_BUFFER_BIT);
+        gl.uniform2f(res, w, h);
+        gl.uniform1f(time, still.matches ? .7 : (now - born) / 1000);
+        gl.uniform1f(radius, Math.max(0, h0 / 2 - 8) * dpr);
+        gl.uniform1f(stroke, 1.5 * dpr);
+        gl.uniform1f(pad, 8 * dpr);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      };
+      const stop = () => { cancelAnimationFrame(frame); frame = 0; };
+      // 30 frames a second is plenty for a slow light, and it only runs while the credit is on screen.
+      const tick = now => { frame = 0; if (!seen || lost || still.matches) return; if (now - last >= 1000 / 30) { last = now; draw(now); } frame = requestAnimationFrame(tick); };
+      const start = () => { if (still.matches) draw(performance.now()); else if (seen && !frame) frame = requestAnimationFrame(tick); };
+      new IntersectionObserver(all => { seen = all.at(-1).isIntersecting; seen ? start() : stop(); }, { rootMargin: '48px' }).observe(pill);
+      new ResizeObserver(() => draw(performance.now())).observe(pill);
+      still.addEventListener('change', () => { stop(); start(); });
+      // iPhones can drop the drawing of a page in the background: show the CSS ring instead.
+      canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); lost = true; stop(); plain(); });
+    }
+  }
+
   // Fetch the other screens' photos once this one is ready, so they are there when a page opens.
   addEventListener('load', () => setTimeout(() => $$('img[loading=lazy]').forEach(img => { img.loading = 'eager'; }), 300));
 }

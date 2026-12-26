@@ -7,12 +7,13 @@
   /* ---------- Content that shows in more than one place ---------- */
 
   const items = [
-    { id: 'gift-boxes', name: 'Gift Boxes', count: '12 items', home: true, price: '$22 per box', alt: 'Open gift box of assorted Christmas baking', text: 'Each box has 2 each of shortbread, thumbprints, crescents, butter tarts, and sugar cookies, plus 1 Nanaimo bar and 1 Turtle square. Tissue and a gift tag included.' },
-    { id: 'christmas-party-platter', name: 'Christmas Party Platter', count: '36 items', home: true, price: '$70 per box', alt: 'Wrapped platter of Christmas treats with a red ribbon', text: 'Assorted Christmas treats on one platter.' },
-    { id: 'christmas-classics', name: 'Christmas Classics', count: '12 items', price: '$12 per box', alt: 'Rows of shortbread, thumbprints and almond crescents', text: 'Whipped shortbread, thumbprints, and almond crescents.' },
-    { id: 'butter-tarts', name: 'Butter Tarts', count: '12 items', price: '$14 per box', alt: 'Trays of butter tarts', text: 'With raisins, pecans, both, or plain.' },
+    { id: 'gift-boxes', name: 'Gift Boxes', count: '12 items', home: true, price: '$22 per box', alt: 'Open gift box of assorted Christmas baking', text: '2 shortbread, 2 thumbprints, 2 crescents, 2 butter tarts, and 2 sugar cookies.<br>Plus 1 Nanaimo bar and 1 Turtle square.' },
+    { id: 'christmas-party-platter', name: 'Christmas Party Platter', count: '36 items', home: true, price: '$70 per box', alt: 'Wrapped platter of Christmas treats with a red ribbon', text: '6 whipped shortbread, 6 thumbprints, 6 crescents, 6 butter tarts, and 6 sugar cookies.' },
+    { id: 'christmas-classics', name: 'Christmas Classics', count: '12 items', price: '$12 per box', alt: 'Rows of shortbread, thumbprints and almond crescents', text: '12 whipped shortbread, 12 thumbprints, and 12 almond crescents.' },
+    { id: 'butter-tarts', name: 'Butter Tarts', count: '12 items', price: '$14 per box', alt: 'Trays of butter tarts', text: '12 Butter Tarts. Choose to add raisins or pecans, or both.' },
+    { id: 'cinnamon-buns', name: 'Cinnamon Buns', count: '12 items', price: '$24 per box', alt: 'Trays of cinnamon buns beside a rolling pin', text: '12 cinnamon buns with cream cheese frosting.' },
     { id: 'nanaimo-bars-and-turtle-squares', name: 'Nanaimo Bars and Turtle Squares', count: '12 items', price: '$12 per box', alt: 'A Nanaimo bar held up close', text: 'Gluten friendly Turtle squares available.' },
-    { id: 'decorated-sugar-cookies', name: 'Decorated Sugar Cookies', count: '12 items', price: '$36 per box', alt: 'Christmas sugar cookies decorated by hand', text: 'Decorated by hand. Gluten friendly available.' },
+    { id: 'decorated-sugar-cookies', name: 'Decorated Sugar Cookies', count: '12 items', price: '$36 per box', alt: 'Christmas sugar cookies decorated by hand', text: '12 hand decorated cookies. Gluten friendly available.' },
     { id: 'cookie-decorating-kit', name: 'Cookie Decorating Kit', count: '12 cookies', home: true, price: '$30 per box', alt: 'Bags of coloured icing on a counter', text: '12 plain cookies to decorate, with 3 bags of icing and sprinkles. Gluten friendly available.' }
   ];
 

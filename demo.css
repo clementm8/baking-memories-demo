@@ -232,7 +232,8 @@ textarea.box { height: 9rem; padding-block: 1rem; line-height: 1.5625rem; resize
 .foot hr { width: 100%; height: 1px; margin: 0; border: 0; background: rgb(254 251 245 / .22); }
 .foot .legal { display: grid; gap: 1.25rem; width: 100%; color: rgb(254 251 245 / .82); }
 
-/* Clem's credit, the same as on the Avenue Boxing Club site: photo and wordmark in a pill with a light moving round its edge */
+/* Clem's credit, the same as on the Avenue Boxing Club site: a black bar with the photo and wordmark in a pill, and a light moving round its edge */
+.credit { padding: 1rem 2rem calc(1rem + env(safe-area-inset-bottom, 0px)); background: #0E0E0E; text-align: center; }
 .credit a { --size: 16; display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .45rem .6rem; padding-block: .5rem; color: var(--cream); font-weight: 500; font-size: 1rem; line-height: 1.25; }
 .credit a > span { flex: none; white-space: nowrap; }
 .credit .pill { --turn: 0deg; position: relative; display: inline-flex; align-items: center; gap: .45rem; padding: .25rem .7rem .25rem .25rem; border-radius: 1rem; isolation: isolate; }

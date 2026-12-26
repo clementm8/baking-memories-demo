@@ -180,6 +180,19 @@ textarea.box { height: 9rem; padding-block: 1rem; line-height: 1.5625rem; resize
 .qty .field { flex: 1; }
 .qty .round { display: none; margin-bottom: .375rem; }
 .many .qty .round { display: grid; }
+.qty .label { flex: 1; }
+.mixing .qty { align-items: center; }
+.mixing .qty .round { margin: 0; }
+.mix { display: grid; gap: 1rem; }
+.kind { display: flex; align-items: center; justify-content: space-between; gap: .375rem; }
+.step { flex: none; display: flex; align-items: center; gap: .375rem; }
+.step .box { width: 2.5rem; height: 2.75rem; padding: 0; text-align: center; }
+.step .round:active { background: var(--brick); color: var(--cream); }
+.step [aria-disabled=true] { opacity: .45; }
+.sum { color: var(--hint); }
+.sum.some { font-weight: 600; color: var(--ink); }
+.top-up { gap: .75rem; }
+.missing .sum, .missing .top-up .label, .missing .top-up small { font-weight: 600; color: var(--brick); }
 .add { display: flex; align-items: center; justify-self: start; gap: .75rem; padding-right: .5rem; border-radius: 99px; font-weight: 600; color: var(--brick); }
 .types { gap: .75rem; }
 .pills { display: grid; gap: .75rem; }
@@ -266,8 +279,8 @@ textarea.box { height: 9rem; padding-block: 1rem; line-height: 1.5625rem; resize
 .nav .contact .round { background: var(--paper); color: var(--dark); }
 
 /* Tap areas stay about 44px when the design shrinks to a narrower phone */
-.top .round, .burger, .arrows .round, .qty .round, .add, .contact a, .social a { position: relative; }
-:is(.top .round, .burger, .arrows .round, .qty .round, .add, .contact a, .social a)::after { content: ''; position: absolute; inset: -.3125rem; }
+.top .round, .burger, .arrows .round, .qty .round, .step .round, .add, .contact a, .social a { position: relative; }
+:is(.top .round, .burger, .arrows .round, .qty .round, .step .round, .add, .contact a, .social a)::after { content: ''; position: absolute; inset: -.3125rem; }
 .thumb button::after { content: ''; position: absolute; inset: -.75rem; }
 
 @media (prefers-reduced-motion: reduce) {

@@ -9,8 +9,8 @@
   const items = [
     { id: 'gift-boxes', name: 'Gift Boxes', count: '12 items', home: true, price: '$22 per box', alt: 'Open gift box of assorted Christmas baking', text: '2 shortbread, 2 thumbprints, 2 crescents, 2 butter tarts, and 2 sugar cookies.<br>Plus 1 Nanaimo bar and 1 Turtle square.' },
     { id: 'christmas-party-platter', name: 'Christmas Party Platter', count: '33 items', home: true, price: '$70 per box', alt: 'Wrapped platter of Christmas treats with a red ribbon', text: '6 whipped shortbread, 6 thumbprints, 6 crescents, 6 butter tarts, and 6 sugar cookies.<br>Plus 3 Turtle squares.' },
-    { id: 'christmas-classics', name: 'Christmas Classics', count: '12–36 items', price: '$12 per dozen', alt: 'Rows of shortbread, thumbprints and almond crescents', text: 'Whipped shortbread, thumbprints, and almond crescents, by the dozen. Mix and match any of the three in your order notes.' },
-    { id: 'butter-tarts', name: 'Butter Tarts', count: '12 items', price: '$14 per box', alt: 'Trays of butter tarts', text: '12 Butter Tarts. Choose to add raisins or pecans, or both.' },
+    { id: 'christmas-classics', name: 'Christmas Classics', count: 'Min. 12 items', price: '$12 per dozen', alt: 'Rows of shortbread, thumbprints and almond crescents', text: 'Whipped shortbread, thumbprints, and almond crescents, by the dozen. Mix and match any of the three.', mix: ['Whipped shortbread', 'Thumbprints', 'Almond crescents'], dozen: 12 },
+    { id: 'butter-tarts', name: 'Butter Tarts', count: '12 items', price: '$14 per box', alt: 'Trays of butter tarts', text: '12 Butter Tarts. Choose to add raisins or pecans, or both.', add: [['Add Raisin', 'Add Pecan'], ['Add Raisin and Pecan']] },
     { id: 'cinnamon-buns', name: 'Cinnamon Buns', count: '12 items', price: '$24 per box', alt: 'Trays of cinnamon buns beside a rolling pin', text: '12 cinnamon buns with cream cheese frosting.' },
     { id: 'nanaimo-bars-and-turtle-squares', name: 'Nanaimo Bars and Turtle Squares', count: '12 items', price: '$12 per box', alt: 'A Nanaimo bar and a Turtle square, each held up close', text: 'Gluten friendly Turtle squares available.' },
     { id: 'decorated-sugar-cookies', name: 'Decorated Sugar Cookies', count: '12 items', price: '$36 per box', alt: 'Christmas sugar cookies decorated by hand', text: '12 hand decorated cookies. Gluten friendly available.' },
@@ -172,15 +172,46 @@
   const set = (el, value) => { if (el.value === value) return; el.value = value; for (const type of ['input', 'change']) el.dispatchEvent(new Event(type, { bubbles: true })); };
 
   const rows = $('#rows'), add = $('#add-item');
+  // One line of buttons where only one can be chosen.
+  const pills = (name, id, line) => `<div>${line.map(t => `<label><input type="radio" name="${name}" id="${id}-${t.toLowerCase().replaceAll(' ', '-')}" value="${t}">${icon('check')}<span>${t}</span></label>`).join('')}</div>`;
+
+  // Christmas Classics is ordered by the dozen of each kind, so it gets three counters instead of Quantity. Butter Tarts also asks what to add.
+  const mixed = items.find(i => i.mix), topped = items.find(i => i.add);
   rows.innerHTML = items.map((_, n) => `
     <div class="row"${n ? ' hidden' : ''}>
       <div class="field"><label for="item-${n + 1}">Item</label><div class="box pick"><select id="item-${n + 1}" required><option value="">Choose an item</option>${items.map(i => `<option>${i.name}</option>`).join('')}</select>${icon('chevron')}</div></div>
-      <div class="qty"><div class="field"><label for="quantity-${n + 1}">Quantity <small>(boxes)</small></label><input class="box" id="quantity-${n + 1}" inputmode="numeric" pattern="[0-9]*" autocomplete="off" placeholder="For example, 2"></div><button class="round" type="button" aria-label="Remove this item">${icon('x')}</button></div>
+      <div class="qty"><div class="field"><label for="quantity-${n + 1}">Quantity <small>(boxes)</small></label><input class="box" id="quantity-${n + 1}" inputmode="numeric" pattern="[0-9]*" autocomplete="off" placeholder="For example, 2"></div><p class="label" id="mix-${n + 1}">How many dozen of each?</p><button class="round" type="button" aria-label="Remove this item">${icon('x')}</button></div>
+      <div class="field top-up" role="radiogroup" aria-labelledby="add-${n + 1}"><span class="label" id="add-${n + 1}">Raisin or pecan <small>(choose one)</small></span><div class="pills">${topped.add.map(line => pills(`add-${n + 1}`, `tarts-${n + 1}`, line)).join('')}</div></div>
+      <div class="mix" role="group" aria-labelledby="mix-${n + 1}" aria-describedby="sum-${n + 1}">${mixed.mix.map((kind, k) => `
+        <div class="kind"><label for="mix-${n + 1}-${k + 1}">${kind}</label><div class="step"><button class="round" type="button" data-by="-1" aria-label="One dozen less, ${kind}">${icon('minus')}</button><input class="box" id="mix-${n + 1}-${k + 1}" inputmode="numeric" pattern="[0-9]*" autocomplete="off" value="0"><button class="round" type="button" data-by="1" aria-label="One dozen more, ${kind}">${icon('plus')}</button></div></div>`).join('')}
+        <p class="sum" id="sum-${n + 1}" role="status"></p>
+      </div>
     </div>`).join('');
   const list = [...rows.children], open = () => list.filter(r => !r.hidden);
-  const values = r => [$('select', r).value, $('input', r).value];
-  const fill = (r, [item, quantity]) => { set($('select', r), item); set($('input', r), quantity); };
-  const tidy = () => { rows.classList.toggle('many', open().length > 1); add.hidden = open().length === list.length; };
+  const values = r => [$('select', r), ...$$('input', r)].map(el => el.type === 'radio' ? el.checked : el.value);
+  const fill = (r, [item, ...rest]) => {
+    set($('select', r), item);
+    $$('input', r).forEach((el, k) => { if (el.type === 'radio') el.checked = !!rest[k]; else set(el, rest[k] ?? el.defaultValue); });
+  };
+  const mixing = r => $('select', r).value === mixed.name, topping = r => $('select', r).value === topped.name;
+  const dozens = r => $$('.step input', r).reduce((sum, el) => sum + +el.value, 0);
+  const unfinished = r => mixing(r) ? !dozens(r) : topping(r) && !$('.top-up :checked', r);
+  const tidy = () => {
+    rows.classList.toggle('many', open().length > 1);
+    add.hidden = open().length === list.length;
+    for (const r of list) {
+      const on = mixing(r), total = dozens(r), sum = $('.sum', r);
+      r.classList.toggle('mixing', on);
+      $('.qty .field', r).hidden = on;
+      $('.qty .label', r).hidden = $('.mix', r).hidden = !on;
+      $('.top-up', r).hidden = !topping(r);
+      if (!unfinished(r)) r.classList.remove('missing');
+      const text = total ? `${total} dozen, $${total * mixed.dozen}` : 'Choose at least one dozen.';
+      if (sum.textContent !== text) sum.textContent = text;
+      sum.classList.toggle('some', total > 0);
+      for (const el of $$('.step input', r)) el.previousElementSibling.setAttribute('aria-disabled', !+el.value);
+    }
+  };
 
   add.addEventListener('click', () => { list.find(r => r.hidden).hidden = false; tidy(); });
   rows.addEventListener('click', e => {
@@ -190,10 +221,20 @@
     all.forEach((r, i) => { fill(r, kept[i] || ['', '']); r.hidden = i >= Math.max(1, kept.length); });
     tidy();
   });
+  rows.addEventListener('click', e => {
+    const b = e.target.closest('.step button');
+    if (!b) return;
+    const el = $('input', b.parentNode);
+    set(el, String(Math.max(0, Math.min(99, +el.value + +b.dataset.by))));
+  });
+  // Typing in a counter replaces the number that is there. Left empty, it goes back to 0.
+  rows.addEventListener('focusin', e => { if (e.target.matches('.step input')) e.target.select(); });
+  rows.addEventListener('focusout', e => { if (e.target.matches('.step input') && !e.target.value) set(e.target, '0'); });
+  const count = el => { const d = el.value.replace(/\D/g, ''), n = d && String(+d.slice(0, 2)); if (el.value !== n) el.value = n; };
   // Quantity takes a whole number of boxes, 1 to 999. Anything else typed or pasted is left out ("2 boxes" becomes 2).
   const whole = el => { const n = (el.value.match(/[1-9]\d*/) || [''])[0].slice(0, 3); if (el.value !== n) el.value = n; };
   // Values put back after an update of the page show their row again.
-  rows.addEventListener('input', e => { if (e.target.matches('input')) whole(e.target); const i = list.indexOf(e.target.closest('.row')); if (e.target.value) list.slice(0, i + 1).forEach(r => { r.hidden = false; }); tidy(); });
+  rows.addEventListener('input', e => { if (e.target.matches('.step input')) count(e.target); else if (e.target.matches('.qty input')) whole(e.target); const i = list.indexOf(e.target.closest('.row')); if (!['', '0'].includes(e.target.value)) list.slice(0, i + 1).forEach(r => { r.hidden = false; }); tidy(); });
 
   // "Order" on a menu item puts that item in the form.
   function choose(name) {
@@ -203,7 +244,9 @@
     if (r) { r.hidden = false; set($('select', r), name); tidy(); }
   }
 
-  $('#types').innerHTML = [['Birthday', 'Wedding'], ['Shower', 'Holiday', 'Other']].map(row => `<div>${row.map(t => `<label><input type="radio" name="event-type" id="type-${t.toLowerCase()}" value="${t}">${icon('check')}<span>${t}</span></label>`).join('')}</div>`).join('');
+  tidy();
+
+  $('#types').innerHTML = [['Birthday', 'Wedding'], ['Shower', 'Holiday', 'Other']].map(line => pills('event-type', 'type', line)).join('');
 
   const drawDate = input => {
     const [y, m, d] = input.value.split('-').map(Number), box = input.parentNode;
@@ -229,6 +272,13 @@
 
   for (const box of $$('[data-form]')) $('form', box).addEventListener('submit', e => {
     e.preventDefault();
+    const missing = box.dataset.form === 'order' && open().find(unfinished);
+    if (missing) {
+      missing.classList.add('missing');
+      $(mixing(missing) ? '[data-by="1"]' : '.top-up input', missing).focus({ preventScroll: true });
+      missing.scrollIntoView({ block: 'center', behavior: still.matches ? 'instant' : 'smooth' });
+      return;
+    }
     e.target.reset();
     if (box.dataset.form === 'order') { list.forEach((r, i) => { r.hidden = i > 0; }); tidy(); } else dropShots([...shots]);
     $$('input[type=date]', box).forEach(drawDate);

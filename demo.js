@@ -35,7 +35,7 @@
     cakes: [['cake-1', 'Round robot cake in white and orange'], spider, ['cake-3', 'Two-tier wedding cake with roses']],
     cookies: [['cookies-1', 'Christmas sweater cookies'], ['cookies-2', 'Snow globe cookies'], ['cookies-3', 'Christmas tree cookies']],
     more: [['more-1', 'Pan of cinnamon buns'], ['more-2', 'Racks of butter tarts'], ['more-3', 'Cinnamon buns packed to go']],
-    about: [['about-jenn', 'Jenn in the kitchen, holding two big bags of dough'], ['about-mom', 'Jenn and her mom with boxes of baking', 'Christmas Market 2026, with my mom']]
+    about: [['about-jenn', 'Jenn in the kitchen, holding two big bags of dough', 'Baker/Owner'], ['about-mom', 'Jenn and her mom with boxes of baking', 'Christmas Market 2026, with my mom']]
   };
 
   const social = [

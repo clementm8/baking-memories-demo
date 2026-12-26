@@ -81,7 +81,8 @@ html { scroll-padding-top: 4.75rem; }
 .car:not(.one) .track { padding-inline: calc(50% - 8.25rem); }
 .track figure { flex: none; position: relative; width: 16.5rem; height: 18.75rem; border-radius: 1.5rem; overflow: hidden; scroll-snap-align: center; scroll-snap-stop: always; background: var(--blush); opacity: calc(1 - .45 * var(--d, 0)); transform: scale(calc(1 - .1 * var(--d, 0))); }
 .track img { width: 100%; height: 100%; object-fit: cover; }
-.track figcaption { position: absolute; left: 1rem; bottom: .875rem; padding: .375rem .875rem; border-radius: 99px; background: rgb(255 253 248 / .92); box-shadow: 0 6px 18px -8px rgb(0 0 0 / .35); font-weight: 600; font-size: 1rem; line-height: 1.5rem; white-space: nowrap; opacity: calc(1 - 2 * var(--d, 0)); }
+figcaption { position: absolute; left: 1rem; bottom: .875rem; padding: .375rem .875rem; border-radius: 99px; background: rgb(255 253 248 / .92); box-shadow: 0 6px 18px -8px rgb(0 0 0 / .35); font-weight: 600; font-size: 1rem; line-height: 1.5rem; white-space: nowrap; }
+.track figcaption { opacity: calc(1 - 2 * var(--d, 0)); }
 .one .track { gap: 1rem; border-radius: 1.5rem; }
 .one figure { width: 100%; height: 25rem; opacity: 1; transform: none; }
 .one figcaption { bottom: 1rem; opacity: 1; }
@@ -92,7 +93,8 @@ html { scroll-padding-top: 4.75rem; }
 .hero { display: grid; justify-items: center; gap: 1.5rem; text-align: center; color: var(--dark); }
 .hero .car { justify-self: stretch; color: var(--ink); }
 .hello, .picks { display: grid; justify-items: center; gap: 2rem; }
-.wide { width: 100%; border-radius: 1.5rem; }
+.wide { position: relative; width: 100%; border-radius: 1.5rem; overflow: hidden; }
+.wide img { width: 100%; }
 .story { color: var(--soft); text-align: center; }
 .story p + p { margin-top: 1.5625rem; }
 .hello .story { width: 22rem; }
@@ -229,6 +231,8 @@ textarea.box { height: 9rem; padding-block: 1rem; line-height: 1.5625rem; resize
 .foot .round, .foot .social > * { background: rgb(254 251 245 / .14); color: var(--cream); }
 .foot hr { width: 100%; height: 1px; margin: 0; border: 0; background: rgb(254 251 245 / .22); }
 .foot .legal { display: grid; gap: 1.25rem; width: 100%; color: rgb(254 251 245 / .82); }
+.credit { margin-top: -.75rem; }
+.credit a { display: inline-block; padding-block: .5rem; text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; }
 .note { display: flex; align-items: center; gap: .75rem; min-height: 3.25rem; padding-inline: 1rem; border-radius: 1rem; text-align: left; }
 .note .i { flex: none; width: 1.25rem; height: 1.25rem; }
 .foot .note { background: rgb(254 251 245 / .1); }

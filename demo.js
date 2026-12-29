@@ -148,6 +148,7 @@
   const pages = $$('[data-page]'), nav = $('#nav');
   const spots = Object.fromEntries($$('[data-spot]').map(s => [s.dataset.spot, s.closest('[data-page]').dataset.page]));
   const here = () => { const h = location.hash.slice(1); return spots[h] || pages.some(p => p.dataset.page === h) ? h : 'home'; };
+  for (const s of $$('[data-spot]')) s.tabIndex = -1;
   const scrolls = new Map();
   let now = null, ordered = null;
   // Every step in the history gets a number, so Back finds the right place on a screen that was visited twice. A step without a number is new.
@@ -166,6 +167,7 @@
       const spot = $(`[data-spot="${name}"]`), rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
       const below = ordered && $('.box', ordered).getBoundingClientRect().bottom - spot.getBoundingClientRect().top + 7.5 * rem > innerHeight;
       (below ? ordered : spot).scrollIntoView({ behavior });
+      spot.focus({ preventScroll: true }); // the next Tab goes into this part of the page
     }
     else scrollTo({ top: 0, behavior });
     now = step();

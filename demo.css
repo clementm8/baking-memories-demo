@@ -407,6 +407,7 @@ blockquote { font: 600 var(--text-quote) var(--sans); color: var(--dark); text-w
 /* ---------- Forms ---------- */
 
 [data-spot] { scroll-margin-top: var(--space-32); }
+[data-spot]:focus-visible { box-shadow: none; }
 .ask, .done { display: flex; flex-direction: column; gap: var(--space-48); }
 .form, .sent { margin-inline: var(--out); border-width: 1px 0; border-radius: 0; }
 .form { display: flex; flex-wrap: wrap; gap: var(--space-48) var(--space-64); padding: var(--space-32); font: 400 var(--text-field) var(--sans); }
@@ -435,7 +436,7 @@ textarea.box { height: var(--field-tall); padding-block: var(--space-16); resize
 
 /* Menu items in the order form. The item takes the room that the quantity leaves; without enough room they stand under each other. */
 .rows { gap: var(--space-24); }
-.row { --quantity: 13.5rem; display: flex; flex-wrap: wrap; gap: var(--space-16); scroll-margin-top: var(--space-24); }
+.row { --quantity: 10rem; display: flex; flex-wrap: wrap; gap: var(--space-16); scroll-margin-top: var(--space-24); }
 .row > .field { flex: 999 1 14rem; }
 .qty { display: flex; flex: 1 1 var(--quantity); align-items: flex-end; gap: var(--space-12); }
 .qty .field, .qty .label { flex: 1; }
@@ -470,6 +471,8 @@ textarea.box { height: var(--field-tall); padding-block: var(--space-16); resize
 .pills :checked + .i { display: block; }
 .pills span { flex: none; }
 .pills label:has(:focus-visible) { box-shadow: var(--ring); }
+.types { container-type: inline-size; }
+@container (min-width: 39rem) { .types .pills { flex-direction: row; } .types .pills > div { display: contents; } } /* all five in one row */
 
 .photos { display: flex; flex-wrap: wrap; gap: var(--space-16); }
 .drop { display: flex; align-items: center; justify-content: center; gap: var(--space-16); width: 100%; height: var(--thumb); border: 1.5px dashed var(--ink-55); border-radius: var(--radius-md); background: var(--cream); color: var(--brick); cursor: pointer; }
@@ -481,6 +484,7 @@ textarea.box { height: var(--field-tall); padding-block: var(--space-16); resize
 .thumb button { position: absolute; top: .375rem; right: .375rem; width: var(--space-32); height: var(--space-32); border-radius: var(--radius-full); background: var(--paper); color: var(--brick); }
 .thumb .i { width: 100%; height: 100%; }
 .file { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.photos:has(+ .file:focus-visible) .drop { box-shadow: var(--ring); }
 
 .finish { flex: 1 1 100%; gap: var(--space-24); }
 .finish p { font: 400 var(--text-caption) var(--sans); color: var(--ink-85); }
@@ -489,7 +493,7 @@ textarea.box { height: var(--field-tall); padding-block: var(--space-16); resize
 .sent { display: flex; flex-direction: column; align-items: center; gap: var(--space-24); padding: var(--space-48) var(--space-24); font: 400 var(--text-answer) var(--sans); text-align: center; outline: 0; box-shadow: none; }
 .tick { display: flex; padding: var(--space-20); border-radius: var(--radius-full); background: var(--blush); color: var(--brick); }
 .tick .i { width: var(--space-40); height: var(--space-40); }
-.got { max-width: var(--wide-got); }
+.got { max-width: var(--wide-got); text-wrap: balance; }
 .call { color: var(--ink-85); }
 .sent .call { max-width: var(--wide-call); }
 .sent .call span { display: inline-block; } /* two sentences beside each other where they fit */
@@ -591,7 +595,7 @@ nav [aria-current] { text-decoration: underline; text-decoration-thickness: .08e
   .car { gap: var(--space-32); }
   .car:not(.one) { container-type: inline-size; }
   .car:not(.one) figure { --hidden: max(0px, (var(--slide) * 1.45 - 50cqw) / .9); --left: max(0px, -1 * var(--x) * var(--hidden)); --right: max(0px, var(--x) * var(--hidden)); clip-path: inset(0 var(--right) 0 var(--left) round var(--radius-xl)); }
-  .car:not(.one) img { translate: calc((var(--left) - var(--right)) / 2) 0; }
+  .car:not(.one) img { object-position: calc(50% + (var(--left) - var(--right)) / 2) 0; } /* not translate: with that, Safari loses about one in ten swipes on a trackpad */
   .car.one { align-self: center; width: 100%; max-width: var(--portrait); }
   .gallery { gap: var(--space-32); }
 
@@ -610,9 +614,9 @@ nav [aria-current] { text-decoration: underline; text-decoration-thickness: .08e
   .halves { column-gap: var(--space-64); }
   .halves > .set { flex: 2 1 17rem; }
   .halves > .set + .set { flex: 3 1 25.5rem; }
-  .pills { flex-flow: row wrap; }
-  .types .pills > div, .pills > div + div { display: contents; }
+  .top-up .pills { flex-flow: row wrap; }
   .top-up .pills > div:first-child { flex-basis: 100%; }
+  .top-up .pills > div + div { display: contents; }
   .finish { align-items: flex-start; }
   .sent { padding: var(--space-96) var(--space-48); }
   [data-page=menu] { padding-bottom: var(--section); }
@@ -648,7 +652,6 @@ nav [aria-current] { text-decoration: underline; text-decoration-thickness: .08e
 
   .faq button { padding: var(--space-24) var(--space-24) var(--space-24) var(--space-32); }
   .answer p { padding-inline: var(--space-32); }
-  .answer p:first-child { margin-top: calc(-1 * var(--space-8)); }
   .answer p:last-child { padding-bottom: var(--space-32); }
 
   .galleries { gap: var(--space-96); }

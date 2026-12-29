@@ -16,7 +16,7 @@ body { --size: 18; }
 h2, .go nav a { --size: 32; }
 h3, .custom-link h2 { --size: 26; }
 .legend, .stars { --size: 22; }
-.item h3, .buy strong { --size: 20; font-weight: 700; font-size: 1.25rem; line-height: 1.75rem; }
+.buy strong { --size: 20; font-weight: 700; font-size: 1.25rem; line-height: 1.75rem; }
 .quotes small, .finish p, figcaption { --size: 16; letter-spacing: .02em; }
 [hidden] { display: none !important; }
 body { margin: 0; background: var(--cream); color: var(--ink); font: 400 1.125rem/1.5625rem 'Google Sans Flex', 'Google Sans', system-ui, sans-serif; letter-spacing: .02em; -webkit-font-smoothing: antialiased; overflow-x: clip; }
@@ -40,16 +40,17 @@ button { font: inherit; letter-spacing: inherit; color: inherit; background: non
 @keyframes enter { from { opacity: 0; } }
 
 /* On wider screens the phone-sized column sits on blush */
-@media (min-width: 28.5rem) { body, .nav::backdrop { background: var(--blush) !important; } }
+@media (min-width: 28.5rem) { body { background: var(--blush); } }
 
 /* Header */
 .top { display: flex; align-items: center; justify-content: space-between; height: 7.375rem; padding-inline: 2rem; }
 /* The page header sticks. The top of it scrolls away first. Once it sticks, the same amount is cut off below,
    so it is drawn as designed at the top of the page and only 4.75rem tall after that. */
-.site > .top { position: sticky; top: -1.3125rem; z-index: 5; background: var(--cream); }
-.site > .top.stuck { clip-path: inset(0 0 1.3125rem); }
-.site > .top::after { content: ''; position: absolute; inset: auto 0 1.3125rem; height: 1px; background: var(--hair); opacity: 0; transition: opacity .15s; }
-.site > .top.stuck::after { opacity: 1; }
+.site > .top { position: sticky; top: -1.3125rem; z-index: 5; }
+.top { background: var(--cream); }
+.top.stuck { clip-path: inset(0 0 1.3125rem); }
+.top::after { content: ''; position: absolute; inset: auto 0 1.3125rem; height: 1px; background: var(--hair); opacity: 0; transition: opacity .15s; }
+.top.stuck::after { opacity: 1; }
 html { scroll-padding-top: 4.75rem; }
 .logo { display: grid; border-radius: .25rem; transition: translate .15s; }
 .logo img { grid-area: 1 / 1; width: 7.9375rem; height: auto; transition: opacity .15s; }
@@ -59,9 +60,6 @@ html { scroll-padding-top: 4.75rem; }
 .round .i { width: 2.75rem; height: 2.75rem; }
 .burger { display: grid; align-content: center; justify-items: end; gap: .3125rem; width: 2.75rem; height: 2.75rem; border-radius: .5rem; }
 .burger span { width: 1.875rem; height: .21875rem; background: var(--brick); }
-.burger.open { gap: 0; }
-.burger.open span { grid-area: 1 / 1; rotate: 45deg; }
-.burger.open span + span { rotate: -45deg; }
 
 /* Buttons */
 .btn { display: inline-flex; align-items: center; justify-content: center; height: 3.25rem; padding-inline: 1.75rem; border-radius: .75rem; font-weight: 600; line-height: 1.5rem; white-space: nowrap; }
@@ -103,11 +101,12 @@ figcaption { position: absolute; left: 1rem; bottom: .875rem; padding: .375rem .
 .items { display: grid; gap: 1.5rem; width: 100%; }
 .card { background: var(--paper); border: 1px solid var(--hair); border-radius: 1.5rem; }
 .item { overflow: hidden; }
-.item > img { width: 100%; height: 17.75rem; object-fit: cover; }
-.item .text { padding: 1.5rem; }
-.item h3 { color: var(--dark); }
-.item h3 span { --size: 18; font-weight: 400; font-size: 1.125rem; letter-spacing: .02em; color: var(--note); white-space: nowrap; }
-.item p { margin-top: .5rem; color: var(--note); }
+.item figure { position: relative; }
+.item img { width: 100%; height: 17.75rem; object-fit: cover; }
+.item figcaption { max-width: calc(100% - 2rem); border-radius: 1.125rem; white-space: normal; } /* the longest name takes two lines */
+.item h3 { --size: 18; font-weight: 700; font-size: 1.125rem; line-height: 1.5rem; color: var(--dark); }
+.item h3 span { --size: 16; font-weight: 400; font-size: 1rem; letter-spacing: .02em; color: var(--note); white-space: nowrap; }
+.item p { padding: 1.5rem; color: var(--note); }
 .buy { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0 1.5rem 1.5rem; }
 .buy strong { display: block; color: var(--brick); }
 .buy .btn { flex: none; }
@@ -138,7 +137,7 @@ figcaption { position: absolute; left: 1rem; bottom: .875rem; padding: .375rem .
 .answer { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .25s var(--ease), visibility .25s; }
 .faq [aria-expanded=true] + .answer { grid-template-rows: 1fr; visibility: visible; }
 .answer > div { overflow: hidden; }
-.answer p { padding-inline: 1.25rem 4rem; color: var(--soft); }
+.answer p { padding-inline: 1.25rem; color: var(--soft); }
 .answer p:first-child { margin-top: -.25rem; }
 .answer p + p { margin-top: 1.5625rem; }
 .answer p:last-child { padding-bottom: 1.5rem; }
@@ -266,14 +265,25 @@ textarea.box { height: 9rem; padding-block: 1rem; line-height: 1.5625rem; resize
 .foot .note .i { color: var(--cream); }
 
 /* Phone menu: everything fits on one screen, and the gaps close up on shorter phones */
-.nav { position: fixed; inset: 0; width: 100%; max-width: 27.6875rem; height: 100%; max-height: none; margin: 0 auto; padding: 0 0 2.5rem; border: 0; background: var(--cream); color: var(--ink); overflow-y: auto; overscroll-behavior: contain; }
-.nav[open] { display: flex; flex-direction: column; animation: nav .24s var(--ease); }
-.nav.closing { opacity: 0; transition: opacity .14s ease-out; }
+.nav { position: fixed; inset: 0; width: 100%; max-width: 27.6875rem; height: 100%; max-height: none; margin: 0 auto; padding: 0 0 2.5rem; border: 0; background: none; color: var(--ink); overflow-y: auto; overscroll-behavior: contain; }
+.nav[open] { display: flex; flex-direction: column; }
 .nav:focus-visible { box-shadow: none; }
-.nav::backdrop { background: var(--cream); }
-@keyframes nav { from { opacity: 0; transform: translateY(-.75rem); } }
-.nav .top { flex: none; margin-top: var(--up, 0); } /* lines up with the page header, also when that is stuck */
+.nav::backdrop { background: none; }
 .go { margin-block: auto; }
+/* It opens with a copy of the page header exactly on top of the page header, so the logo stands still. Below it, a cream sheet fades in
+   first and the links follow. On the way out the links go first. .shown is the open state, and a second tap turns the fades round midway. */
+.nav .top { flex: none; position: relative; translate: 0 var(--up, 0); clip-path: inset(0); transition: translate .15s, clip-path .15s; }
+.nav .top.stuck { clip-path: inset(0 0 1.3125rem); }
+.nav::before { content: ''; position: fixed; inset: 0; z-index: -1; max-width: 27.6875rem; margin-inline: auto; background: var(--cream); }
+.nav::before { opacity: 0; transition: opacity .16s .05s ease-out; }
+.nav > :not(.top) { opacity: 0; translate: 0 -.5rem; transition: opacity .08s ease-out, translate .16s ease-out; }
+.nav .burger span { transition: translate .2s var(--ease), rotate .2s var(--ease), opacity .1s; }
+.nav.shown::before { opacity: 1; transition-delay: 0s; }
+.nav.shown > :not(.top) { opacity: 1; translate: 0; transition: opacity .2s .08s ease-out, translate .28s .08s var(--ease); }
+.nav.shown .top::after, .shown .burger span:nth-child(2) { opacity: 0; }
+.shown .burger span:nth-child(1) { translate: 0 .53125rem; rotate: 45deg; }
+.shown .burger span:nth-child(3) { translate: 0 -.53125rem; rotate: -45deg; }
+.nav.shown { background: var(--cream); transition: background-color 0s .2s; } /* once the sheet is there, so Safari colours the edges of the screen to match */
 .go nav { display: grid; justify-items: center; gap: clamp(.5rem, 3.4vh, 2rem); }
 .go nav a { border-radius: .5rem; font-weight: 600; font-size: 2rem; line-height: 2.5rem; letter-spacing: 0; color: var(--brick); }
 .go nav a[aria-current] { text-decoration: underline; text-decoration-thickness: .08em; text-underline-offset: .19em; text-decoration-skip-ink: none; }

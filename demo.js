@@ -51,8 +51,8 @@
 
   for (const ul of $$('[data-items]')) ul.innerHTML = items.filter(i => ul.dataset.items === 'menu' || i.home).map(i => `
     <li class="card item">
-      <img src="img/item-${i.id}.webp" width="377" height="284" loading="lazy" alt="${i.alt}">
-      <div class="text"><h3>${i.name} <span>(${i.count})</span></h3><p>${i.text}</p></div>
+      <figure><img src="img/item-${i.id}.webp" width="377" height="284" loading="lazy" alt="${i.alt}"><figcaption><h3>${i.name}${i.name.length > 26 ? '<br>' : ' '}<span>(${i.count})</span></h3></figcaption></figure>
+      <p>${i.text}</p>
       <div class="buy"><strong>${i.price}</strong><a class="btn line" href="#order-form" data-item="${i.name}" aria-label="Order ${i.name}">Order</a></div>
     </li>`).join('');
 
@@ -136,28 +136,34 @@
   const stick = () => bar.classList.toggle('stuck', bar.offsetTop > 0);
   addEventListener('scroll', stick, { passive: true });
 
-  let closing;
   const lock = on => { document.documentElement.style.overflow = on ? 'hidden' : ''; };
-  const openNav = () => {
-    clearTimeout(closing);
-    nav.classList.remove('closing');
-    $('.top', nav).classList.toggle('stuck', bar.classList.contains('stuck'));
+  // Puts the menu's copy of the header exactly where the page header is.
+  const align = () => {
+    $('.top', nav).classList.toggle('stuck', bar.offsetTop > 0);
     nav.style.setProperty('--up', `${Math.min(0, bar.getBoundingClientRect().top)}px`);
+  };
+  const openNav = () => {
+    align();
     lock(true);
     if (!nav.open) nav.showModal();
     nav.focus({ preventScroll: true }); // the menu itself, so no outline shows around the × on phones
     nav.scrollTop = 0;
+    bar.style.visibility = 'hidden'; // its copy is on top now
+    nav.getBoundingClientRect(); // the browser has to know the closed look first, or nothing fades
+    nav.classList.add('shown');
   };
+  const closed = () => { nav.classList.remove('shown'); bar.style.visibility = ''; lock(false); if (nav.open) nav.close(); };
+  // The menu goes away when its fades are over, not after a fixed time: on a busy phone they start late.
   const closeNav = () => {
     if (!nav.open) return;
-    clearTimeout(closing);
-    nav.classList.add('closing');
-    closing = setTimeout(() => nav.close(), still.matches ? 0 : 140);
+    nav.classList.remove('shown');
+    const fades = Promise.allSettled(nav.getAnimations({ subtree: true }).map(f => f.finished)), limit = new Promise(done => setTimeout(done, 1000));
+    Promise.race([fades, limit]).then(() => { if (!nav.classList.contains('shown')) closed(); });
   };
-  nav.addEventListener('close', () => { nav.classList.remove('closing'); lock(false); });
+  nav.addEventListener('close', () => { if (!nav.open) closed(); }); // closed by the browser itself, for example with the back button on Android
   nav.addEventListener('cancel', e => { e.preventDefault(); closeNav(); });
   $('#open-nav').addEventListener('click', openNav);
-  $('#close-nav').addEventListener('click', closeNav);
+  $('#close-nav').addEventListener('click', () => nav.classList.contains('shown') ? closeNav() : openNav()); // tapped again while it closes: it comes back
 
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href^="#"]');
@@ -169,7 +175,7 @@
     if (name === here() && (location.hash || name === 'home')) { e.preventDefault(); show(name); }
     else clicked = true;
   });
-  addEventListener('hashchange', () => { scrolls.set(now, scrollY); show(here(), !clicked); clicked = false; });
+  addEventListener('hashchange', () => { scrolls.set(now, scrollY); show(here(), !clicked); clicked = false; if (nav.open) align(); });
 
   /* ---------- Forms: they look and feel real, but nothing is sent ---------- */
 

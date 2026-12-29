@@ -80,6 +80,8 @@ html { scroll-padding-top: 4.75rem; scrollbar-gutter: stable; } /* the room for 
 .car:not(.one) { margin-inline: -2rem; }
 .car:not(.one) .track { padding-inline: calc(50% - 8.25rem); }
 .track figure { flex: none; position: relative; width: 16.5rem; height: 18.75rem; border-radius: 1.5rem; overflow: hidden; scroll-snap-align: center; scroll-snap-stop: always; background: var(--blush); opacity: calc(1 - .45 * var(--d, 0)); transform: scale(calc(1 - .1 * var(--d, 0))); }
+/* The photos shrink while the row moves. On a Mac, Safari then pulls the row back at every step of a trackpad swipe, unless each photo has its own layer. */
+@media (pointer: fine) { .car:not(.one) figure { will-change: transform; } }
 .track img { width: 100%; height: 100%; object-fit: cover; }
 figcaption { position: absolute; left: 1rem; bottom: .875rem; padding: .375rem .875rem; border-radius: 99px; background: rgb(255 253 248 / .92); box-shadow: 0 6px 18px -8px rgb(0 0 0 / .35); font-weight: 600; font-size: 1rem; line-height: 1.5rem; white-space: nowrap; }
 .track figcaption { opacity: calc(1 - 2 * var(--d, 0)); }

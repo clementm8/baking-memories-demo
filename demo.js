@@ -81,38 +81,50 @@
 
   const carousels = $$('[data-car]').map(car => {
     const name = car.dataset.car, list = galleries[name], n = list.length, start = name === 'about' ? 0 : 1;
-    // Five copies of the photos in a row, so there is always one on each side. It jumps back to the middle copy at rest.
-    const one = copy => list.map(([src, alt, label]) => `<figure${copy === 2 ? '' : ' aria-hidden="true"'}><img src="img/${src}.webp" width="264" height="300" ${name === 'hero' ? '' : 'loading="lazy" '}decoding="sync" alt="${copy === 2 ? alt : ''}">${label ? `<figcaption>${label}</figcaption>` : ''}</figure>`).join('');
-    car.innerHTML = `<div class="track" tabindex="0" role="group" aria-label="Photos">${[0, 1, 2, 3, 4].map(one).join('')}</div>
+    // The photos are repeated on both sides, enough for a dozen quick swipes. At rest the row jumps back to the middle copy.
+    const copies = Math.max(2, Math.ceil(12 / n)), first = copies * n;
+    const one = (_, copy) => list.map(([src, alt, label]) => `<figure${copy === copies ? '' : ' aria-hidden="true"'}><img src="img/${src}.webp" width="264" height="300" ${name === 'hero' ? '' : 'loading="lazy" '}decoding="sync" alt="${copy === copies ? alt : ''}">${label ? `<figcaption>${label}</figcaption>` : ''}</figure>`).join('');
+    car.innerHTML = `<div class="track" tabindex="0" role="group" aria-label="Photos">${Array.from({ length: 2 * copies + 1 }, one).join('')}</div>
       <div class="arrows"><button class="round" type="button" aria-label="Previous photo">${icon('prev')}</button><button class="round" type="button" aria-label="Next photo">${icon('next')}</button></div>`;
 
     const track = $('.track', car), slides = [...track.children];
-    let pitch = 0, width = 0, current = 2 * n + start, target = null, held = false, timer;
-    const at = () => Math.round(track.scrollLeft / pitch);
+    // current: the photo in the middle. target: the one an arrow is moving to. turned: the phone was just turned. looked: rest looked once already.
+    let pitch = 0, current = first + start, target = null, held = false, turned = false, looked = false, timer;
     const paint = () => { const x = track.scrollLeft / pitch; slides.forEach((s, i) => s.style.setProperty('--d', Math.min(1, Math.abs(i - x)).toFixed(3))); };
     const place = i => { current = i; track.scrollLeft = i * pitch; paint(); };
-    const rest = () => { if (held || !pitch) return; target = null; const i = at(), home = 2 * n + i % n; if (i !== home) place(home); };
-    const wait = () => { clearTimeout(timer); timer = setTimeout(rest, 160); };
-    const go = by => { target = Math.max(0, Math.min(slides.length - 1, (target ?? at()) + by)); track.scrollTo({ left: target * pitch, behavior: still.matches ? 'auto' : 'smooth' }); };
+    const wait = () => { clearTimeout(timer); timer = setTimeout(rest, turned ? 500 : 160); };
+    const go = by => { turned = false; target = Math.max(0, Math.min(slides.length - 1, (target ?? current) + by)); track.scrollTo({ left: target * pitch, behavior: still.matches ? 'auto' : 'smooth' }); wait(); };
 
-    track.addEventListener('scroll', () => { if (pitch && track.clientWidth === width) { current = at(); paint(); wait(); } }, { passive: true });
-    track.addEventListener('touchstart', () => { held = true; target = null; }, { passive: true });
+    // The space between the photos changes when the phone is turned or the page is shown. After a turn the browser also moves the row
+    // by itself, sometimes for a while. So the photo from before the turn counts, until the row is at rest or someone touches it.
+    const centre = s => { const r = s.getBoundingClientRect(); return r.left + r.width / 2; };
+    const measure = () => {
+      const was = pitch, now = centre(slides[1]) - centre(slides[0]);
+      if (Math.abs(now - was) < .05) return false;
+      pitch = now;
+      if (pitch) place(target ?? current); else { current = first + start; target = null; } // hidden: it starts with this photo when it opens again
+      turned = was > 0 && pitch > 0;
+      if (turned) wait();
+      return turned;
+    };
+    // Runs when nothing has moved for a moment. A row that stands beside a photo, or has yet to start moving to one, gets a second look first.
+    const rest = () => {
+      if (measure() || held || !pitch) return;
+      const home = first + current % n, beside = Math.abs(track.scrollLeft / pitch - current) > .02;
+      if (!turned && !looked && (beside || (target ?? current) !== current)) { looked = true; wait(); return; }
+      if (beside || current !== home) place(home);
+      target = null;
+      turned = looked = false;
+    };
+
+    track.addEventListener('scroll', () => { measure(); if (!pitch) return; if (!turned) current = Math.round(track.scrollLeft / pitch); looked = false; paint(); wait(); }, { passive: true });
+    track.addEventListener('touchstart', () => { held = true; target = null; turned = false; }, { passive: true });
     for (const end of ['touchend', 'touchcancel']) track.addEventListener(end, e => { held = e.touches.length > 0; wait(); }, { passive: true });
     track.addEventListener('keydown', e => { const by = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (by) { e.preventDefault(); go(by); } });
     const [prev, next] = $$('.arrows button', car);
     prev.addEventListener('click', () => go(-1));
     next.addEventListener('click', () => go(1));
 
-    // Measures again whenever the page is shown or the phone is turned, and stays on the same photo. When the phone is turned,
-    // the browser moves the row by itself first, so the photo is the one remembered from before that.
-    const centre = s => { const r = s.getBoundingClientRect(); return r.left + r.width / 2; };
-    const measure = () => {
-      const was = pitch;
-      pitch = centre(slides[1]) - centre(slides[0]);
-      width = track.clientWidth;
-      if (!pitch) current = 2 * n + start; // the page is hidden, and starts with this photo when it opens again
-      else if (Math.abs(pitch - was) > .01) place(current);
-    };
     const sizes = new ResizeObserver(measure);
     sizes.observe(track);
     return measure;
@@ -125,7 +137,6 @@
   const here = () => { const h = location.hash.slice(1); return spots[h] || pages.some(p => p.dataset.page === h) ? h : 'home'; };
   const scrolls = new Map();
   let now = null, clicked = false, ordered = null;
-  history.scrollRestoration = 'manual';
 
   const show = (name, back) => {
     const page = spots[name] || name, changed = !pages.some(p => p.dataset.page === page && !p.hidden);
@@ -143,6 +154,7 @@
     else scrollTo({ top: 0, behavior });
     now = name;
     ordered = null;
+    history.scrollRestoration = 'manual'; // set every time, because Safari starts each new place in the history without it
   };
 
   const bar = $('.site > .top');
@@ -245,8 +257,8 @@
     const el = $('input', b.parentNode);
     set(el, String(Math.max(0, Math.min(99, +el.value + +b.dataset.by))));
   });
-  // Typing in a counter replaces the number that is there. Left empty, it goes back to 0.
-  rows.addEventListener('focusin', e => { if (e.target.matches('.step input')) e.target.select(); });
+  // Typing in a counter replaces the number that is there, also after a click, which would put the cursor beside it. Left empty, it goes back to 0.
+  for (const type of ['focusin', 'mouseup']) rows.addEventListener(type, e => { if (e.target.matches('.step input')) { e.preventDefault(); e.target.select(); } });
   rows.addEventListener('focusout', e => { if (e.target.matches('.step input') && !e.target.value) set(e.target, '0'); });
   const count = el => { const d = el.value.replace(/\D/g, ''), n = d && String(+d.slice(0, 2)); if (el.value !== n) el.value = n; };
   // Quantity takes a whole number of boxes, 1 to 999. Anything else typed or pasted is left out ("2 boxes" becomes 2).
@@ -289,15 +301,13 @@
   // A function declaration, because the page code above calls it too.
   function reopen(box) { $('.ask', box).hidden = false; $('.done', box).hidden = true; }
 
-  // Return puts the phone's keyboard away. Only the button sends the form.
-  for (const form of $$('form')) form.addEventListener('keydown', e => {
-    if (e.key !== 'Enter' || !e.target.matches('input:not([type=file])')) return;
-    e.preventDefault();
-    if (e.target.matches('.box')) e.target.blur();
-  });
+  // Only the button sends a form, so the return key never does it by accident. On a phone, return puts the keyboard away.
+  for (const form of $$('form')) {
+    form.addEventListener('submit', e => e.preventDefault());
+    form.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('input.box') && matchMedia('(pointer: coarse)').matches) e.target.blur(); });
+  }
 
-  for (const box of $$('[data-form]')) $('form', box).addEventListener('submit', e => {
-    e.preventDefault();
+  for (const box of $$('[data-form]')) $('.send', box).addEventListener('click', () => {
     const missing = box.dataset.form === 'order' && open().find(unfinished);
     if (missing) {
       missing.classList.add('missing');
@@ -305,7 +315,7 @@
       (mixing(missing) ? $('.mix', missing) : missing).scrollIntoView({ block: 'center', behavior: still.matches ? 'instant' : 'smooth' });
       return;
     }
-    e.target.reset();
+    $('form', box).reset();
     if (box.dataset.form === 'order') { list.forEach((r, i) => { r.hidden = i > 0; }); tidy(); } else dropShots([...shots]);
     $$('input[type=date]', box).forEach(drawDate);
     $('.ask', box).hidden = true;

@@ -2,8 +2,9 @@
   const $ = (q, root = document) => root.querySelector(q);
   const $$ = (q, root = document) => [...root.querySelectorAll(q)];
   const icon = name => `<svg class="i"><use href="#i-${name}"/></svg>`;
-  // Every photo is there in two sizes. The browser takes the large one on a sharp desktop screen.
-  const photo = (name, alt, more = 'loading="lazy"') => `<img src="photos/${name}.webp" srcset="photos/${name}.webp 800w, photos/${name}-large.webp 1200w" sizes="(min-width: 1200px) 600px, 264px" ${more} alt="${alt}">`;
+  // Every photo is there in two sizes. From the width it gets on the page, the browser knows which one is sharp enough for the screen.
+  const wide = '(min-width: 1200px) 600px, (min-width: 736px) 480px, 100vw', inRow = '(min-width: 1200px) 600px, (min-width: 736px) 384px, 264px';
+  const photo = (name, alt, sizes = wide, more = 'loading="lazy"') => `<img src="photos/${name}.webp" srcset="photos/${name}.webp 800w, photos/${name}-large.webp 1200w" sizes="${sizes}" ${more} alt="${alt}">`;
   const still = matchMedia('(prefers-reduced-motion: reduce)');
 
   /* ---------- Content that shows in more than one place ---------- */
@@ -40,7 +41,7 @@
       ['christmas-classics-close-up', 'Rows of shortbread, thumbprints and almond crescents', 'Christmas classics']],
     cakes: [['robot-cake-whole', 'Round robot cake in white and orange'], spider, ['wedding-cake-purple-roses', 'Two-tier wedding cake with roses'], ['ski-hill-cake', 'Ski hill cake with skiers, trees and trail signs'], ['sunset-wedding-cake-on-stand', 'Three-tier wedding cake in sunset colours with sunflowers'],
       ['star-wars-cake', 'Star Wars cake with a stormtrooper'], ['powerpuff-girls-cake', 'Powerpuff Girls cake in piped icing'], ['beach-cake', 'Beach cake with palm trees and blue buttercream waves'], ['minecraft-cake', 'Minecraft cake with a figure and candles on top'], ['pink-rose-cake', 'White cake with pink buttercream roses']],
-    cookies: [['christmas-sweater-cookies', 'Christmas sweater cookies'], ['snow-globe-cookies', 'Snow globe cookies'], ['christmas-tree-cookies', 'Christmas tree cookies'], ['edmonton-oilers-cookies-wide', 'Edmonton Oilers logo and jersey cookies'], ['toy-story-cookies', 'Toy Story cookies for a baby shower'],
+    cookies: [['christmas-sweater-cookies', 'Christmas sweater cookies'], ['snow-globe-cookies', 'Snow globe cookies'], ['christmas-tree-cookies', 'Christmas tree cookies'], ['edmonton-oilers-cookies', 'Edmonton Oilers logo and jersey cookies'], ['toy-story-cookies', 'Toy Story cookies for a baby shower'],
       ['easter-cookies', 'Easter cookies: bunnies, eggs and spring flowers'], ['logo-cookies-gift-boxes', 'Cookies with a coffee shop’s logo, packed in gift boxes'], ['eiffel-tower-cookies', 'Pink Eiffel Tower and heart cookies'], ['hockey-jersey-cookie', 'Sugar cookie iced as a hockey jersey'], ['gnome-cookies', 'Gnome cookies with red and green hats']],
     cupcakes: [['snowboarder-cupcakes', 'Chocolate cupcakes with snowboarders on top'], ['buttercream-flower-cupcakes-close-up', 'Cupcakes with white and blue buttercream flowers'], ['star-wars-cupcakes', 'Star Wars cupcakes around a Death Star cake'],
       ['blue-and-white-cupcakes', 'Tray of nine cupcakes with blue and white buttercream flowers'], ['snowboard-cupcakes', 'Cupcakes with colourful snowboards and boots'], ['ski-goggle-cupcakes', 'Cupcakes with red ski goggles']],
@@ -91,7 +92,7 @@
     const name = car.dataset.car, list = galleries[name], n = list.length, start = name === 'about' ? 0 : 1;
     // The photos are repeated on both sides, enough for a dozen quick swipes. At rest the row jumps back to the middle copy.
     const copies = Math.max(2, Math.ceil(12 / n)), first = copies * n;
-    const one = (_, copy) => list.map(([src, alt, label]) => `<figure${copy === copies ? '' : ' aria-hidden="true"'}>${photo(src, copy === copies ? alt : '', `${name === 'hero' ? '' : 'loading="lazy" '}decoding="sync"`)}${label ? `<figcaption>${label}</figcaption>` : ''}</figure>`).join('');
+    const one = (_, copy) => list.map(([src, alt, label]) => `<figure${copy === copies ? '' : ' aria-hidden="true"'}>${photo(src, copy === copies ? alt : '', name === 'about' ? wide : inRow, `${name === 'hero' ? '' : 'loading="lazy" '}decoding="sync"`)}${label ? `<figcaption>${label}</figcaption>` : ''}</figure>`).join('');
     car.innerHTML = `<div class="track" tabindex="0" role="group" aria-label="Photos">${Array.from({ length: 2 * copies + 1 }, one).join('')}</div>
       <div class="arrows"><button class="round" type="button" aria-label="Previous photo">${icon('prev')}</button><button class="round" type="button" aria-label="Next photo">${icon('next')}</button></div>`;
 
@@ -180,6 +181,7 @@
   const bar = $('header');
   const stick = () => bar.classList.toggle('stuck', bar.offsetTop > 0);
   addEventListener('scroll', stick, { passive: true });
+  addEventListener('resize', stick);
 
   const lock = on => { document.documentElement.style.overflow = on ? 'hidden' : ''; };
   // Puts the menu's copy of the header exactly where the page header is.

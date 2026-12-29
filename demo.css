@@ -23,15 +23,15 @@
   --button-top: #C0453C;
   --button-bottom: #FF2D55;
   --label: rgb(255 253 248 / .92);
-  --ink-85: color-mix(in srgb, var(--ink) 85%, transparent);
-  --ink-80: color-mix(in srgb, var(--ink) 80%, transparent);
-  --ink-70: color-mix(in srgb, var(--ink) 70%, transparent);
-  --ink-55: color-mix(in srgb, var(--ink) 55%, transparent);
-  --ink-12: color-mix(in srgb, var(--ink) 12%, transparent);
-  --cream-82: color-mix(in srgb, var(--cream) 82%, transparent);
-  --cream-22: color-mix(in srgb, var(--cream) 22%, transparent);
-  --cream-14: color-mix(in srgb, var(--cream) 14%, transparent);
-  --cream-10: color-mix(in srgb, var(--cream) 10%, transparent);
+  --ink-85: rgb(47 41 40 / .85);
+  --ink-80: rgb(47 41 40 / .8);
+  --ink-70: rgb(47 41 40 / .7);
+  --ink-55: rgb(47 41 40 / .55);
+  --ink-12: rgb(47 41 40 / .12);
+  --cream-82: rgb(254 251 245 / .82);
+  --cream-22: rgb(254 251 245 / .22);
+  --cream-14: rgb(254 251 245 / .14);
+  --cream-10: rgb(254 251 245 / .1);
 
   /* Spaces */
   --space-4: .25rem;
@@ -122,7 +122,7 @@
 
   /* Narrowest widths. Where they don't fit beside each other, things move under each other. */
   --least-field: 17rem;
-  --least-item: 14rem;
+  --least-item: 18rem;
   --least-quantity: 10rem;
   --least-half: 24rem;
 
@@ -349,7 +349,7 @@ figcaption { position: absolute; left: var(--label-in); bottom: var(--label-in);
 .hello .words { display: contents; } /* on phones and tablets the photo comes between the title and the text */
 .hello h2 { order: -1; }
 .story { color: var(--ink-80); text-align: center; }
-.story p + p { margin-top: 1lh; }
+.story p + p { margin-top: 1.4em; } /* one empty line */
 .hello .story { max-width: var(--wide-story); }
 
 .picks { gap: var(--title); }
@@ -396,7 +396,7 @@ blockquote { font: 600 var(--text-quote) var(--sans); color: var(--dark); text-w
 .answer > div { overflow: hidden; }
 .answer p { padding-inline: var(--space-20); font: 400 var(--text-answer) var(--sans); color: var(--ink-80); }
 .answer p:first-child { margin-top: calc(-1 * var(--space-4)); }
-.answer p + p { margin-top: 1lh; }
+.answer p + p { margin-top: 1.4em; }
 .answer p:last-child { padding-bottom: var(--space-24); }
 
 /* ---------- Custom Order and About Me ---------- */
@@ -502,7 +502,7 @@ textarea.box { height: var(--field-tall); padding-block: var(--space-16); resize
 .sent { display: flex; flex-direction: column; align-items: center; gap: var(--space-24); padding: var(--space-48) var(--space-24); font: 400 var(--text-answer) var(--sans); text-align: center; outline: 0; box-shadow: none; }
 .tick { display: flex; padding: var(--space-20); border-radius: var(--radius-full); background: var(--blush); color: var(--brick); }
 .tick .i { width: var(--space-40); height: var(--space-40); }
-.got { max-width: var(--wide-got); text-wrap: balance; }
+.got { max-width: var(--wide-got); }
 .call { color: var(--ink-85); }
 .sent .call { max-width: var(--wide-call); }
 .sent .call span { display: inline-block; } /* two sentences beside each other where they fit */
@@ -569,10 +569,9 @@ nav [aria-current] { text-decoration: underline; text-decoration-thickness: .08e
 .nav.shown { background: var(--cream); transition: background-color 0s .2s; } /* once the sheet is there, so Safari colours the edges of the screen to match */
 
 /* Tap areas stay about 44px when the design shrinks to a narrower phone */
-.top .round, .burger, .arrows .round, .qty .round, .step .round, .add, .contact a, .thumb button { position: relative; }
-:is(.top .round, .burger, .arrows .round, .qty .round, .step .round, .add, .contact a, .thumb button)::after { content: ''; position: absolute; inset: calc(-1 * var(--space-8)); }
-.thumb button { position: absolute; }
-.thumb button::after { inset: calc(-1 * var(--space-12)); }
+.top .round, .burger, .arrows .round, .qty .round, .step .round, .add, .contact a { position: relative; }
+:is(.top .round, .burger, .arrows .round, .qty .round, .step .round, .add, .contact a)::after { content: ''; position: absolute; inset: calc(-1 * var(--space-8)); }
+.thumb button::after { content: ''; position: absolute; inset: calc(-1 * var(--space-12)); }
 
 /* ---------- Tablet ---------- */
 
@@ -626,6 +625,7 @@ nav [aria-current] { text-decoration: underline; text-decoration-thickness: .08e
   .top-up .pills > div + div { display: contents; }
   .finish { align-items: flex-start; }
   .sent { padding: var(--space-96) var(--space-48); }
+  .got { text-wrap: balance; }
   [data-page=menu] { padding-bottom: var(--section); }
   [data-page=menu] .form { border-bottom-width: 1px; }
   [data-page=menu] .done { padding-bottom: 0; }

@@ -66,7 +66,6 @@
       ${review('“I ordered Biscoff Cinnamon buns from Jenn for a Christmas dinner and they were so delicious!!”', 'Clem', 'Biscoff cinnamon buns', '<img class="shot" src="img/review-cinnamon-buns.webp" width="377" height="284" loading="lazy" alt="Tray of cinnamon buns with white icing and Biscoff drizzle">')}
       ${review('“Christmas morning wouldn’t be the same without her cinnamon buns. They’ve become a tradition in our family that we look forward to every year.”', 'Patti', 'Cinnamon buns')}
     </div>
-    <p class="stars"><img src="img/stars.svg" width="126" height="22" alt="">5.0 on Google</p>
     <a class="btn line" href="https://share.google/gN1J8Z1OR7b7aXRw3" target="_blank" rel="noopener">See my reviews on Google</a>`;
 
   for (const box of $$('[data-part=faq]')) box.innerHTML = `<h2>Questions?</h2><ul>${questions.map(([q, ...answer]) => `

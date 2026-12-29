@@ -51,7 +51,7 @@
   ];
 
   for (const ul of $$('[data-items]')) ul.innerHTML = items.filter(i => ul.dataset.items === 'menu' || i.home).map(i => `
-    <li class="card item">
+    <li class="item">
       <figure><img src="img/item-${i.id}.webp" width="377" height="284" loading="lazy" alt="${i.alt}"><figcaption><h3>${i.name}${i.name.length > 26 ? '<br>' : ' '}<span>(${i.count})</span></h3></figcaption></figure>
       <p>${i.text}</p>
       <div class="buy"><strong>${i.price}</strong><a class="btn line" href="#order-form" data-item="${i.name}" aria-label="Order ${i.name}">Order</a></div>

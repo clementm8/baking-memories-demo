@@ -268,6 +268,7 @@ a { color: inherit; text-decoration: none; }
 button { background: none; border: 0; color: inherit; font: inherit; cursor: pointer; }
 a, button, label { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 :focus-visible { outline: 2px solid transparent; box-shadow: var(--ring); } /* the outline only shows in high contrast mode, which has no shadows */
+:is(h1, h2, .row):focus-visible { outline: 0; box-shadow: none; } /* these only take the focus so that the next Tab goes on from there */
 .defs { position: absolute; width: 0; height: 0; }
 .i { display: block; fill: none; stroke: currentColor; stroke-width: 1.66667; stroke-linecap: round; stroke-linejoin: round; }
 
@@ -363,8 +364,8 @@ figcaption { position: absolute; left: var(--label-in); bottom: var(--label-in);
 .menu { display: flex; flex-direction: column; gap: var(--space-48); }
 .items { display: flex; flex-direction: column; align-self: stretch; gap: var(--between); margin-inline: var(--out); }
 .item figcaption { max-width: calc(100% - 2 * var(--label-left)); white-space: normal; }
-.item h3 { font: 700 var(--text-item) var(--sans); color: var(--dark); text-align: start; }
-.item h3 span { font: 400 var(--text-tag) var(--sans); color: var(--ink-85); white-space: nowrap; }
+.item :is(h2, h3) { font: 700 var(--text-item) var(--sans); color: var(--dark); text-align: start; }
+.item :is(h2, h3) span { font: 400 var(--text-tag) var(--sans); color: var(--ink-85); white-space: nowrap; }
 .item .words { display: flex; flex-direction: column; gap: var(--space-16); padding: var(--space-24) var(--gutter) 0; }
 .item p { font: 400 var(--text-card) var(--sans); color: var(--ink-85); }
 .buy { display: flex; align-items: center; justify-content: space-between; gap: var(--space-16); }
@@ -390,6 +391,7 @@ blockquote { font: 600 var(--text-quote) var(--sans); color: var(--dark); text-w
 
 .faq ul { display: flex; flex-direction: column; gap: var(--space-12); width: 100%; max-width: var(--wide-faq); }
 .faq button { display: flex; align-items: center; justify-content: space-between; gap: var(--space-16); width: 100%; padding: var(--space-16) var(--space-16) var(--space-16) var(--space-20); border-radius: var(--radius-lg); text-align: start; }
+.faq button { --ring: inset 0 0 0 3px var(--dark); } /* inside, clear of the answer */
 .faq .round { width: var(--toggle); height: var(--toggle); transition: rotate var(--calm) var(--ease); }
 .faq [aria-expanded=true] .round { rotate: 180deg; }
 .answer { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows var(--calm) var(--ease), visibility var(--calm); } /* the one grid: it can glide open to the height of the answer */
@@ -417,7 +419,6 @@ blockquote { font: 600 var(--text-quote) var(--sans); color: var(--dark); text-w
 /* ---------- Forms ---------- */
 
 [data-spot] { scroll-margin-top: var(--space-32); }
-[data-spot]:focus-visible { box-shadow: none; }
 .ask, .done { display: flex; flex-direction: column; }
 .ask { gap: var(--space-48); }
 .done { gap: var(--space-16); }
@@ -436,7 +437,6 @@ blockquote { font: 600 var(--text-quote) var(--sans); color: var(--dark); text-w
 textarea.box { height: var(--field-tall); padding-block: var(--space-16); resize: none; }
 .field:has(textarea) { flex-grow: 1; } /* a long text field fills what is left of its column */
 .field textarea { flex-grow: 1; }
-.box:focus-within { border: 2px solid var(--dark); box-shadow: var(--ring); }
 .box .i { flex: none; width: var(--space-24); height: var(--space-24); color: var(--brick); pointer-events: none; }
 .pick .i { position: absolute; right: var(--space-16); }
 .pick select { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0 var(--space-48) 0 var(--space-16); border: 0; border-radius: inherit; background: none; color: var(--ink); font: inherit; appearance: none; outline: 0; box-shadow: none; overflow: hidden; white-space: normal; text-overflow: ellipsis; } /* with the page zoomed in, the longest name takes two lines */
@@ -482,7 +482,6 @@ textarea.box { height: var(--field-tall); padding-block: var(--space-16); resize
 .pills label:has(:checked) { background: var(--brick); border-color: var(--brick); color: var(--cream); font-weight: 600; }
 .pills :checked + .i { display: block; }
 .pills span { flex: none; }
-.pills label:has(:focus-visible) { box-shadow: var(--ring); }
 .types { container-type: inline-size; }
 @container (min-width: 39rem) { .types .pills { flex-direction: row; } .types .pills > div { display: contents; } } /* all five in one row */
 
@@ -495,7 +494,10 @@ textarea.box { height: var(--field-tall); padding-block: var(--space-16); resize
 .thumb img { width: 100%; height: 100%; object-fit: cover; }
 .thumb .round { position: absolute; top: var(--space-4); right: var(--space-4); width: var(--space-32); height: var(--space-32); background: var(--paper); }
 .file { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
-.photos:has(+ .file:focus-visible) .drop { box-shadow: var(--ring); }
+
+/* These have the real field inside, so they show its ring */
+.box:focus-within, .pills label:has(:focus-visible), .photos:has(+ .file:focus-visible) .drop { border-color: var(--dark); outline: 2px solid transparent; box-shadow: var(--ring); }
+.box:focus-within { border-width: 2px; }
 
 .finish { flex: 1 1 100%; gap: var(--space-24); }
 .finish p { font: 400 var(--text-caption) var(--sans); color: var(--ink-85); }
@@ -579,6 +581,7 @@ nav [aria-current] { text-decoration: underline; text-decoration-thickness: .08e
   .top .phone { order: -1; }
 
   .hero > p, .hero > .pair { order: 1; } /* the photos come before the text */
+  .top, .hero { reading-flow: flex-visual; } /* the Tab key follows what is seen, in browsers that know this */
 
   /* The order form is the last thing on the Menu page and stands right on the footer */
   [data-page=menu] { padding-bottom: 0; }
@@ -700,7 +703,13 @@ nav [aria-current] { text-decoration: underline; text-decoration-thickness: .08e
   .burger:hover span { background: var(--deep-brick); }
   .credit a:hover > span:first-child { text-decoration: underline; text-underline-offset: .15em; } /* as on the Avenue Boxing Club site */
   .pick select, .date input { cursor: pointer; }
+  /* A date can also be typed. The real field shows while it has the focus. */
+  .date:focus-within span { visibility: hidden; }
+  .date input:focus { opacity: 1; padding-inline: var(--space-16); background: none; color: var(--ink); font: inherit; outline: 0; box-shadow: none; }
+  .date input::-webkit-calendar-picker-indicator { opacity: 0; }
 }
+
+@media (forced-colors: active) { .burger span { background: ButtonText; } } /* high contrast mode */
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }

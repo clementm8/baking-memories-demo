@@ -48,14 +48,17 @@
     about: [['jenn-in-the-kitchen', 'Jenn in the kitchen, holding two big bags of dough', 'Baker/Owner'], ['jenn-and-her-mom', 'Jenn and her mom with boxes of baking', 'Christmas Market 2026, with my mom']]
   };
 
-  for (const ul of $$('[data-items]')) ul.innerHTML = items.filter(i => ul.dataset.items === 'menu' || i.home).map(i => `
+  for (const ul of $$('[data-items]')) {
+    const all = ul.dataset.items === 'menu', h = all ? 'h2' : 'h3'; // one level under the title Menu
+    ul.innerHTML = items.filter(i => all || i.home).map(i => `
     <li class="item">
-      <figure>${photo(i.photo, i.alt)}<figcaption><h3>${i.name} <span>(${i.count})</span></h3></figcaption></figure>
+      <figure>${photo(i.photo, i.alt)}<figcaption><${h}>${i.name} <span>(${i.count})</span></${h}></figcaption></figure>
       <div class="words">
         <p>${i.text}</p>
         <div class="buy"><strong>${i.price}</strong><a class="btn line" href="#order-form" data-item="${i.name}" aria-label="Order ${i.name}">Order</a></div>
       </div>
     </li>`).join('');
+  }
 
   /* [photo, its description, review, name, what was ordered] */
   const reviews = [
@@ -81,12 +84,12 @@
   /* ---------- Carousels ---------- */
 
   const carousels = $$('[data-car]').map(car => {
-    const name = car.dataset.car, list = galleries[name], n = list.length, start = name === 'about' ? 0 : 1;
+    const name = car.dataset.car, list = galleries[name], n = list.length, start = name === 'about' ? 0 : 1, what = { hero: 'baking', about: 'Jenn' }[name] || name;
     // The photos are repeated on both sides, enough for a dozen quick swipes. At rest the row jumps back to the middle copy.
     const copies = Math.max(2, Math.ceil(12 / n)), first = copies * n;
     const one = (_, copy) => list.map(([src, alt, label]) => `<figure${copy === copies ? '' : ' aria-hidden="true"'}>${photo(src, copy === copies ? alt : '', name === 'about' ? wide : inRow, `${name === 'hero' ? '' : 'loading="lazy" '}decoding="sync"`)}${label ? `<figcaption>${label}</figcaption>` : ''}</figure>`).join('');
-    car.innerHTML = `<div class="track" tabindex="0" role="group" aria-label="Photos">${Array.from({ length: 2 * copies + 1 }, one).join('')}</div>
-      <div class="arrows"><button class="round" type="button" aria-label="Previous photo">${icon('prev')}</button><button class="round" type="button" aria-label="Next photo">${icon('next')}</button></div>`;
+    car.innerHTML = `<div class="track" tabindex="0" role="group" aria-label="Photos of ${what}">${Array.from({ length: 2 * copies + 1 }, one).join('')}</div>
+      <div class="arrows"><button class="round" type="button" aria-label="Previous photo of ${what}">${icon('prev')}</button><button class="round" type="button" aria-label="Next photo of ${what}">${icon('next')}</button></div>`;
 
     const track = $('.track', car), slides = [...track.children];
     // current: the photo in the middle. target: the one an arrow is moving to. turned: the phone was just turned. looked: rest looked once already.
@@ -141,7 +144,7 @@
   const pages = $$('[data-page]'), nav = $('#nav');
   const spots = Object.fromEntries($$('[data-spot]').map(s => [s.dataset.spot, s.closest('[data-page]').dataset.page]));
   const here = () => { const h = location.hash.slice(1); return spots[h] || pages.some(p => p.dataset.page === h) ? h : 'home'; };
-  for (const s of $$('[data-spot]')) s.tabIndex = -1;
+  for (const title of $$('h1, [data-spot] h2')) title.tabIndex = -1; // a link moves the focus to the title it leads to, and the next Tab goes on from there
   const scrolls = new Map();
   let now = null, ordered = null;
   // Every step in the history gets a number, so Back finds the right place on a screen that was visited twice. A step without a number is new.
@@ -160,9 +163,11 @@
       const spot = $(`[data-spot="${name}"]`), rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
       const below = ordered && $('.box', ordered).getBoundingClientRect().bottom - spot.getBoundingClientRect().top + 7.5 * rem > innerHeight;
       (below ? ordered : spot).scrollIntoView({ behavior });
-      spot.focus({ preventScroll: true }); // the next Tab goes into this part of the page
+      (ordered || $('h2', spot)).focus({ preventScroll: true });
+    } else {
+      scrollTo({ top: 0, behavior });
+      if (changed && now) $(`[data-page=${page}] h1`).focus({ preventScroll: true });
     }
-    else scrollTo({ top: 0, behavior });
     now = step();
     ordered = null;
     history.scrollRestoration = 'manual'; // set every time, because Safari starts each new place in the history without it
@@ -228,7 +233,7 @@
   // Christmas Classics is ordered by the dozen of each kind, so it gets three counters instead of Quantity. Butter Tarts also asks what to add.
   const mixed = items.find(i => i.mix), topped = items.find(i => i.add);
   rows.innerHTML = items.map((_, n) => `
-    <div class="row"${n ? ' hidden' : ''}>
+    <div class="row" tabindex="-1"${n ? ' hidden' : ''}>
       <div class="field"><label for="item-${n + 1}">Item</label><div class="box pick"><select id="item-${n + 1}" required><option value="">Choose an item</option>${items.map(i => `<option>${i.name}</option>`).join('')}</select>${icon('chevron')}</div></div>
       <div class="qty"><div class="field"><label for="quantity-${n + 1}">Quantity <small>(boxes)</small></label><input class="box" id="quantity-${n + 1}" inputmode="numeric" pattern="[0-9]*" placeholder="For example, 2"></div><p class="label" id="mix-${n + 1}">How many dozen of each?</p><button class="round" type="button" aria-label="Remove this item">${icon('x')}</button></div>
       <div class="field top-up" role="radiogroup" aria-labelledby="add-${n + 1}"><span class="label" id="add-${n + 1}">Raisin, pecan, or plain <small>(choose one)</small></span><div class="pills">${topped.add.map(line => pills(`add-${n + 1}`, `tarts-${n + 1}`, line)).join('')}</div></div>
@@ -263,7 +268,7 @@
     }
   };
 
-  add.addEventListener('click', () => { list.find(r => r.hidden).hidden = false; tidy(); });
+  add.addEventListener('click', () => { const row = list.find(r => r.hidden); row.hidden = false; tidy(); row.focus({ preventScroll: true }); });
   rows.addEventListener('click', e => {
     const b = e.target.closest('.qty button');
     if (!b) return;

@@ -128,6 +128,7 @@
 
   /* Photos */
   --photo: 4 / 3;
+  --photo-most: 75vh;                                          /* so a phone on its side shows a whole photo */
   --slide: 16.5rem;
   --slide-tall: 18.75rem;
   --portrait: 25rem;
@@ -141,6 +142,7 @@
   --wide-ask: 21.625rem;
   --wide-got: 18.5rem;
   --wide-call: 17.75rem;
+  --wide-life: 47rem;
 }
 
 @media (min-width: 46rem) {
@@ -172,6 +174,7 @@
     --slide: 24rem;
     --slide-tall: 24rem;
     --portrait: 35rem;
+    --photo-most: none;
     --photo-jenn: 30rem;
     --photo-item: 22.5rem;
     --item: 17rem;
@@ -184,6 +187,7 @@
     --wide-got: none;
     --wide-call: none;
     --wide-counter: 22.5rem;
+    --wide-faq: 60rem;
   }
 }
 
@@ -231,7 +235,6 @@
     --wide-story: none;
     --wide-custom: 36rem;
     --wide-ask: 65rem;
-    --wide-faq: 60rem;
   }
 }
 
@@ -344,7 +347,7 @@ figcaption { position: absolute; left: var(--label-in); bottom: var(--label-in);
 
 .hello { gap: var(--title); }
 .hello figure { align-self: stretch; margin-inline: var(--out); }
-.hello img { width: 100%; aspect-ratio: 14 / 11; object-fit: cover; }
+.hello img { width: 100%; max-height: var(--photo-most); aspect-ratio: 14 / 11; object-fit: cover; }
 .hello figcaption, .item figcaption { left: var(--label-left); }
 .hello .words { display: contents; } /* on phones and tablets the photo comes between the title and the text */
 .hello h2 { order: -1; }
@@ -359,7 +362,7 @@ figcaption { position: absolute; left: var(--label-in); bottom: var(--label-in);
 
 .menu { display: flex; flex-direction: column; gap: var(--space-48); }
 .items { display: flex; flex-direction: column; align-self: stretch; gap: var(--between); margin-inline: var(--out); text-align: start; }
-.item img { width: 100%; aspect-ratio: var(--photo); object-fit: cover; }
+.item img { width: 100%; max-height: var(--photo-most); aspect-ratio: var(--photo); object-fit: cover; }
 .item figcaption { max-width: calc(100% - 2 * var(--label-left)); white-space: normal; }
 .item h3 { font: 700 var(--text-item) var(--sans); color: var(--dark); text-align: start; }
 .item h3 span { font: 400 var(--text-tag) var(--sans); color: var(--ink-85); white-space: nowrap; }
@@ -379,7 +382,7 @@ figcaption { position: absolute; left: var(--label-in); bottom: var(--label-in);
 .reviews, .faq { display: flex; flex-direction: column; align-items: center; gap: var(--space-48); }
 .quotes { display: flex; flex-wrap: wrap; align-self: stretch; gap: var(--between); margin-inline: var(--out); }
 .post { display: flex; flex: 1 1 var(--post, 100%); flex-direction: column; border-width: 0 0 1px; border-radius: 0; overflow: hidden; }
-.post > img { width: 100%; aspect-ratio: var(--photo); object-fit: cover; }
+.post > img { width: 100%; max-height: var(--photo-most); aspect-ratio: var(--photo); object-fit: cover; }
 .post .words { display: flex; flex: 1; flex-direction: column; justify-content: space-between; gap: var(--space-24); padding: var(--space-32); }
 blockquote { font: 600 var(--text-quote) var(--sans); color: var(--dark); text-wrap: pretty; }
 .who { display: flex; flex-direction: column; align-items: flex-start; }
@@ -411,7 +414,7 @@ blockquote { font: 600 var(--text-quote) var(--sans); color: var(--dark); text-w
 .galleries { gap: var(--space-64); }
 .gallery { gap: var(--under); }
 .about, .life { gap: var(--space-64); }
-.about .story { margin-inline: calc(-1 * var(--space-4)); }
+.about .story { margin-inline: max(-1 * var(--space-4), (100% - var(--wide-life)) / 2); } /* a touch wider than its column on phones, in the middle of a wide tablet */
 
 /* ---------- Forms ---------- */
 
@@ -545,7 +548,7 @@ textarea.box { height: var(--field-tall); padding-block: var(--space-16); resize
 
 /* Everything fits on one screen, and the gaps close up on shorter phones */
 .nav { position: fixed; inset: 0; width: 100%; max-width: none; height: 100%; max-height: none; padding-bottom: var(--space-40); border: 0; background: none; color: var(--dark); overflow-y: auto; overscroll-behavior: contain; }
-.nav[open] { display: flex; flex-direction: column; }
+.nav[open] { display: flex; flex-direction: column; gap: var(--space-24); }
 .nav:focus-visible { box-shadow: none; }
 .nav::backdrop { background: none; }
 .go { margin-block: auto; }
@@ -585,7 +588,7 @@ nav [aria-current] { text-decoration: underline; text-decoration-thickness: .08e
   .top .logo { translate: 0 var(--logo-lift); }
   .top .arch, .burger { display: none; }
   .links { display: flex; gap: var(--space-24); margin-left: auto; font: 400 var(--text-nav) var(--sans); text-align: center; color: var(--dark); }
-  .links a { border-radius: var(--radius-sm); }
+  .links a { padding-block: var(--space-8); border-radius: var(--radius-sm); }
   .links [aria-current] { font-weight: 700; }
   .links a::after { content: attr(data-text); display: block; height: 0; overflow: hidden; visibility: hidden; font-weight: 700; } /* room for the bold version, so the links stay in place */
 

@@ -3,7 +3,7 @@
   const $$ = (q, root = document) => [...root.querySelectorAll(q)];
   const icon = name => `<svg class="i"><use href="#i-${name}"/></svg>`;
   // Every photo is there in two sizes. From the width it gets on the page, the browser knows which one is sharp enough for the screen.
-  const wide = '(min-width: 1200px) 600px, (min-width: 736px) 480px, 100vw', inRow = '(min-width: 1200px) 600px, (min-width: 736px) 384px, 264px';
+  const wide = '(min-width: 1200px) 600px, 100vw', inRow = '(min-width: 1200px) 600px, (min-width: 736px) 384px, 264px';
   const photo = (name, alt, sizes = wide, more = 'loading="lazy"') => `<img src="photos/${name}.webp" srcset="photos/${name}.webp 800w, photos/${name}-large.webp 1200w" sizes="${sizes}" ${more} alt="${alt}">`;
   const still = matchMedia('(prefers-reduced-motion: reduce)');
 

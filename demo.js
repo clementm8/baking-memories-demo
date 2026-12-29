@@ -2,20 +2,22 @@
   const $ = (q, root = document) => root.querySelector(q);
   const $$ = (q, root = document) => [...root.querySelectorAll(q)];
   const icon = name => `<svg class="i"><use href="#i-${name}"/></svg>`;
+  // Every photo is there in two sizes. The browser takes the large one on a sharp desktop screen.
+  const photo = (name, alt, more = 'loading="lazy"') => `<img src="photos/${name}.webp" srcset="photos/${name}.webp 800w, photos/${name}-large.webp 1200w" sizes="(min-width: 1200px) 600px, 264px" ${more} alt="${alt}">`;
   const still = matchMedia('(prefers-reduced-motion: reduce)');
 
   /* ---------- Content that shows in more than one place ---------- */
 
   const items = [
-    { id: 'gift-boxes', name: 'Gift Boxes', count: '12 items', home: true, price: '$22 per box', alt: 'Open gift box of assorted Christmas baking', text: '2 shortbread, 2 thumbprints, 2 crescents, 2 butter tarts, and 2 sugar cookies.<br>Plus 1 Nanaimo bar and 1 Turtle square.' },
-    { id: 'christmas-party-platter', name: 'Christmas Party Platter', count: '33 items', home: true, price: '$70 per box', alt: 'Wrapped platter of Christmas treats with a red ribbon', text: '6 whipped shortbread, 6 thumbprints, 6 crescents, 6 butter tarts, and 6 sugar cookies.<br>Plus 3 Turtle squares.' },
-    { id: 'christmas-classics', name: 'Christmas Classics', count: 'Min. 12 items', price: '$12 per dozen', alt: 'Rows of shortbread, thumbprints and almond crescents', text: 'Whipped shortbread, thumbprints, and almond crescents, by the dozen. Mix and match any of the three.', mix: ['Whipped shortbread', 'Thumbprints', 'Almond crescents'], dozen: 12 },
-    { id: 'butter-tarts', name: 'Butter Tarts', count: '12 items', price: '$14 per box', alt: 'Trays of butter tarts', text: '12 Butter Tarts. Choose to add raisins or pecans, or both.', add: [['Add Raisin', 'Add Pecan'], ['Add Raisin and Pecan'], ['Plain']] },
-    { id: 'cinnamon-buns', name: 'Cinnamon Buns', count: '12 items', price: '$24 per box', alt: 'Trays of cinnamon buns beside a rolling pin', text: '12 cinnamon buns with cream cheese frosting.' },
-    { id: 'nanaimo-bars', name: 'Nanaimo Bars', count: '12 items', price: '$12 per box', alt: 'Nanaimo bar held up close, showing its three layers', text: '12 Nanaimo bars.' },
-    { id: 'turtle-squares', name: 'Turtle Squares', count: '12 items', price: '$12 per box', alt: 'Turtle square held up in front of a full tray', text: '12 Turtle squares. Gluten friendly available.' },
-    { id: 'decorated-sugar-cookies', name: 'Decorated Sugar Cookies', count: '12 items', price: '$36 per box', alt: 'Christmas sugar cookies decorated by hand', text: '12 hand decorated cookies. Gluten friendly available.' },
-    { id: 'cookie-decorating-kit', name: 'Cookie Decorating Kit', count: '12 cookies', home: true, price: '$30 per box', alt: 'Bags of coloured icing on a counter', text: '12 plain cookies to decorate, with 3 bags of icing and sprinkles. Gluten friendly available.' }
+    { photo: 'christmas-baking-gift-box', name: 'Gift Boxes', count: '12 items', home: true, price: '$22 per box', alt: 'Open gift box of assorted Christmas baking', text: '2 shortbread, 2 thumbprints, 2 crescents, 2 butter tarts, and 2 sugar&nbsp;cookies.<br>Plus 1 Nanaimo bar and 1 Turtle square.' },
+    { photo: 'christmas-party-platter', name: 'Christmas Party Platter', count: '33 items', home: true, price: '$70 per box', alt: 'Wrapped platter of Christmas treats with a red ribbon', text: '6 whipped shortbread, 6 thumbprints, 6 crescents, 6 butter tarts, and 6 sugar&nbsp;cookies.<br>Plus 3 Turtle squares.' },
+    { photo: 'christmas-classics', name: 'Christmas Classics', count: 'Min. 12 items', price: '$12 per dozen', alt: 'Rows of shortbread, thumbprints and almond crescents', text: 'Whipped shortbread, thumbprints, and almond crescents, by the dozen. Mix and match any of the three.', mix: ['Whipped shortbread', 'Thumbprints', 'Almond crescents'], dozen: 12 },
+    { photo: 'butter-tarts', name: 'Butter Tarts', count: '12 items', price: '$14 per box', alt: 'Trays of butter tarts', text: '12 Butter Tarts. Choose to add raisins or pecans, or both.', add: [['Add Raisin', 'Add Pecan'], ['Add Raisin and Pecan'], ['Plain']] },
+    { photo: 'cinnamon-buns', name: 'Cinnamon Buns', count: '12 items', price: '$24 per box', alt: 'Trays of cinnamon buns beside a rolling pin', text: '12 cinnamon buns with cream cheese frosting.' },
+    { photo: 'nanaimo-bars', name: 'Nanaimo Bars', count: '12 items', price: '$12 per box', alt: 'Nanaimo bar held up close, showing its three layers', text: '12 Nanaimo bars.' },
+    { photo: 'turtle-squares', name: 'Turtle Squares', count: '12 items', price: '$12 per box', alt: 'Turtle square held up in front of a full tray', text: '12 Turtle squares. Gluten friendly available.' },
+    { photo: 'decorated-christmas-sugar-cookies', name: 'Decorated Sugar Cookies', count: '12 items', price: '$36 per box', alt: 'Christmas sugar cookies decorated by hand', text: '12 hand decorated cookies. Gluten friendly available.' },
+    { photo: 'cookie-decorating-kit-icing', name: 'Cookie Decorating Kit', count: '12 cookies', home: true, price: '$30 per box', alt: 'Bags of coloured icing on a counter', text: '12 plain cookies to decorate, with 3 bags of icing and sprinkles. Gluten friendly available.' }
   ];
 
   /* [question, then one entry per paragraph of the answer] */
@@ -29,20 +31,20 @@
   ];
 
   /* [photo, description, label shown on the photo]. The second photo starts in the middle, as in the design. */
-  const spider = ['spider-cake', 'Spider-Man cake in red and blue'];
+  const spider = ['spider-man-cake', 'Spider-Man cake in red and blue'];
   const galleries = {
-    hero: [['wedding-cake', 'Two-tier wedding cake with roses', 'Wedding cakes'], ['jersey-cookie', 'Sugar cookie iced as a hockey jersey', 'Cookies'], [...spider, 'Birthday cakes'],
-      ['hero-gift-boxes', 'Open gift box of assorted Christmas baking', 'Gift boxes'], ['hero-cupcakes', 'Cupcakes with white and blue buttercream flowers', 'Cupcakes'],
-      ['hero-butter-tarts', 'Trays of butter tarts', 'Butter tarts'], ['hero-nanaimo-bars', 'Nanaimo bar held up close, showing its three layers', 'Nanaimo bars'], ['hero-party-platters', 'Wrapped platter of baking with a gingerbread house and a red ribbon', 'Party platters'],
-      ['hero-cinnamon-buns', 'Cinnamon bun on a plate with coloured dots', 'Cinnamon buns'], ['hero-turtle-squares', 'Turtle square held up in front of a full tray', 'Turtle squares'],
-      ['hero-christmas-classics', 'Rows of shortbread, thumbprints and almond crescents', 'Christmas classics']],
-    cakes: [['cake-1', 'Round robot cake in white and orange'], spider, ['cake-3', 'Two-tier wedding cake with roses'], ['cake-ski-hill', 'Ski hill cake with skiers, trees and trail signs'], ['cake-sunset', 'Three-tier wedding cake in sunset colours with sunflowers'],
-      ['cake-star-wars', 'Star Wars cake with a stormtrooper'], ['cake-powerpuff', 'Powerpuff Girls cake in piped icing'], ['cake-beach', 'Beach cake with palm trees and blue buttercream waves'], ['cake-minecraft', 'Minecraft cake with a figure and candles on top'], ['cake-roses', 'White cake with pink buttercream roses']],
-    cookies: [['cookies-1', 'Christmas sweater cookies'], ['cookies-2', 'Snow globe cookies'], ['cookies-3', 'Christmas tree cookies'], ['cookies-oilers', 'Edmonton Oilers logo and jersey cookies'], ['cookies-toy-story', 'Toy Story cookies for a baby shower'],
-      ['cookies-easter', 'Easter cookies: bunnies, eggs and spring flowers'], ['cookies-coffee-bureau', 'Cookies with a coffee shop’s logo, packed in gift boxes'], ['cookies-paris', 'Pink Eiffel Tower and heart cookies'], ['jersey-cookie', 'Sugar cookie iced as a hockey jersey'], ['cookies-gnomes', 'Gnome cookies with red and green hats']],
-    cupcakes: [['cupcakes-snowboarders', 'Chocolate cupcakes with snowboarders on top'], ['cupcakes-flowers', 'Cupcakes with white and blue buttercream flowers'], ['cupcakes-star-wars', 'Star Wars cupcakes around a Death Star cake'],
-      ['cupcakes-tray', 'Tray of nine cupcakes with blue and white buttercream flowers'], ['cupcakes-snowboards', 'Cupcakes with colourful snowboards and boots'], ['cupcakes-goggles', 'Cupcakes with red ski goggles']],
-    about: [['about-jenn', 'Jenn in the kitchen, holding two big bags of dough', 'Baker/Owner'], ['about-mom', 'Jenn and her mom with boxes of baking', 'Christmas Market 2026, with my mom']]
+    hero: [['wedding-cake-purple-roses', 'Two-tier wedding cake with roses', 'Wedding cakes'], ['hockey-jersey-cookie', 'Sugar cookie iced as a hockey jersey', 'Cookies'], [...spider, 'Birthday cakes'],
+      ['christmas-baking-gift-box-close-up', 'Open gift box of assorted Christmas baking', 'Gift boxes'], ['buttercream-flower-cupcakes', 'Cupcakes with white and blue buttercream flowers', 'Cupcakes'],
+      ['butter-tarts-close-up', 'Trays of butter tarts', 'Butter tarts'], ['nanaimo-bar', 'Nanaimo bar held up close, showing its three layers', 'Nanaimo bars'], ['christmas-party-platter-close-up', 'Wrapped platter of baking with a gingerbread house and a red ribbon', 'Party platters'],
+      ['cinnamon-bun', 'Cinnamon bun on a plate with coloured dots', 'Cinnamon buns'], ['turtle-square', 'Turtle square held up in front of a full tray', 'Turtle squares'],
+      ['christmas-classics-close-up', 'Rows of shortbread, thumbprints and almond crescents', 'Christmas classics']],
+    cakes: [['robot-cake', 'Round robot cake in white and orange'], spider, ['wedding-cake-purple-roses', 'Two-tier wedding cake with roses'], ['ski-hill-cake', 'Ski hill cake with skiers, trees and trail signs'], ['sunset-wedding-cake-on-stand', 'Three-tier wedding cake in sunset colours with sunflowers'],
+      ['star-wars-cake', 'Star Wars cake with a stormtrooper'], ['powerpuff-girls-cake', 'Powerpuff Girls cake in piped icing'], ['beach-cake', 'Beach cake with palm trees and blue buttercream waves'], ['minecraft-cake', 'Minecraft cake with a figure and candles on top'], ['pink-rose-cake', 'White cake with pink buttercream roses']],
+    cookies: [['christmas-sweater-cookies', 'Christmas sweater cookies'], ['snow-globe-cookies', 'Snow globe cookies'], ['christmas-tree-cookies', 'Christmas tree cookies'], ['edmonton-oilers-cookies-wide', 'Edmonton Oilers logo and jersey cookies'], ['toy-story-cookies', 'Toy Story cookies for a baby shower'],
+      ['easter-cookies', 'Easter cookies: bunnies, eggs and spring flowers'], ['logo-cookies-gift-boxes', 'Cookies with a coffee shop’s logo, packed in gift boxes'], ['eiffel-tower-cookies', 'Pink Eiffel Tower and heart cookies'], ['hockey-jersey-cookie', 'Sugar cookie iced as a hockey jersey'], ['gnome-cookies', 'Gnome cookies with red and green hats']],
+    cupcakes: [['snowboarder-cupcakes', 'Chocolate cupcakes with snowboarders on top'], ['buttercream-flower-cupcakes', 'Cupcakes with white and blue buttercream flowers'], ['star-wars-cupcakes', 'Star Wars cupcakes around a Death Star cake'],
+      ['blue-and-white-cupcakes', 'Tray of nine cupcakes with blue and white buttercream flowers'], ['snowboard-cupcakes', 'Cupcakes with colourful snowboards and boots'], ['ski-goggle-cupcakes', 'Cupcakes with red ski goggles']],
+    about: [['jenn-in-the-kitchen', 'Jenn in the kitchen, holding two big bags of dough', 'Baker/Owner'], ['jenn-and-her-mom', 'Jenn and her mom with boxes of baking', 'Christmas Market 2026, with my mom']]
   };
 
   const social = [
@@ -53,21 +55,23 @@
 
   for (const ul of $$('[data-items]')) ul.innerHTML = items.filter(i => ul.dataset.items === 'menu' || i.home).map(i => `
     <li class="item">
-      <figure><img src="img/item-${i.id}.webp" width="377" height="284" loading="lazy" alt="${i.alt}"><figcaption><h3>${i.name} <span>(${i.count})</span></h3></figcaption></figure>
-      <p>${i.text}</p>
-      <div class="buy"><strong>${i.price}</strong><a class="btn line" href="#order-form" data-item="${i.name}" aria-label="Order ${i.name}">Order</a></div>
+      <figure>${photo(i.photo, i.alt)}<figcaption><h3>${i.name} <span>(${i.count})</span></h3></figcaption></figure>
+      <div class="words">
+        <p>${i.text}</p>
+        <div class="buy"><strong>${i.price}</strong><a class="btn line" href="#order-form" data-item="${i.name}" aria-label="Order ${i.name}">Order</a></div>
+      </div>
     </li>`).join('');
 
   /* [photo, its description, review, name, what was ordered] */
   const reviews = [
-    ['review-michelle', 'Three-tier wedding cake in sunset colours', '“Jenn went above and beyond my expectations. She made a masterpiece that was beautiful and absolutely delicious!”', 'Michelle', 'Wedding cake'],
-    ['review-clem', 'Tray of cinnamon buns with white icing and Biscoff drizzle', '“I ordered Biscoff Cinnamon buns from Jenn for a Christmas dinner and they were so delicious!!”', 'Clem', 'Biscoff cinnamon buns'],
-    ['review-patti', 'Cinnamon bun on a plate with coloured dots', '“Christmas morning wouldn’t be the same without her cinnamon buns. They’ve become a tradition in our family that we look forward to every year.”', 'Patti', 'Cinnamon buns']
+    ['sunset-wedding-cake-on-stand', 'Three-tier wedding cake in sunset colours', '“Jenn went above and beyond my expectations. She made a masterpiece that was beautiful and absolutely delicious!”', 'Michelle', 'Wedding cake'],
+    ['biscoff-cinnamon-buns', 'Tray of cinnamon buns with white icing and Biscoff drizzle', '“I ordered Biscoff Cinnamon buns from Jenn for a Christmas dinner and they were so delicious!!”', 'Clem', 'Biscoff cinnamon buns'],
+    ['cinnamon-bun', 'Cinnamon bun on a plate with coloured dots', '“Christmas morning wouldn’t be the same without her cinnamon buns. They’ve become a tradition in our family that we look forward to every year.”', 'Patti', 'Cinnamon buns']
   ];
   for (const box of $$('[data-part=reviews]')) box.innerHTML = `
     <h2>Reviews</h2>
-    <ul class="quotes">${reviews.map(([photo, alt, quote, name, what]) => `
-      <li class="card"><img src="img/${photo}.webp" width="1200" height="900" loading="lazy" alt="${alt}"><div class="words"><blockquote>${quote}</blockquote><div class="who"><img src="img/stars.svg" width="126" height="22" alt="Five stars"><cite>${name}</cite><small>${what}</small></div></div></li>`).join('')}
+    <ul class="quotes">${reviews.map(([picture, alt, quote, name, what]) => `
+      <li class="card post">${photo(picture, alt)}<div class="words"><blockquote>${quote}</blockquote><div class="who"><img src="img/stars.svg" width="126" height="22" alt="Five stars"><cite>${name}</cite><small>${what}</small></div></div></li>`).join('')}
     </ul>
     <a class="btn line" href="https://share.google/gN1J8Z1OR7b7aXRw3" target="_blank" rel="noopener">See my reviews on Google</a>`;
 
@@ -87,7 +91,7 @@
     const name = car.dataset.car, list = galleries[name], n = list.length, start = name === 'about' ? 0 : 1;
     // The photos are repeated on both sides, enough for a dozen quick swipes. At rest the row jumps back to the middle copy.
     const copies = Math.max(2, Math.ceil(12 / n)), first = copies * n;
-    const one = (_, copy) => list.map(([src, alt, label]) => `<figure${copy === copies ? '' : ' aria-hidden="true"'}><img src="img/${src}.webp" width="264" height="300" ${name === 'hero' ? '' : 'loading="lazy" '}decoding="sync" alt="${copy === copies ? alt : ''}">${label ? `<figcaption>${label}</figcaption>` : ''}</figure>`).join('');
+    const one = (_, copy) => list.map(([src, alt, label]) => `<figure${copy === copies ? '' : ' aria-hidden="true"'}>${photo(src, copy === copies ? alt : '', `${name === 'hero' ? '' : 'loading="lazy" '}decoding="sync"`)}${label ? `<figcaption>${label}</figcaption>` : ''}</figure>`).join('');
     car.innerHTML = `<div class="track" tabindex="0" role="group" aria-label="Photos">${Array.from({ length: 2 * copies + 1 }, one).join('')}</div>
       <div class="arrows"><button class="round" type="button" aria-label="Previous photo">${icon('prev')}</button><button class="round" type="button" aria-label="Next photo">${icon('next')}</button></div>`;
 
@@ -95,7 +99,7 @@
     // current: the photo in the middle. target: the one an arrow is moving to. turned: the phone was just turned. looked: rest looked once already.
     // pad: a trackpad moved the row. again: the row may start for the target once more.
     let pitch = 0, current = first + start, target = null, held = false, turned = false, looked = false, pad = false, again = false, timer;
-    const paint = () => { const x = track.scrollLeft / pitch; slides.forEach((s, i) => s.style.setProperty('--d', Math.min(1, Math.abs(i - x)).toFixed(3))); };
+    const paint = () => { const x = track.scrollLeft / pitch; slides.forEach((s, i) => s.style.setProperty('--x', Math.max(-1, Math.min(1, i - x)).toFixed(3))); }; // -1 left, 0 middle, 1 right
     const place = i => { current = i; track.scrollLeft = i * pitch; paint(); };
     // The page is not told when fingers leave a trackpad. So a row that a trackpad left beside a photo gets a second longer, or it would jump under resting fingers.
     const wait = () => { clearTimeout(timer); timer = setTimeout(rest, turned ? 500 : pad && looked ? 1000 : 160); };
@@ -154,7 +158,7 @@
     if (changed) for (const p of pages) { p.hidden = p.dataset.page !== page; p.classList.toggle('enter', !p.hidden); }
     if (changed) carousels.forEach(measure => measure());
     if (changed && !back) $$(`[data-page=${page}] [data-form]`).forEach(reopen); // Back shows a thank you again as it was
-    for (const a of $$('nav a', nav)) a.hash === '#' + page ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
+    for (const a of $$('nav a')) a.hash === '#' + page ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
     const behavior = changed || back || still.matches ? 'instant' : 'smooth';
     if (back) scrollTo({ top: scrolls.get(step()) || 0, behavior });
     else if (spots[name]) {
@@ -171,7 +175,7 @@
   // For the same reason Safari no longer puts someone back who left for another site, so the page does.
   addEventListener('pagehide', () => { const top = scrollY; addEventListener('pageshow', () => scrollTo({ top, behavior: 'instant' }), { once: true }); });
 
-  const bar = $('.site > .top');
+  const bar = $('header');
   const stick = () => bar.classList.toggle('stuck', bar.offsetTop > 0);
   addEventListener('scroll', stick, { passive: true });
 
@@ -199,6 +203,7 @@
     const fades = Promise.allSettled(nav.getAnimations({ subtree: true }).map(f => f.finished)), limit = new Promise(done => setTimeout(done, 1000));
     Promise.race([fades, limit]).then(() => { if (!nav.classList.contains('shown')) closed(); });
   };
+  matchMedia('(min-width: 46rem)').addEventListener('change', closed); // tablet and desktop have the links in the header
   nav.addEventListener('close', () => { if (!nav.open) closed(); }); // closed by the browser itself, for example with the back button on Android
   nav.addEventListener('cancel', e => { e.preventDefault(); closeNav(); });
   $('#open-nav').addEventListener('click', openNav);

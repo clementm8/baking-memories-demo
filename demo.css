@@ -97,6 +97,7 @@
   --section: var(--space-96);
   --between: var(--space-48);                                  /* between menu items, and between reviews */
   --title: var(--space-32);                                    /* under a title on Home */
+  --under: var(--space-24);                                    /* above and below a row of photos */
   --intro: var(--space-20);                                    /* between a title, its text and its button */
 
   /* Header and logos */
@@ -117,6 +118,13 @@
   --field-tall: 9rem;
   --pill: 3rem;
   --thumb: 6rem;
+  --stars: 6.5rem;
+
+  /* Narrowest widths. Where they don't fit beside each other, things move under each other. */
+  --least-field: 17rem;
+  --least-item: 14rem;
+  --least-quantity: 10rem;
+  --least-half: 24rem;
 
   /* Photos */
   --photo: 4 / 3;
@@ -153,6 +161,7 @@
     --page-top: var(--space-48);
     --between: var(--space-32);
     --title: var(--space-48);
+    --under: var(--space-32);
 
     --header: 8.125rem;
     --logo: 8.75rem;
@@ -246,7 +255,7 @@ h1.long { font: 700 var(--text-h1-home) var(--script); }
 h2 { font: 600 var(--text-h2) var(--sans); }
 h3, .band h2 { font: 600 var(--text-h3) var(--sans); }
 .legend { font: 600 var(--text-h4) var(--sans); color: var(--dark); }
-h1, h2, h3, .legend, strong, blockquote, .btn { letter-spacing: 0; }
+h1, h2, h3, .legend, .buy strong, blockquote, .btn { letter-spacing: 0; }
 
 ul { list-style: none; }
 img { display: block; max-width: 100%; height: auto; }
@@ -292,7 +301,7 @@ header { position: sticky; top: calc(-1 * var(--tuck)); z-index: 5; }
 .btn.line { padding-inline: calc(var(--button-side) - 2px); color: var(--brick); border: 2px solid; }
 .btn.main:active { --from: var(--brick); --to: var(--button-top); padding-top: 2px; box-shadow: var(--shadow-button-pressed); }
 .btn.line:active { color: var(--deep-brick); background: var(--blush); }
-.btn.main:focus-visible, .btn.line:focus-visible { box-shadow: var(--ring); }
+.btn.main:focus-visible { box-shadow: var(--ring); }
 
 .pair { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-16) var(--space-24); }
 .pair .btn { width: var(--button-pair); }
@@ -306,7 +315,7 @@ figure { position: relative; }
 figcaption { position: absolute; left: var(--label-in); bottom: var(--label-in); padding: var(--label-pad); border-radius: var(--radius-xl); background: var(--label); box-shadow: var(--shadow-label); font: 600 var(--text-tag) var(--sans); white-space: nowrap; }
 
 /* Carousels: one photo in the middle, the next ones faded at its sides. --x is the place of a photo: -1 left, 0 in the middle, 1 right. */
-.car { display: flex; flex-direction: column; align-items: center; align-self: stretch; gap: var(--space-24); }
+.car { display: flex; flex-direction: column; align-items: center; align-self: stretch; gap: var(--under); }
 .track { display: flex; align-self: stretch; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
 .track::-webkit-scrollbar { display: none; }
 .track figure { --x: 0; --away: max(var(--x), -1 * var(--x)); flex: none; width: var(--slide); height: var(--slide-tall); border-radius: var(--radius-xl); overflow: hidden; background: var(--blush); scroll-snap-align: center; scroll-snap-stop: always; }
@@ -323,7 +332,7 @@ figcaption { position: absolute; left: var(--label-in); bottom: var(--label-in);
 .arrows { display: flex; gap: var(--space-24); }
 .arrows .round { width: var(--arrow); height: var(--arrow); }
 .arrows .round:active { background: var(--brick); color: var(--cream); }
-[data-car=hero]:empty { height: calc(var(--slide-tall) + var(--space-24) + var(--arrow)); } /* keeps the room free until the script has arrived */
+[data-car=hero]:empty { height: calc(var(--slide-tall) + var(--under) + var(--arrow)); } /* keeps the room free until the script has arrived */
 
 /* ---------- Home ---------- */
 
@@ -374,7 +383,7 @@ figcaption { position: absolute; left: var(--label-in); bottom: var(--label-in);
 .post .words { display: flex; flex: 1; flex-direction: column; justify-content: space-between; gap: var(--space-24); padding: var(--space-32); }
 blockquote { font: 600 var(--text-quote) var(--sans); color: var(--dark); text-wrap: pretty; }
 .who { display: flex; flex-direction: column; align-items: flex-start; }
-.who img { width: 6.5rem; margin-bottom: var(--space-12); }
+.who img { width: var(--stars); margin-bottom: var(--space-12); }
 .who cite { font: 700 var(--text-name) var(--script); letter-spacing: .01em; color: var(--deep-brick); }
 .who small { font: 400 var(--text-caption) var(--sans); color: var(--ink-80); }
 
@@ -400,7 +409,7 @@ blockquote { font: 600 var(--text-quote) var(--sans); color: var(--dark); text-w
 .ask .intro p { max-width: var(--wide-ask); }
 .work { gap: var(--space-48); }
 .galleries { gap: var(--space-64); }
-.gallery { gap: var(--space-24); }
+.gallery { gap: var(--under); }
 .about, .life { gap: var(--space-64); }
 .about .story { margin-inline: calc(-1 * var(--space-4)); }
 
@@ -417,7 +426,7 @@ blockquote { font: 600 var(--text-quote) var(--sans); color: var(--dark); text-w
 .field > label, .label { font-weight: 600; }
 .field small { margin-left: var(--space-4); font: inherit; font-weight: 400; color: var(--ink-70); }
 .line { display: flex; flex-wrap: wrap; gap: var(--space-24); } /* fields share a row where there is room for them */
-.line > .field { flex: 1 1 17rem; }
+.line > .field { flex: 1 1 var(--least-field); }
 
 .box { position: relative; display: flex; align-items: center; width: 100%; height: var(--field); padding-inline: var(--space-16); border: 1.5px solid var(--ink-55); border-radius: var(--radius-md); background: var(--cream); color: var(--ink); font: inherit; font-size: max(16px, 1em); appearance: none; -webkit-appearance: none; } /* below 16px, iPhones zoom in on a field */
 .box::placeholder { color: var(--ink-70); opacity: 1; }
@@ -436,21 +445,21 @@ textarea.box { height: var(--field-tall); padding-block: var(--space-16); resize
 
 /* Menu items in the order form. The item takes the room that the quantity leaves; without enough room they stand under each other. */
 .rows { gap: var(--space-24); }
-.row { --quantity: 10rem; display: flex; flex-wrap: wrap; gap: var(--space-16); scroll-margin-top: var(--space-24); }
-.row > .field { flex: 999 1 14rem; }
-.qty { display: flex; flex: 1 1 var(--quantity); align-items: flex-end; gap: var(--space-12); }
+.row { display: flex; flex-wrap: wrap; gap: var(--space-16); scroll-margin-top: var(--space-24); }
+.row > .field { flex: 999 1 var(--least-item); }
+.qty { display: flex; flex: 1 1 var(--least-quantity); align-items: flex-end; gap: var(--space-12); }
 .qty .field, .qty .label { flex: 1; }
 .qty .round { display: none; margin-bottom: calc((var(--field) - var(--round)) / 2); }
-.many .qty { flex-basis: calc(var(--quantity) + var(--space-12) + var(--round)); }
+.many .qty { flex-basis: calc(var(--least-quantity) + var(--space-12) + var(--round)); }
 .many .qty .round { display: flex; }
 .mixing .qty { align-items: center; }
 .mixing .qty .round { margin: 0; }
 .mixing .qty, .row > .top-up, .row > .mix { flex-basis: 100%; }
 .mix { gap: var(--space-16); max-width: var(--wide-counter, none); }
-.kind, .step { display: flex; align-items: center; gap: .375rem; }
+.kind, .step { display: flex; align-items: center; gap: var(--space-8); }
 .kind { justify-content: space-between; }
 .step { flex: none; }
-.step .box { width: 2.5rem; height: var(--round); padding: 0; text-align: center; }
+.step .box { width: var(--space-40); height: var(--round); padding: 0; text-align: center; }
 .step .round:active { background: var(--brick); color: var(--cream); }
 .step [aria-disabled=true] { opacity: .45; }
 .sum { color: var(--ink-70); }
@@ -481,7 +490,7 @@ textarea.box { height: var(--field-tall); padding-block: var(--space-16); resize
 .photos.has .drop b { display: none; }
 .thumb { position: relative; width: var(--thumb); height: var(--thumb); border-radius: var(--radius-md); overflow: hidden; }
 .thumb img { width: 100%; height: 100%; object-fit: cover; }
-.thumb button { position: absolute; top: .375rem; right: .375rem; width: var(--space-32); height: var(--space-32); border-radius: var(--radius-full); background: var(--paper); color: var(--brick); }
+.thumb button { position: absolute; top: var(--space-4); right: var(--space-4); width: var(--space-32); height: var(--space-32); border-radius: var(--radius-full); background: var(--paper); color: var(--brick); }
 .thumb .i { width: 100%; height: 100%; }
 .file { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
 .photos:has(+ .file:focus-visible) .drop { box-shadow: var(--ring); }
@@ -543,7 +552,7 @@ textarea.box { height: var(--field-tall); padding-block: var(--space-16); resize
 .go nav { display: flex; flex-direction: column; align-items: center; gap: clamp(var(--space-8), 3.4vh, var(--space-32)); }
 .go nav a { border-radius: var(--radius-sm); font: 600 var(--text-nav) var(--sans); letter-spacing: 0; }
 nav [aria-current] { text-decoration: underline; text-decoration-thickness: .08em; text-underline-offset: .19em; text-decoration-skip-ink: none; }
-.nav .contact { gap: var(--space-12); padding-inline: 2.75rem; text-decoration: underline; text-underline-offset: .15em; }
+.nav .contact { gap: var(--space-12); padding-inline: var(--space-48); text-decoration: underline; text-underline-offset: .15em; }
 .nav .contact .round { background: var(--paper); color: var(--dark); }
 /* It opens with a copy of the page header exactly on top of the page header, so the logo stands still. Below it, a cream sheet fades in
    first and the links follow. On the way out the links go first. .shown is the open state, and a second tap turns the fades round midway. */
@@ -561,7 +570,7 @@ nav [aria-current] { text-decoration: underline; text-decoration-thickness: .08e
 
 /* Tap areas stay about 44px when the design shrinks to a narrower phone */
 .top .round, .burger, .arrows .round, .qty .round, .step .round, .add, .contact a, .thumb button { position: relative; }
-:is(.top .round, .burger, .arrows .round, .qty .round, .step .round, .add, .contact a, .thumb button)::after { content: ''; position: absolute; inset: -.3125rem; }
+:is(.top .round, .burger, .arrows .round, .qty .round, .step .round, .add, .contact a, .thumb button)::after { content: ''; position: absolute; inset: calc(-1 * var(--space-8)); }
 .thumb button { position: absolute; }
 .thumb button::after { inset: calc(-1 * var(--space-12)); }
 
@@ -576,7 +585,7 @@ nav [aria-current] { text-decoration: underline; text-decoration-thickness: .08e
   .top .phone { order: 0; }
   .top .logo { translate: 0 var(--logo-lift); }
   .top .arch, .burger { display: none; }
-  .links { display: flex; gap: var(--space-24); margin-left: auto; font: 400 var(--text-nav) var(--sans); color: var(--dark); }
+  .links { display: flex; gap: var(--space-24); margin-left: auto; font: 400 var(--text-nav) var(--sans); text-align: center; color: var(--dark); }
   .links a { border-radius: var(--radius-sm); }
   .links [aria-current] { font-weight: 700; }
   .links a::after { content: attr(data-text); display: block; height: 0; overflow: hidden; visibility: hidden; font-weight: 700; } /* room for the bold version, so the links stay in place */
@@ -592,12 +601,10 @@ nav [aria-current] { text-decoration: underline; text-decoration-thickness: .08e
 
   /* Carousels stay within the content, which hides a part of the photos at the sides. That part is cut off with round corners,
      and the rest of the photo moves to the middle of what is left. */
-  .car { gap: var(--space-32); }
   .car:not(.one) { container-type: inline-size; }
   .car:not(.one) figure { --hidden: max(0px, (var(--slide) * 1.45 - 50cqw) / .9); --left: max(0px, -1 * var(--x) * var(--hidden)); --right: max(0px, var(--x) * var(--hidden)); clip-path: inset(0 var(--right) 0 var(--left) round var(--radius-xl)); }
   .car:not(.one) img { object-position: calc(50% + (var(--left) - var(--right)) / 2) 0; } /* not translate: with that, Safari loses about one in ten swipes on a trackpad */
   .car.one { align-self: center; width: 100%; max-width: var(--portrait); }
-  .gallery { gap: var(--space-32); }
 
   /* Menu items: photo beside the words */
   .item { display: flex; min-height: var(--item); background: var(--paper); border: 1px solid var(--ink-12); border-radius: var(--radius-xl); overflow: hidden; }
@@ -610,10 +617,10 @@ nav [aria-current] { text-decoration: underline; text-decoration-thickness: .08e
   .post, .form, .sent { border-width: 1px; border-radius: var(--radius-xl); }
   .post > img { max-height: var(--post); }
   .form { padding: var(--space-48); }
-  [data-form=order] .set { flex-basis: 24rem; }
+  [data-form=order] .set { flex-basis: var(--least-half); }
   .halves { column-gap: var(--space-64); }
-  .halves > .set { flex: 2 1 17rem; }
-  .halves > .set + .set { flex: 3 1 25.5rem; }
+  .halves > .set { flex: 2 1 var(--least-field); }
+  .halves > .set + .set { flex: 3 1 calc(1.5 * var(--least-field)); }
   .top-up .pills { flex-flow: row wrap; }
   .top-up .pills > div:first-child { flex-basis: 100%; }
   .top-up .pills > div + div { display: contents; }
@@ -622,7 +629,6 @@ nav [aria-current] { text-decoration: underline; text-decoration-thickness: .08e
   [data-page=menu] { padding-bottom: var(--section); }
   [data-page=menu] .form { border-bottom-width: 1px; }
   [data-page=menu] .done { padding-bottom: 0; }
-  .about .story { margin-inline: 0; }
 
   .contact { gap: var(--space-24); }
   .legal { gap: var(--space-12); }
@@ -657,6 +663,7 @@ nav [aria-current] { text-decoration: underline; text-decoration-thickness: .08e
   .galleries { gap: var(--space-96); }
   .life { flex-direction: row; }
   .life > * { flex: 1; }
+  .about .story { margin-inline: 0; }
   .car.one { align-self: flex-start; max-width: none; }
   .ask .intro + .form { margin-top: var(--space-16); }
   .finish { align-items: center; gap: var(--space-32); text-align: center; }

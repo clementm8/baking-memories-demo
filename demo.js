@@ -12,12 +12,12 @@
     { photo: 'christmas-baking-gift-box', name: 'Gift Boxes', count: '12 items', home: true, price: '$22 per box', alt: 'Open gift box of assorted Christmas baking', text: '2 shortbread, 2 thumbprints, 2 crescents, 2 butter tarts, and 2 sugar&nbsp;cookies.<br>Plus 1 Nanaimo bar and 1 Turtle square.' },
     { photo: 'christmas-party-platter', name: 'Christmas Party Platter', count: '33 items', home: true, price: '$70 per box', alt: 'Wrapped platter of Christmas treats with a red ribbon', text: '6 whipped shortbread, 6 thumbprints, 6 crescents, 6 butter tarts, and 6 sugar&nbsp;cookies.<br>Plus 3 Turtle squares.' },
     { photo: 'christmas-classics', name: 'Christmas Classics', count: 'Min. 12 items', price: '$12 per dozen', alt: 'Rows of shortbread, thumbprints and almond crescents', text: 'Whipped shortbread, thumbprints, and almond crescents, by the dozen. Mix and match any of the three.', mix: ['Whipped shortbread', 'Thumbprints', 'Almond crescents'], dozen: 12 },
-    { photo: 'butter-tarts', name: 'Butter Tarts', count: '12 items', price: '$14 per box', alt: 'Trays of butter tarts', text: '12 Butter Tarts. Choose to add raisins or pecans, or both.', add: [['Add Raisin', 'Add Pecan'], ['Add Raisin and Pecan'], ['Plain']] },
-    { photo: 'cinnamon-buns', name: 'Cinnamon Buns', count: '12 items', price: '$24 per box', alt: 'Trays of cinnamon buns beside a rolling pin', text: '12 cinnamon buns with cream cheese frosting.' },
-    { photo: 'nanaimo-bars', name: 'Nanaimo Bars', count: '12 items', price: '$12 per box', alt: 'Nanaimo bar held up close, showing its three layers', text: '12 Nanaimo bars.' },
-    { photo: 'turtle-squares', name: 'Turtle Squares', count: '12 items', price: '$12 per box', alt: 'Turtle square held up in front of a full tray', text: '12 Turtle squares. Gluten friendly available.' },
-    { photo: 'decorated-christmas-sugar-cookies', name: 'Decorated Sugar Cookies', count: '12 items', price: '$36 per box', alt: 'Christmas sugar cookies decorated by hand', text: '12 hand decorated cookies. Gluten friendly available.' },
-    { photo: 'cookie-decorating-kit-icing', name: 'Cookie Decorating Kit', count: '12 cookies', home: true, price: '$30 per box', alt: 'Bags of coloured icing on a counter', text: '12 plain cookies to decorate, with 3 bags of icing and sprinkles. Gluten friendly available.' }
+    { photo: 'butter-tarts', name: 'Butter Tarts', count: '12 items', price: '$14 per box', alt: 'Trays of butter tarts', text: '12 Butter Tarts. Choose to add raisins or pecans, or&nbsp;both.', add: [['Add Raisin', 'Add Pecan'], ['Add Raisin and Pecan'], ['Plain']] },
+    { photo: 'cinnamon-buns', name: 'Cinnamon Buns', count: '12 items', price: '$24 per box', alt: 'Trays of cinnamon buns beside a rolling pin', text: '12 cinnamon buns with cream cheese&nbsp;frosting.' },
+    { photo: 'nanaimo-bar-wide', name: 'Nanaimo Bars', count: '12 items', price: '$12 per box', alt: 'Nanaimo bar held up close, showing its three layers', text: '12 Nanaimo bars.' },
+    { photo: 'turtle-squares', name: 'Turtle Squares', count: '12 items', price: '$12 per box', alt: 'Turtle square held up in front of a full tray', text: '12 Turtle squares. Gluten friendly&nbsp;available.' },
+    { photo: 'decorated-christmas-sugar-cookies', name: 'Decorated Sugar Cookies', count: '12 items', price: '$36 per box', alt: 'Christmas sugar cookies decorated by hand', text: '12 hand decorated cookies. Gluten friendly&nbsp;available.' },
+    { photo: 'cookie-decorating-kit-icing', name: 'Cookie Decorating Kit', count: '12 cookies', home: true, price: '$30 per box', alt: 'Bags of coloured icing on a counter', text: '12 plain cookies to decorate, with 3 bags of icing and sprinkles. Gluten friendly&nbsp;available.' }
   ];
 
   /* [question, then one entry per paragraph of the answer] */
@@ -34,15 +34,15 @@
   const spider = ['spider-man-cake', 'Spider-Man cake in red and blue'];
   const galleries = {
     hero: [['wedding-cake-purple-roses', 'Two-tier wedding cake with roses', 'Wedding cakes'], ['hockey-jersey-cookie', 'Sugar cookie iced as a hockey jersey', 'Cookies'], [...spider, 'Birthday cakes'],
-      ['christmas-baking-gift-box-close-up', 'Open gift box of assorted Christmas baking', 'Gift boxes'], ['buttercream-flower-cupcakes', 'Cupcakes with white and blue buttercream flowers', 'Cupcakes'],
+      ['christmas-baking-gift-box-close-up', 'Open gift box of assorted Christmas baking', 'Gift boxes'], ['buttercream-flower-cupcakes-close-up', 'Cupcakes with white and blue buttercream flowers', 'Cupcakes'],
       ['butter-tarts-close-up', 'Trays of butter tarts', 'Butter tarts'], ['nanaimo-bar', 'Nanaimo bar held up close, showing its three layers', 'Nanaimo bars'], ['christmas-party-platter-close-up', 'Wrapped platter of baking with a gingerbread house and a red ribbon', 'Party platters'],
-      ['cinnamon-bun', 'Cinnamon bun on a plate with coloured dots', 'Cinnamon buns'], ['turtle-square', 'Turtle square held up in front of a full tray', 'Turtle squares'],
+      ['cinnamon-bun-close-up', 'Cinnamon bun on a plate with coloured dots', 'Cinnamon buns'], ['turtle-square', 'Turtle square held up in front of a full tray', 'Turtle squares'],
       ['christmas-classics-close-up', 'Rows of shortbread, thumbprints and almond crescents', 'Christmas classics']],
-    cakes: [['robot-cake', 'Round robot cake in white and orange'], spider, ['wedding-cake-purple-roses', 'Two-tier wedding cake with roses'], ['ski-hill-cake', 'Ski hill cake with skiers, trees and trail signs'], ['sunset-wedding-cake-on-stand', 'Three-tier wedding cake in sunset colours with sunflowers'],
+    cakes: [['robot-cake-whole', 'Round robot cake in white and orange'], spider, ['wedding-cake-purple-roses', 'Two-tier wedding cake with roses'], ['ski-hill-cake', 'Ski hill cake with skiers, trees and trail signs'], ['sunset-wedding-cake-on-stand', 'Three-tier wedding cake in sunset colours with sunflowers'],
       ['star-wars-cake', 'Star Wars cake with a stormtrooper'], ['powerpuff-girls-cake', 'Powerpuff Girls cake in piped icing'], ['beach-cake', 'Beach cake with palm trees and blue buttercream waves'], ['minecraft-cake', 'Minecraft cake with a figure and candles on top'], ['pink-rose-cake', 'White cake with pink buttercream roses']],
     cookies: [['christmas-sweater-cookies', 'Christmas sweater cookies'], ['snow-globe-cookies', 'Snow globe cookies'], ['christmas-tree-cookies', 'Christmas tree cookies'], ['edmonton-oilers-cookies-wide', 'Edmonton Oilers logo and jersey cookies'], ['toy-story-cookies', 'Toy Story cookies for a baby shower'],
       ['easter-cookies', 'Easter cookies: bunnies, eggs and spring flowers'], ['logo-cookies-gift-boxes', 'Cookies with a coffee shop’s logo, packed in gift boxes'], ['eiffel-tower-cookies', 'Pink Eiffel Tower and heart cookies'], ['hockey-jersey-cookie', 'Sugar cookie iced as a hockey jersey'], ['gnome-cookies', 'Gnome cookies with red and green hats']],
-    cupcakes: [['snowboarder-cupcakes', 'Chocolate cupcakes with snowboarders on top'], ['buttercream-flower-cupcakes', 'Cupcakes with white and blue buttercream flowers'], ['star-wars-cupcakes', 'Star Wars cupcakes around a Death Star cake'],
+    cupcakes: [['snowboarder-cupcakes', 'Chocolate cupcakes with snowboarders on top'], ['buttercream-flower-cupcakes-close-up', 'Cupcakes with white and blue buttercream flowers'], ['star-wars-cupcakes', 'Star Wars cupcakes around a Death Star cake'],
       ['blue-and-white-cupcakes', 'Tray of nine cupcakes with blue and white buttercream flowers'], ['snowboard-cupcakes', 'Cupcakes with colourful snowboards and boots'], ['ski-goggle-cupcakes', 'Cupcakes with red ski goggles']],
     about: [['jenn-in-the-kitchen', 'Jenn in the kitchen, holding two big bags of dough', 'Baker/Owner'], ['jenn-and-her-mom', 'Jenn and her mom with boxes of baking', 'Christmas Market 2026, with my mom']]
   };
@@ -66,7 +66,7 @@
   const reviews = [
     ['sunset-wedding-cake-on-stand', 'Three-tier wedding cake in sunset colours', '“Jenn went above and beyond my expectations. She made a masterpiece that was beautiful and absolutely delicious!”', 'Michelle', 'Wedding cake'],
     ['biscoff-cinnamon-buns', 'Tray of cinnamon buns with white icing and Biscoff drizzle', '“I ordered Biscoff Cinnamon buns from Jenn for a Christmas dinner and they were so delicious!!”', 'Clem', 'Biscoff cinnamon buns'],
-    ['cinnamon-bun', 'Cinnamon bun on a plate with coloured dots', '“Christmas morning wouldn’t be the same without her cinnamon buns. They’ve become a tradition in our family that we look forward to every year.”', 'Patti', 'Cinnamon buns']
+    ['cinnamon-bun-wide', 'Cinnamon bun on a plate with coloured dots', '“Christmas morning wouldn’t be the same without her cinnamon buns. They’ve become a tradition in our family that we look forward to every year.”', 'Patti', 'Cinnamon buns']
   ];
   for (const box of $$('[data-part=reviews]')) box.innerHTML = `
     <h2>Reviews</h2>

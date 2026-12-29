@@ -1,6 +1,6 @@
 /* Baking Memories. Phone first, then tablet (from 46rem) and desktop (from 75rem).
    Colours, spaces, corners, text sizes and widths are tokens, with their names and values from Figma. A larger screen mostly gives the
-   same tokens other values, so the parts further down only use tokens. Rows and columns are flexbox. */
+   same tokens other values, so the rules themselves hardly change. Rows and columns are flexbox. */
 
 /* ---------- Tokens ---------- */
 
@@ -125,6 +125,7 @@
   --least-item: 18rem;
   --least-quantity: 10rem;
   --least-half: 24rem;
+  --least-post: 100%;
 
   /* Photos */
   --photo: 4 / 3;
@@ -143,6 +144,8 @@
   --wide-got: 18.5rem;
   --wide-call: 17.75rem;
   --wide-life: 47rem;
+  --wide-counter: none;
+  --wide-faq: none;
 }
 
 @media (min-width: 46rem) {
@@ -172,13 +175,14 @@
     --button-pair: 13.75rem;
 
     --slide: 24rem;
-    --slide-tall: 24rem;
+    --slide-tall: var(--slide);
     --portrait: 35rem;
     --photo-most: none;
     --photo-jenn: 30rem;
     --photo-item: 22.5rem;
     --item: 17rem;
-    --post: 20rem;
+    --photo-post: 20rem;                                       /* highest photo on a review card */
+    --least-post: 20rem;
     --label-left: var(--label-in);
 
     --wide-story: 33rem;
@@ -224,7 +228,6 @@
     --toggle: 3rem;
 
     --slide: 37.5rem;
-    --slide-tall: 37.5rem;
     --portrait: 37.5rem;
     --photo-jenn: 35rem;
     --photo-item: 28rem;
@@ -241,13 +244,12 @@
 /* ---------- Base ---------- */
 
 *, *::before, *::after { box-sizing: border-box; min-width: 0; margin: 0; padding: 0; }
-* { letter-spacing: .02em; font-optical-sizing: none !important; } /* with optical sizes, small letters get wider and lines break in other places than in Figma */
+* { letter-spacing: .02em; }
 [hidden] { display: none !important; }
 
 html {
   font-size: clamp(var(--smallest), 100vw / var(--frame) * 16, 100%);
   -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
-  scroll-padding-top: calc(var(--header) - 2 * var(--tuck));
   scrollbar-gutter: stable; /* the room for a scroll bar stays when the menu opens */
 }
 body { background: var(--cream); color: var(--ink); font: 400 var(--text-body) var(--sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
@@ -276,17 +278,14 @@ a, button, label { -webkit-tap-highlight-color: transparent; touch-action: manip
 @keyframes enter { from { opacity: 0; } }
 
 .top { display: flex; align-items: center; justify-content: space-between; height: var(--header); padding-inline: var(--side); background: var(--cream); }
-.top .phone { order: -1; }
 .links { display: none; }
-/* On phones the header sticks. The top of it scrolls away first. Once it sticks, the same amount is cut off below, so it is drawn as designed
-   at the top of the page and only as tall as the logo needs after that. */
-header { position: sticky; top: calc(-1 * var(--tuck)); z-index: 5; }
+header { position: relative; z-index: 5; }
 .top.stuck { clip-path: inset(0 0 var(--tuck)); }
-.top::after { content: ''; position: absolute; inset: auto 0 var(--tuck); height: 1px; background: var(--ink-12); opacity: 0; transition: opacity .15s; }
+.top::after { content: ''; position: absolute; inset: auto 0 var(--tuck); height: 1px; background: var(--ink-12); opacity: 0; transition: opacity var(--quick); }
 .top.stuck::after { opacity: 1; }
 
-.logo { position: relative; flex: none; width: var(--logo); border-radius: var(--radius-sm); transition: translate .15s; }
-.logo img { width: 100%; transition: opacity .15s; }
+.logo { position: relative; flex: none; width: var(--logo); border-radius: var(--radius-sm); transition: translate var(--quick); }
+.logo img { width: 100%; transition: opacity var(--quick); }
 .logo .arch { position: absolute; inset: 0; }
 .stuck .logo { translate: 0 var(--logo-lift); } /* the short bar has no room for the arched text */
 .stuck .arch { opacity: 0; }
@@ -317,6 +316,9 @@ header { position: sticky; top: calc(-1 * var(--tuck)); z-index: 5; }
 figure { position: relative; }
 figcaption { position: absolute; left: var(--label-in); bottom: var(--label-in); padding: var(--label-pad); border-radius: var(--radius-xl); background: var(--label); box-shadow: var(--shadow-label); font: 600 var(--text-tag) var(--sans); white-space: nowrap; }
 
+.hello img, .item img, .post > img { width: 100%; max-height: var(--photo-most); object-fit: cover; }
+.item img, .post > img { aspect-ratio: var(--photo); }
+
 /* Carousels: one photo in the middle, the next ones faded at its sides. --x is the place of a photo: -1 left, 0 in the middle, 1 right. */
 .car { display: flex; flex-direction: column; align-items: center; align-self: stretch; gap: var(--under); }
 .track { display: flex; align-self: stretch; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
@@ -339,15 +341,13 @@ figcaption { position: absolute; left: var(--label-in); bottom: var(--label-in);
 
 /* ---------- Home ---------- */
 
-.hero, .hello, .picks { display: flex; flex-direction: column; align-items: center; text-align: center; }
-.hero { gap: var(--space-24); color: var(--dark); }
-.hero .car { color: var(--ink); }
-.hero > p, .hero > .pair { order: 1; } /* on phones the photos come before the text */
+.hero, .hello, .picks { display: flex; flex-direction: column; align-items: center; }
+.hero { gap: var(--space-24); }
+.hero > p { color: var(--dark); text-align: center; }
 .badge { display: none; }
 
-.hello { gap: var(--title); }
+.hello { gap: var(--space-32); }
 .hello figure { align-self: stretch; margin-inline: var(--out); }
-.hello img { width: 100%; max-height: var(--photo-most); aspect-ratio: 14 / 11; object-fit: cover; }
 .hello figcaption, .item figcaption { left: var(--label-left); }
 .hello .words { display: contents; } /* on phones and tablets the photo comes between the title and the text */
 .hello h2 { order: -1; }
@@ -361,8 +361,7 @@ figcaption { position: absolute; left: var(--label-in); bottom: var(--label-in);
 /* ---------- Menu ---------- */
 
 .menu { display: flex; flex-direction: column; gap: var(--space-48); }
-.items { display: flex; flex-direction: column; align-self: stretch; gap: var(--between); margin-inline: var(--out); text-align: start; }
-.item img { width: 100%; max-height: var(--photo-most); aspect-ratio: var(--photo); object-fit: cover; }
+.items { display: flex; flex-direction: column; align-self: stretch; gap: var(--between); margin-inline: var(--out); }
 .item figcaption { max-width: calc(100% - 2 * var(--label-left)); white-space: normal; }
 .item h3 { font: 700 var(--text-item) var(--sans); color: var(--dark); text-align: start; }
 .item h3 span { font: 400 var(--text-tag) var(--sans); color: var(--ink-85); white-space: nowrap; }
@@ -381,16 +380,15 @@ figcaption { position: absolute; left: var(--label-in); bottom: var(--label-in);
 
 .reviews, .faq { display: flex; flex-direction: column; align-items: center; gap: var(--space-48); }
 .quotes { display: flex; flex-wrap: wrap; align-self: stretch; gap: var(--between); margin-inline: var(--out); }
-.post { display: flex; flex: 1 1 var(--post, 100%); flex-direction: column; border-width: 0 0 1px; border-radius: 0; overflow: hidden; }
-.post > img { width: 100%; max-height: var(--photo-most); aspect-ratio: var(--photo); object-fit: cover; }
+.post { display: flex; flex: 1 1 var(--least-post); flex-direction: column; border-width: 0 0 1px; border-radius: 0; overflow: hidden; }
 .post .words { display: flex; flex: 1; flex-direction: column; justify-content: space-between; gap: var(--space-24); padding: var(--space-32); }
 blockquote { font: 600 var(--text-quote) var(--sans); color: var(--dark); text-wrap: pretty; }
 .who { display: flex; flex-direction: column; align-items: flex-start; }
 .who img { width: var(--stars); margin-bottom: var(--space-12); }
-.who cite { font: 700 var(--text-name) var(--script); letter-spacing: .01em; color: var(--deep-brick); }
+.who b { font: 700 var(--text-name) var(--script); letter-spacing: .01em; color: var(--deep-brick); }
 .who small { font: 400 var(--text-caption) var(--sans); color: var(--ink-80); }
 
-.faq ul { display: flex; flex-direction: column; gap: var(--space-12); width: 100%; max-width: var(--wide-faq, none); }
+.faq ul { display: flex; flex-direction: column; gap: var(--space-12); width: 100%; max-width: var(--wide-faq); }
 .faq button { display: flex; align-items: center; justify-content: space-between; gap: var(--space-16); width: 100%; padding: var(--space-16) var(--space-16) var(--space-16) var(--space-20); border-radius: var(--radius-lg); text-align: start; }
 .faq .round { width: var(--toggle); height: var(--toggle); transition: rotate var(--calm) var(--ease); }
 .faq [aria-expanded=true] .round { rotate: 180deg; }
@@ -420,7 +418,9 @@ blockquote { font: 600 var(--text-quote) var(--sans); color: var(--dark); text-w
 
 [data-spot] { scroll-margin-top: var(--space-32); }
 [data-spot]:focus-visible { box-shadow: none; }
-.ask, .done { display: flex; flex-direction: column; gap: var(--space-48); }
+.ask, .done { display: flex; flex-direction: column; }
+.ask { gap: var(--space-48); }
+.done { gap: var(--space-16); }
 .form, .sent { margin-inline: var(--out); border-width: 1px 0; border-radius: 0; }
 .form { display: flex; flex-wrap: wrap; gap: var(--space-48) var(--space-64); padding: var(--space-32); font: 400 var(--text-field) var(--sans); }
 .set, .field, .rows, .mix, .pills, .finish { display: flex; flex-direction: column; }
@@ -428,18 +428,18 @@ blockquote { font: 600 var(--text-quote) var(--sans); color: var(--dark); text-w
 .field { gap: var(--space-8); }
 .field > label, .label { font-weight: 600; }
 .field small { margin-left: var(--space-4); font: inherit; font-weight: 400; color: var(--ink-70); }
-.line { display: flex; flex-wrap: wrap; gap: var(--space-24); } /* fields share a row where there is room for them */
-.line > .field { flex: 1 1 var(--least-field); }
+.fields { display: flex; flex-wrap: wrap; gap: var(--space-24); } /* fields share a row where there is room for them */
+.fields > .field { flex: 1 1 var(--least-field); }
 
-.box { position: relative; display: flex; align-items: center; width: 100%; height: var(--field); padding-inline: var(--space-16); border: 1.5px solid var(--ink-55); border-radius: var(--radius-md); background: var(--cream); color: var(--ink); font: inherit; font-size: max(16px, 1em); appearance: none; -webkit-appearance: none; } /* below 16px, iPhones zoom in on a field */
+.box { position: relative; display: flex; align-items: center; width: 100%; height: var(--field); padding-inline: var(--space-16); border: 1.5px solid var(--ink-55); border-radius: var(--radius-md); background: var(--cream); color: var(--ink); font: inherit; font-size: max(16px, 1em); appearance: none; } /* below 16px, iPhones zoom in on a field */
 .box::placeholder { color: var(--ink-70); opacity: 1; }
 textarea.box { height: var(--field-tall); padding-block: var(--space-16); resize: none; }
 .field:has(textarea) { flex-grow: 1; } /* a long text field fills what is left of its column */
 .field textarea { flex-grow: 1; }
-.box:focus, .box:focus-within { border: 2px solid var(--dark); box-shadow: var(--ring); }
+.box:focus-within { border: 2px solid var(--dark); box-shadow: var(--ring); }
 .box .i { flex: none; width: var(--space-24); height: var(--space-24); color: var(--brick); pointer-events: none; }
 .pick .i { position: absolute; right: var(--space-16); }
-.pick select { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0 var(--space-48) 0 var(--space-16); border: 0; border-radius: inherit; background: none; color: var(--ink); font: inherit; appearance: none; -webkit-appearance: none; outline: 0; box-shadow: none; overflow: hidden; white-space: normal; text-overflow: ellipsis; } /* with the page zoomed in, the longest name takes two lines */
+.pick select { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0 var(--space-48) 0 var(--space-16); border: 0; border-radius: inherit; background: none; color: var(--ink); font: inherit; appearance: none; outline: 0; box-shadow: none; overflow: hidden; white-space: normal; text-overflow: ellipsis; } /* with the page zoomed in, the longest name takes two lines */
 .pick select:invalid { color: var(--ink-70); }
 .date { justify-content: space-between; color: var(--ink-70); }
 .date.filled { color: var(--ink); }
@@ -458,7 +458,7 @@ textarea.box { height: var(--field-tall); padding-block: var(--space-16); resize
 .mixing .qty { align-items: center; }
 .mixing .qty .round { margin: 0; }
 .mixing .qty, .row > .top-up, .row > .mix { flex-basis: 100%; }
-.mix { gap: var(--space-16); max-width: var(--wide-counter, none); }
+.mix { gap: var(--space-16); max-width: var(--wide-counter); }
 .kind, .step { display: flex; align-items: center; gap: var(--space-8); }
 .kind { justify-content: space-between; }
 .step { flex: none; }
@@ -493,8 +493,7 @@ textarea.box { height: var(--field-tall); padding-block: var(--space-16); resize
 .photos.has .drop b { display: none; }
 .thumb { position: relative; width: var(--thumb); height: var(--thumb); border-radius: var(--radius-md); overflow: hidden; }
 .thumb img { width: 100%; height: 100%; object-fit: cover; }
-.thumb button { position: absolute; top: var(--space-4); right: var(--space-4); width: var(--space-32); height: var(--space-32); border-radius: var(--radius-full); background: var(--paper); color: var(--brick); }
-.thumb .i { width: 100%; height: 100%; }
+.thumb .round { position: absolute; top: var(--space-4); right: var(--space-4); width: var(--space-32); height: var(--space-32); background: var(--paper); }
 .file { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
 .photos:has(+ .file:focus-visible) .drop { box-shadow: var(--ring); }
 
@@ -503,19 +502,13 @@ textarea.box { height: var(--field-tall); padding-block: var(--space-16); resize
 
 /* After sending */
 .sent { display: flex; flex-direction: column; align-items: center; gap: var(--space-24); padding: var(--space-48) var(--space-24); font: 400 var(--text-answer) var(--sans); text-align: center; outline: 0; box-shadow: none; }
-.tick { display: flex; padding: var(--space-20); border-radius: var(--radius-full); background: var(--blush); color: var(--brick); }
+.tick { padding: var(--space-20); border-radius: var(--radius-full); background: var(--blush); color: var(--brick); }
 .tick .i { width: var(--space-40); height: var(--space-40); }
 .got { max-width: var(--wide-got); }
-.call { color: var(--ink-85); }
-.sent .call { max-width: var(--wide-call); }
-.sent .call span { display: inline-block; } /* two sentences beside each other where they fit */
-.sent .call a { color: var(--brick); text-decoration: underline; text-underline-offset: .15em; white-space: nowrap; }
-.demo { margin-top: calc(-1 * var(--space-32)); font: 400 var(--text-caption) var(--sans); text-align: center; color: var(--ink-70); }
-
-/* The order form is the last thing on the Menu page. On phones it stands right on the footer. */
-[data-page=menu] { padding-bottom: 0; }
-[data-page=menu] .form { border-bottom-width: 0; }
-[data-page=menu] .done { padding-bottom: var(--space-48); }
+.call { max-width: var(--wide-call); color: var(--ink-85); }
+.call span { display: inline-block; } /* two sentences beside each other where they fit */
+.call a { color: var(--brick); text-decoration: underline; text-underline-offset: .15em; white-space: nowrap; }
+.demo { font: 400 var(--text-caption) var(--sans); text-align: center; color: var(--ink-70); }
 
 /* ---------- Footer ---------- */
 
@@ -535,7 +528,7 @@ textarea.box { height: var(--field-tall); padding-block: var(--space-16); resize
 .credit { padding: var(--space-16) var(--space-32) calc(var(--space-16) + env(safe-area-inset-bottom, 0px)); background: var(--black); font: 500 1rem/1.25 var(--sans); text-align: center; }
 .credit a { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .45rem .6rem; padding-block: var(--space-8); color: var(--cream); }
 .credit a > span { flex: none; white-space: nowrap; }
-.credit .pill { --turn: 0deg; position: relative; display: inline-flex; align-items: center; gap: .45rem; padding: var(--space-4) .7rem var(--space-4) var(--space-4); border-radius: var(--radius-lg); isolation: isolate; }
+.credit .pill { position: relative; display: inline-flex; align-items: center; gap: .45rem; padding: var(--space-4) .7rem var(--space-4) var(--space-4); border-radius: var(--radius-lg); isolation: isolate; }
 .credit canvas { position: absolute; top: -8px; left: -8px; z-index: -1; width: calc(100% + 16px); height: calc(100% + 16px); pointer-events: none; }
 .credit img { width: var(--space-24); height: var(--space-24); border-radius: var(--radius-full); object-fit: cover; }
 .credit svg { display: block; width: 9.442em; height: 1em; overflow: visible; }
@@ -559,7 +552,7 @@ nav [aria-current] { text-decoration: underline; text-decoration-thickness: .08e
 .nav .contact .round { background: var(--paper); color: var(--dark); }
 /* It opens with a copy of the page header exactly on top of the page header, so the logo stands still. Below it, a cream sheet fades in
    first and the links follow. On the way out the links go first. .shown is the open state, and a second tap turns the fades round midway. */
-.nav .top { flex: none; position: relative; translate: 0 var(--up, 0); clip-path: inset(0); transition: translate .15s, clip-path .15s; }
+.nav .top { flex: none; position: relative; translate: 0 var(--up, 0); clip-path: inset(0); transition: translate var(--quick), clip-path var(--quick); }
 .nav .top.stuck { clip-path: inset(0 0 var(--tuck)); }
 .nav::before { content: ''; position: fixed; inset: 0; z-index: -1; background: var(--cream); opacity: 0; transition: opacity .16s .05s ease-out; }
 .nav > :not(.top) { opacity: 0; translate: 0 calc(-1 * var(--space-8)); transition: opacity .08s ease-out, translate .16s ease-out; }
@@ -574,35 +567,46 @@ nav [aria-current] { text-decoration: underline; text-decoration-thickness: .08e
 /* Tap areas stay about 44px when the design shrinks to a narrower phone */
 .top .round, .burger, .arrows .round, .qty .round, .step .round, .add, .contact a { position: relative; }
 :is(.top .round, .burger, .arrows .round, .qty .round, .step .round, .add, .contact a)::after { content: ''; position: absolute; inset: calc(-1 * var(--space-8)); }
-.thumb button::after { content: ''; position: absolute; inset: calc(-1 * var(--space-12)); }
+.thumb .round::after { content: ''; position: absolute; inset: calc(-1 * var(--space-12)); }
+
+/* ---------- Only on phones ---------- */
+
+@media not all and (min-width: 46rem) {
+  /* The header sticks. The top of it scrolls away first. Once it sticks, the same amount is cut off below, so it is drawn as designed
+     at the top of the page and only as tall as the logo needs after that. */
+  header { position: sticky; top: calc(-1 * var(--tuck)); }
+  html { scroll-padding-top: calc(var(--header) - 2 * var(--tuck)); }
+  .top .phone { order: -1; }
+
+  .hero > p, .hero > .pair { order: 1; } /* the photos come before the text */
+
+  /* The order form is the last thing on the Menu page and stands right on the footer */
+  [data-page=menu] { padding-bottom: 0; }
+  [data-page=menu] .form { border-bottom-width: 0; }
+  [data-page=menu] .done { padding-bottom: var(--space-48); }
+}
 
 /* ---------- Tablet ---------- */
 
 @media (min-width: 46rem) {
-  html { scroll-padding-top: 0; }
-
   /* Header: logo, links, phone. It scrolls away with the page. */
-  header { position: relative; top: 0; }
   .top { gap: var(--space-24); }
-  .top .phone { order: 0; }
   .top .logo { translate: 0 var(--logo-lift); }
   .top .arch, .burger { display: none; }
   .links { display: flex; gap: var(--space-24); margin-left: auto; font: 400 var(--text-nav) var(--sans); text-align: center; color: var(--dark); }
   .links a { padding-block: var(--space-8); border-radius: var(--radius-sm); }
   .links [aria-current] { font-weight: 700; }
-  .links a::after { content: attr(data-text); display: block; height: 0; overflow: hidden; visibility: hidden; font-weight: 700; } /* room for the bold version, so the links stay in place */
+  .links a::after { content: attr(data-text); display: block; height: 0; visibility: hidden; font-weight: 700; } /* room for the bold version, so the links stay in place */
 
   /* Home */
-  .hero > p, .hero > .pair { order: 0; }
   .hero > p br { display: none; }
   .badge { display: block; width: var(--logo-hero); }
   .hero .car { margin-top: var(--space-16); }
-  .hello { gap: var(--space-32); }
   .hello figure { align-self: center; width: var(--photo-jenn); }
   .hello img { border-radius: var(--radius-xl); }
 
   /* Carousels stay within the content, which hides a part of the photos at the sides. That part is cut off with round corners,
-     and the rest of the photo moves to the middle of what is left. */
+     and the rest of the photo moves to the middle of what is left. 1.45 = one photo further, plus half a photo at .9 of its size. */
   .car:not(.one) { container-type: inline-size; }
   .car:not(.one) figure { --hidden: max(0px, (var(--slide) * 1.45 - 50cqw) / .9); --left: max(0px, -1 * var(--x) * var(--hidden)); --right: max(0px, var(--x) * var(--hidden)); clip-path: inset(0 var(--right) 0 var(--left) round var(--radius-xl)); }
   .car:not(.one) img { object-position: calc(50% + (var(--left) - var(--right)) / 2) 0; } /* not translate: with that, Safari loses about one in ten swipes on a trackpad */
@@ -610,14 +614,14 @@ nav [aria-current] { text-decoration: underline; text-decoration-thickness: .08e
 
   /* Menu items: photo beside the words */
   .item { display: flex; min-height: var(--item); background: var(--paper); border: 1px solid var(--ink-12); border-radius: var(--radius-xl); overflow: hidden; }
-  .item figure { flex: none; width: var(--photo-item); }
-  .item img { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; }
+  .item figure { width: var(--photo-item); }
+  .item img { position: absolute; inset: 0; height: 100%; }
   .item .words { flex: 1; justify-content: space-between; padding: var(--space-24); }
   .band { flex-direction: row; justify-content: space-between; }
 
   /* Cards with corners, inside the content */
   .post, .form, .sent { border-width: 1px; border-radius: var(--radius-xl); }
-  .post > img { max-height: var(--post); }
+  .post > img { max-height: var(--photo-post); }
   .form { padding: var(--space-48); }
   [data-form=order] .set { flex-basis: var(--least-half); }
   .halves { column-gap: var(--space-64); }
@@ -629,9 +633,6 @@ nav [aria-current] { text-decoration: underline; text-decoration-thickness: .08e
   .finish { align-items: flex-start; }
   .sent { padding: var(--space-96) var(--space-48); }
   .got { text-wrap: balance; }
-  [data-page=menu] { padding-bottom: var(--section); }
-  [data-page=menu] .form { border-bottom-width: 1px; }
-  [data-page=menu] .done { padding-bottom: 0; }
 
   .contact { gap: var(--space-24); }
   .legal { gap: var(--space-12); }
@@ -647,10 +648,9 @@ nav [aria-current] { text-decoration: underline; text-decoration-thickness: .08e
   [data-page=home] { --page-top: var(--space-24); }
   .hero .car { margin-top: var(--space-24); }
   .car:not(.one) figcaption { left: calc(var(--label-in) + var(--left)); opacity: 1; }
-  .hello { flex-direction: row; gap: var(--space-96); text-align: start; }
+  .hello { flex-direction: row; gap: var(--space-96); }
   .hello .words { display: flex; flex: 1; flex-direction: column; align-items: flex-start; gap: var(--space-24); }
-  .hello figure { flex: none; }
-  .hello h2, .story { text-align: start; }
+  .story { text-align: start; }
   .picks > .band { margin-top: var(--space-16); }
 
   .menu { gap: var(--space-64); }
@@ -667,7 +667,7 @@ nav [aria-current] { text-decoration: underline; text-decoration-thickness: .08e
   .life { flex-direction: row; }
   .life > * { flex: 1; }
   .about .story { margin-inline: 0; }
-  .car.one { align-self: flex-start; max-width: none; }
+  .car.one { align-self: flex-start; }
   .ask .intro + .form { margin-top: var(--space-16); }
   .finish { align-items: center; gap: var(--space-32); text-align: center; }
 
@@ -684,19 +684,19 @@ nav [aria-current] { text-decoration: underline; text-decoration-thickness: .08e
 /* Everything that can be pressed answers, with the hover states of the Figma components. Only for a real pointer, so nothing stays lit
    after a tap on a phone. The way in is quick, the way out a little slower, and a press shows at once. */
 @media (hover: hover) {
-  .btn, .round, .faq .round, .pills label, .drop, .box, .thumb button, .add, nav a, .contact a, .call a, .burger span { transition: --from var(--calm), --to var(--calm), background-color var(--calm), color var(--calm), border-color var(--calm), box-shadow var(--calm), rotate var(--calm) var(--ease), translate .2s var(--ease), opacity .1s; }
-  :is(.btn, .round, .pills label, .drop, .box, .thumb button, .add, nav a, .contact a, .call a):hover, :is(.add, .drop, .faq button, .contact a):hover .round { transition-duration: var(--quick), var(--quick), var(--quick), var(--quick), var(--quick), var(--quick), var(--calm), .2s, .1s; }
+  .btn, .round, .faq .round, .pills label, .drop, .box, .add, nav a, .contact a, .call a, .burger span { transition: --from var(--calm), --to var(--calm), background-color var(--calm), color var(--calm), border-color var(--calm), box-shadow var(--calm), rotate var(--calm) var(--ease), opacity .1s; }
+  :is(.btn, .round, .pills label, .drop, .box, .add, nav a, .contact a, .call a):hover, :is(.add, .drop, .faq button, .contact a):hover .round { transition-duration: var(--quick), var(--quick), var(--quick), var(--quick), var(--quick), var(--quick), var(--calm), .1s; }
   .btn:active { transition: none; }
-  .btn.main:hover:not(:active) { --from: var(--brick); --to: var(--deep-brick); box-shadow: var(--shadow-button-hover); }
+  .btn.main:hover:not(:active, :focus-visible) { --from: var(--brick); --to: var(--deep-brick); box-shadow: var(--shadow-button-hover); }
   .btn.line:hover:not(:active) { color: var(--deep-brick); background: var(--blush); }
   .band .btn.line:hover:not(:active) { color: var(--deep-brick); background: var(--cream); border-color: var(--cream); }
-  .round:hover:not([aria-disabled=true]), .thumb button:hover, :is(.add, .drop, .faq button, .nav .contact a):hover .round { background: var(--brick); color: var(--cream); }
+  .round:hover:not([aria-disabled=true]), :is(.add, .drop, .faq button, .nav .contact a):hover .round { background: var(--brick); color: var(--cream); }
   .foot .contact a:hover .round { background: var(--cream); color: var(--deep-brick); }
-  .add:hover, .sent .call a:hover { color: var(--deep-brick); }
+  .add:hover, .call a:hover { color: var(--deep-brick); }
   nav a:hover, .nav .contact a:hover { color: var(--brick); }
   .foot .contact a:hover { text-decoration: underline; text-underline-offset: .2em; }
   .pills label:hover:not(:has(:checked)), .drop:hover { background: var(--blush); border-color: var(--brick); }
-  .box:hover:not(:focus, :focus-within) { border-color: var(--dark); }
+  .box:hover:not(:focus-within) { border-color: var(--dark); }
   .burger:hover span { background: var(--deep-brick); }
   .credit a:hover > span:first-child { text-decoration: underline; text-underline-offset: .15em; } /* as on the Avenue Boxing Club site */
   .pick select, .date input { cursor: pointer; }

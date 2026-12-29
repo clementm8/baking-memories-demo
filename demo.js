@@ -48,12 +48,6 @@
     about: [['jenn-in-the-kitchen', 'Jenn in the kitchen, holding two big bags of dough', 'Baker/Owner'], ['jenn-and-her-mom', 'Jenn and her mom with boxes of baking', 'Christmas Market 2026, with my mom']]
   };
 
-  const social = [
-    ['instagram', 'Instagram', 'https://www.instagram.com/bakingmemories1994'],
-    ['facebook', 'Facebook', 'https://www.facebook.com/bakingmemories1994'],
-    ['tiktok', 'TikTok'] // The address on the current site is broken, so this one has no link yet.
-  ];
-
   for (const ul of $$('[data-items]')) ul.innerHTML = items.filter(i => ul.dataset.items === 'menu' || i.home).map(i => `
     <li class="item">
       <figure>${photo(i.photo, i.alt)}<figcaption><h3>${i.name} <span>(${i.count})</span></h3></figcaption></figure>
@@ -72,14 +66,12 @@
   for (const box of $$('[data-part=reviews]')) box.innerHTML = `
     <h2>Reviews</h2>
     <ul class="quotes">${reviews.map(([picture, alt, quote, name, what]) => `
-      <li class="card post">${photo(picture, alt)}<div class="words"><blockquote>${quote}</blockquote><div class="who"><img src="img/stars.svg" width="126" height="22" alt="Five stars"><cite>${name}</cite><small>${what}</small></div></div></li>`).join('')}
+      <li class="card post">${photo(picture, alt)}<div class="words"><blockquote>${quote}</blockquote><div class="who"><img src="img/stars.svg" width="126" height="22" alt="Five stars"><b>${name}</b><small>${what}</small></div></div></li>`).join('')}
     </ul>
     <a class="btn line" href="https://share.google/gN1J8Z1OR7b7aXRw3" target="_blank" rel="noopener">See my reviews on Google</a>`;
 
   for (const box of $$('[data-part=faq]')) box.innerHTML = `<h2>Questions?</h2><ul>${questions.map(([q, ...answer]) => `
     <li class="card"><button type="button" aria-expanded="false">${q}<span class="round">${icon('down')}</span></button><div class="answer"><div>${answer.map(p => `<p>${p}</p>`).join('')}</div></div></li>`).join('')}</ul>`;
-
-  for (const box of $$('[data-social]')) box.innerHTML = social.map(([id, name, url]) => url ? `<a href="${url}" target="_blank" rel="noopener" aria-label="${name}">${icon(id)}</a>` : `<span role="img" aria-label="${name}">${icon(id)}</span>`).join('');
 
   document.addEventListener('click', e => {
     const b = e.target.closest('.faq button');
@@ -315,13 +307,13 @@
   };
   for (const input of $$('input[type=date]')) for (const type of ['input', 'change']) input.addEventListener(type, () => drawDate(input));
 
-  // Chosen photos only show on this phone. They are not uploaded.
+  // Chosen photos only show on this device. They are not uploaded.
   const photos = $('#photos'), picker = $('#custom-photos');
   let shots = [];
   const drawPhotos = () => {
     $$('.thumb', photos).forEach(t => t.remove());
     photos.classList.toggle('has', shots.length > 0);
-    $('.drop', photos).insertAdjacentHTML('beforebegin', shots.map((src, i) => `<div class="thumb"><img src="${src}" alt="Your photo ${i + 1}"><button type="button" data-shot="${i}" aria-label="Remove photo ${i + 1}">${icon('x')}</button></div>`).join(''));
+    $('.drop', photos).insertAdjacentHTML('beforebegin', shots.map((src, i) => `<div class="thumb"><img src="${src}" alt="Your photo ${i + 1}"><button class="round" type="button" data-shot="${i}" aria-label="Remove photo ${i + 1}">${icon('x')}</button></div>`).join(''));
   };
   const dropShots = gone => { gone.forEach(URL.revokeObjectURL); shots = shots.filter(s => !gone.includes(s)); drawPhotos(); };
   picker.addEventListener('change', () => { shots.push(...[...picker.files].map(f => URL.createObjectURL(f))); picker.value = ''; drawPhotos(); });

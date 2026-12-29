@@ -130,15 +130,15 @@ figcaption { position: absolute; left: 1rem; bottom: .875rem; padding: .375rem .
 .reviews { display: grid; justify-items: center; }
 /* The cards go from edge to edge of the phone, with clear space between them */
 .quotes { display: grid; justify-self: stretch; gap: 3rem; margin: 3rem -2rem; }
-/* The words on top, then who said them. A cake without background stands in the bottom right corner. */
-.quotes .card { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1.5rem .75rem; padding: 2rem; border-width: 1px 0; border-radius: 0; overflow: hidden; }
-.quotes blockquote { text-wrap: pretty; --size: 21; grid-column: 1 / -1; margin: 0; font-weight: 600; font-size: 1.3125rem; line-height: 1.75rem; letter-spacing: 0; color: var(--dark); }
-.who { align-self: end; display: grid; justify-items: start; }
+/* The photo goes across the top of the card. Under it the review, then who wrote it. */
+.quotes .card { border-width: 0 0 1px; border-radius: 0; }
+.quotes .card > img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.words { display: flex; flex-direction: column; gap: 1.5rem; padding: 2rem; }
+.quotes blockquote { text-wrap: pretty; --size: 21; margin: 0; font-weight: 600; font-size: 1.3125rem; line-height: 1.75rem; letter-spacing: 0; color: var(--dark); }
+.who { display: flex; flex-direction: column; align-items: flex-start; }
 .who img { width: 6.5rem; margin-bottom: .75rem; }
 .who cite { font: 700 2.25rem/2.375rem Kalam, cursive; color: var(--deep); }
 .who small { font-size: 1rem; line-height: 1.5rem; color: var(--soft); }
-.quotes .cake { width: auto; height: 17.5rem; margin: -.5rem 0 -2.75rem; }
-.quotes .shot { grid-column: 1 / -1; width: calc(100% + 4rem); max-width: none; height: auto; aspect-ratio: 377 / 284; margin: .5rem -2rem -2rem; object-fit: cover; } /* a photo with a background goes across the whole card */
 
 /* Questions */
 .faq ul { display: grid; gap: .75rem; margin-top: 3rem; }

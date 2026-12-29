@@ -1,6 +1,7 @@
 /* The Figma phone screens are 443px wide. 1rem is 16 design pixels at that width and shrinks
    with the phone, so every phone shows the same layout and line breaks as the design. */
 html { font-size: min(16px, 3.6118vw); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+@media not all and (min-width: 28.5rem) { html { font-size: 3.6118vw; } } /* phones up to where the blush sides start: the page fills them too */
 :root {
   color-scheme: light;
   --cream: #FEFBF5; --paper: #FFFFFF; --blush: #F5DCD6; --brick: #AE332B; --deep: #8E2420; --dark: #582622; --ink: #2F2928;
@@ -81,14 +82,16 @@ html { scroll-padding-top: 4.75rem; scrollbar-gutter: stable; } /* the room for 
 .car:not(.one) { margin-inline: -2rem; }
 .car:not(.one) .track { padding-inline: calc(50% - 8.25rem); }
 .track figure { flex: none; position: relative; width: 16.5rem; height: 18.75rem; border-radius: 1.5rem; overflow: hidden; scroll-snap-align: center; scroll-snap-stop: always; background: var(--blush); opacity: calc(1 - .45 * var(--d, 0)); transform: scale(calc(1 - .1 * var(--d, 0))); }
-/* The photos shrink while the row moves. On a Mac, Safari then pulls the row back at every step of a trackpad swipe, unless each photo has its own layer. */
-@media (pointer: fine) { .car:not(.one) figure { will-change: transform; } }
+/* The photos shrink and fade while the row moves. On a Mac, Safari then pulls the row back during a trackpad swipe and when a photo arrives,
+   unless each photo has its own layer and none is ever fully opaque. The missing thousandth cannot be seen. */
+@media (pointer: fine) { .car:not(.one) figure { will-change: transform; opacity: calc(.999 - .449 * var(--d, 0)); } }
 .track img { width: 100%; height: 100%; object-fit: cover; }
 figcaption { position: absolute; left: 1rem; bottom: .875rem; padding: .375rem .875rem; border-radius: 99px; background: rgb(255 253 248 / .92); box-shadow: 0 6px 18px -8px rgb(0 0 0 / .35); font-weight: 600; font-size: 1rem; line-height: 1.5rem; white-space: nowrap; }
 .track figcaption { opacity: calc(1 - 2 * var(--d, 0)); }
 .one .track { gap: 1rem; border-radius: 1.5rem; }
 .one figure { width: 100%; height: 25rem; opacity: 1; transform: none; }
 .one figcaption { bottom: 1rem; opacity: 1; }
+[data-car=hero]:empty { height: 23rem; } /* keeps the room free until the script has arrived, so the buttons below do not jump */
 .arrows { display: flex; gap: 1.5rem; }
 .arrows .round:active { background: var(--brick); color: var(--cream); }
 
@@ -182,7 +185,7 @@ textarea.box { height: 9rem; padding-block: 1rem; line-height: 1.5625rem; resize
 .box:focus, .box:focus-within { outline: 0; border: 2px solid var(--dark); box-shadow: var(--ring); }
 .box .i { flex: none; width: 1.5rem; height: 1.5rem; color: var(--brick); pointer-events: none; }
 .pick .i { position: absolute; right: 1rem; }
-.pick select { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0 3.25rem 0 1rem; border: 0; border-radius: inherit; background: none; color: var(--ink); font: inherit; line-height: 1.4375rem; letter-spacing: inherit; appearance: none; -webkit-appearance: none; outline: 0; box-shadow: none; overflow: hidden; white-space: normal; text-overflow: ellipsis; } /* the longest name takes two lines */
+.pick select { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0 3.25rem 0 1rem; border: 0; border-radius: inherit; background: none; color: var(--ink); font: inherit; line-height: 1.4375rem; letter-spacing: inherit; appearance: none; -webkit-appearance: none; outline: 0; box-shadow: none; overflow: hidden; white-space: normal; text-overflow: ellipsis; } /* with the page zoomed in, the longest name takes two lines */
 .pick select:invalid { color: var(--hint); }
 .date { justify-content: space-between; color: var(--hint); }
 .date.filled { color: var(--ink); }

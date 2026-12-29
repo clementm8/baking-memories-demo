@@ -91,11 +91,13 @@
 
     const track = $('.track', car), slides = [...track.children];
     // current: the photo in the middle. target: the one an arrow is moving to. turned: the phone was just turned. looked: rest looked once already.
-    let pitch = 0, current = first + start, target = null, held = false, turned = false, looked = false, timer;
+    // pad: a trackpad moved the row. again: the row may start for the target once more.
+    let pitch = 0, current = first + start, target = null, held = false, turned = false, looked = false, pad = false, again = false, timer;
     const paint = () => { const x = track.scrollLeft / pitch; slides.forEach((s, i) => s.style.setProperty('--d', Math.min(1, Math.abs(i - x)).toFixed(3))); };
     const place = i => { current = i; track.scrollLeft = i * pitch; paint(); };
-    const wait = () => { clearTimeout(timer); timer = setTimeout(rest, turned ? 500 : 160); };
-    const go = by => { turned = false; target = Math.max(0, Math.min(slides.length - 1, (target ?? current) + by)); track.scrollTo({ left: target * pitch, behavior: still.matches ? 'auto' : 'smooth' }); wait(); };
+    // The page is not told when fingers leave a trackpad. So a row that a trackpad left beside a photo gets a second longer, or it would jump under resting fingers.
+    const wait = () => { clearTimeout(timer); timer = setTimeout(rest, turned ? 500 : pad && looked ? 1000 : 160); };
+    const go = by => { again = !!by; turned = false; target = Math.max(0, Math.min(slides.length - 1, (target ?? current) + by)); track.scrollTo({ left: target * pitch, behavior: still.matches ? 'auto' : 'smooth' }); wait(); };
 
     // The space between the photos changes when the phone is turned or the page is shown. After a turn the browser also moves the row
     // by itself, sometimes for a while. So the photo from before the turn counts, until the row is at rest or someone touches it.
@@ -110,18 +112,21 @@
       return turned;
     };
     // Runs when nothing has moved for a moment. A row that stands beside a photo, or has yet to start moving to one, gets a second look first.
+    // Just after a swipe or another tap, some browsers pull the row back while an arrow moves it. Then it starts for that photo once more.
     const rest = () => {
       if (measure() || held || !pitch) return;
-      const home = first + current % n, beside = Math.abs(track.scrollLeft / pitch - current) > .02;
-      if (!turned && !looked && (beside || (target ?? current) !== current)) { looked = true; wait(); return; }
+      const home = first + current % n, beside = Math.abs(track.scrollLeft / pitch - current) > .02, short = (target ?? current) !== current;
+      if (!turned && !looked && (beside || short)) { looked = true; again && short ? go(0) : wait(); return; }
+      if (beside && pad) { pad = false; go(0); return; } // the fingers may still be on the trackpad, so the row glides to the photo
       if (beside || current !== home) place(home);
       target = null;
-      turned = looked = false;
+      turned = looked = pad = false;
     };
 
     track.addEventListener('scroll', () => { measure(); if (!pitch) return; if (!turned) current = Math.round(track.scrollLeft / pitch); looked = false; paint(); wait(); }, { passive: true });
     track.addEventListener('touchstart', () => { held = true; target = null; turned = false; }, { passive: true });
-    for (const end of ['touchend', 'touchcancel']) track.addEventListener(end, e => { held = e.touches.length > 0; wait(); }, { passive: true });
+    for (const end of ['touchend', 'touchcancel']) track.addEventListener(end, e => { held = [...e.touches].some(t => track.contains(t.target)); wait(); }, { passive: true });
+    track.addEventListener('wheel', e => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { pad = true; target = null; } }, { passive: true });
     track.addEventListener('keydown', e => { const by = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (by) { e.preventDefault(); go(by); } });
     const [prev, next] = $$('.arrows button', car);
     prev.addEventListener('click', () => go(-1));
@@ -138,15 +143,18 @@
   const spots = Object.fromEntries($$('[data-spot]').map(s => [s.dataset.spot, s.closest('[data-page]').dataset.page]));
   const here = () => { const h = location.hash.slice(1); return spots[h] || pages.some(p => p.dataset.page === h) ? h : 'home'; };
   const scrolls = new Map();
-  let now = null, clicked = false, ordered = null;
+  let now = null, ordered = null;
+  // Every step in the history gets a number, so Back finds the right place on a screen that was visited twice. A step without a number is new.
+  const step = () => { if (!history.state) history.replaceState(Date.now() + Math.random(), ''); return history.state; };
 
   const show = (name, back) => {
     const page = spots[name] || name, changed = !pages.some(p => p.dataset.page === page && !p.hidden);
     if (changed) for (const p of pages) { p.hidden = p.dataset.page !== page; p.classList.toggle('enter', !p.hidden); }
-    if (changed) { carousels.forEach(measure => measure()); $$('[data-form]').forEach(reopen); }
+    if (changed) carousels.forEach(measure => measure());
+    if (changed && !back) $$(`[data-page=${page}] [data-form]`).forEach(reopen); // Back shows a thank you again as it was
     for (const a of $$('nav a', nav)) a.hash === '#' + page ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
     const behavior = changed || back || still.matches ? 'instant' : 'smooth';
-    if (back) scrollTo({ top: scrolls.get(name) || 0, behavior });
+    if (back) scrollTo({ top: scrolls.get(step()) || 0, behavior });
     else if (spots[name]) {
       // With more items in the form, the one just ordered can lie below the screen. Then the page goes to that item, not to the title.
       const spot = $(`[data-spot="${name}"]`), rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
@@ -154,10 +162,12 @@
       (below ? ordered : spot).scrollIntoView({ behavior });
     }
     else scrollTo({ top: 0, behavior });
-    now = name;
+    now = step();
     ordered = null;
     history.scrollRestoration = 'manual'; // set every time, because Safari starts each new place in the history without it
   };
+  // For the same reason Safari no longer puts someone back who left for another site, so the page does.
+  addEventListener('pagehide', () => { const top = scrollY; addEventListener('pageshow', () => scrollTo({ top, behavior: 'instant' }), { once: true }); });
 
   const bar = $('.site > .top');
   const stick = () => bar.classList.toggle('stuck', bar.offsetTop > 0);
@@ -201,9 +211,8 @@
     closeNav();
     const name = a.hash.slice(1);
     if (name === here() && (location.hash || name === 'home')) { e.preventDefault(); show(name); }
-    else clicked = true;
   });
-  addEventListener('hashchange', () => { lock(false); closeNav(); scrolls.set(now, scrollY); show(here(), !clicked); clicked = false; if (nav.open) align(); });
+  addEventListener('hashchange', () => { lock(false); closeNav(); scrolls.set(now, scrollY); show(here(), !!history.state); if (nav.open) align(); });
 
   /* ---------- Forms: they look and feel real, but nothing is sent ---------- */
 
@@ -218,7 +227,7 @@
   rows.innerHTML = items.map((_, n) => `
     <div class="row"${n ? ' hidden' : ''}>
       <div class="field"><label for="item-${n + 1}">Item</label><div class="box pick"><select id="item-${n + 1}" required><option value="">Choose an item</option>${items.map(i => `<option>${i.name}</option>`).join('')}</select>${icon('chevron')}</div></div>
-      <div class="qty"><div class="field"><label for="quantity-${n + 1}">Quantity <small>(boxes)</small></label><input class="box" id="quantity-${n + 1}" inputmode="numeric" pattern="[0-9]*" autocomplete="off" placeholder="For example, 2"></div><p class="label" id="mix-${n + 1}">How many dozen of each?</p><button class="round" type="button" aria-label="Remove this item">${icon('x')}</button></div>
+      <div class="qty"><div class="field"><label for="quantity-${n + 1}">Quantity <small>(boxes)</small></label><input class="box" id="quantity-${n + 1}" inputmode="numeric" pattern="[0-9]*" placeholder="For example, 2"></div><p class="label" id="mix-${n + 1}">How many dozen of each?</p><button class="round" type="button" aria-label="Remove this item">${icon('x')}</button></div>
       <div class="field top-up" role="radiogroup" aria-labelledby="add-${n + 1}"><span class="label" id="add-${n + 1}">Raisin, pecan, or plain <small>(choose one)</small></span><div class="pills">${topped.add.map(line => pills(`add-${n + 1}`, `tarts-${n + 1}`, line)).join('')}</div></div>
       <div class="mix" role="group" aria-labelledby="mix-${n + 1}" aria-describedby="sum-${n + 1}">${mixed.mix.map((kind, k) => `
         <div class="kind"><label for="mix-${n + 1}-${k + 1}">${kind}</label><div class="step"><button class="round" type="button" data-by="-1" aria-label="One dozen less, ${kind}">${icon('minus')}</button><input class="box" id="mix-${n + 1}-${k + 1}" inputmode="numeric" pattern="[0-9]*" autocomplete="off" value="0"><button class="round" type="button" data-by="1" aria-label="One dozen more, ${kind}">${icon('plus')}</button></div></div>`).join('')}
@@ -265,8 +274,9 @@
     const el = $('input', b.parentNode);
     set(el, String(Math.max(0, Math.min(99, +el.value + +b.dataset.by))));
   });
-  // Typing in a counter replaces the number that is there, also after a click, which would put the cursor beside it. Left empty, it goes back to 0.
-  for (const type of ['focusin', 'mouseup']) rows.addEventListener(type, e => { if (e.target.matches('.step input')) { e.preventDefault(); e.target.select(); } });
+  // Typing in a counter replaces the number that is there, also after a click, which would put the cursor beside it. The mouse can be let go
+  // outside the small box, so this listens on the whole page. Left empty, a counter goes back to 0.
+  for (const type of ['focusin', 'mouseup']) addEventListener(type, e => { const el = document.activeElement; if (el.matches('.step input')) { e.preventDefault(); el.select(); } });
   rows.addEventListener('focusout', e => { if (e.target.matches('.step input') && !e.target.value) set(e.target, '0'); });
   const count = el => { const d = el.value.replace(/\D/g, ''), n = d && String(+d.slice(0, 2)); if (el.value !== n) el.value = n; };
   // Quantity takes a whole number of boxes, 1 to 999. Anything else typed or pasted is left out ("2 boxes" becomes 2).
@@ -316,6 +326,9 @@
   }
 
   for (const box of $$('[data-form]')) $('.send', box).addEventListener('click', () => {
+    // The page moves now. A quick second tap would land on something else in the form, so taps wait a moment.
+    box.style.pointerEvents = 'none';
+    setTimeout(() => { box.style.pointerEvents = ''; }, 600);
     const missing = box.dataset.form === 'order' && open().find(unfinished);
     if (missing) {
       missing.classList.add('missing');

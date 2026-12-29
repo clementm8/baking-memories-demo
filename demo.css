@@ -111,7 +111,7 @@ figcaption { position: absolute; left: 1rem; bottom: .875rem; padding: .375rem .
 .buy strong { display: block; color: var(--brick); }
 .buy .btn { flex: none; }
 .menu { display: grid; gap: 3rem; }
-.custom-link { display: grid; justify-items: center; gap: 1.5rem; padding: 2rem 1.5rem; border-radius: 1.5rem; background: var(--blush); }
+.custom-link { display: grid; justify-items: center; gap: 1.5rem; margin-inline: -2rem; padding: 2rem; background: var(--blush); } /* across the whole page, also over the space at its sides */
 .picks .custom-link { justify-self: stretch; margin-top: 1rem; }
 .custom-link h2 { font-size: 1.625rem; line-height: 2.125rem; color: var(--dark); }
 

@@ -34,7 +34,7 @@
       ['hero-butter-tarts', 'Trays of butter tarts', 'Butter tarts'], ['hero-nanaimo-bars', 'Nanaimo bar held up close, showing its three layers', 'Nanaimo bars'], ['hero-party-platters', 'Wrapped platter of baking with a gingerbread house and a red ribbon', 'Party platters'],
       ['hero-cinnamon-buns', 'Cinnamon bun on a plate with coloured dots', 'Cinnamon buns'], ['hero-turtle-squares', 'Turtle square held up in front of a full tray', 'Turtle squares'],
       ['hero-christmas-classics', 'Rows of shortbread, thumbprints and almond crescents', 'Christmas classics']],
-    cakes: [['cake-1', 'Round robot cake in white and orange'], spider, ['cake-3', 'Two-tier wedding cake with roses'], ['cake-ski-hill', 'Ski hill cake with skiers, trees and trail signs'], ['cake-sunset', 'Four-tier wedding cake in sunset colours with sunflowers'],
+    cakes: [['cake-1', 'Round robot cake in white and orange'], spider, ['cake-3', 'Two-tier wedding cake with roses'], ['cake-ski-hill', 'Ski hill cake with skiers, trees and trail signs'], ['cake-sunset', 'Three-tier wedding cake in sunset colours with sunflowers'],
       ['cake-star-wars', 'Star Wars cake with a stormtrooper'], ['cake-powerpuff', 'Powerpuff Girls cake in piped icing'], ['cake-beach', 'Beach cake with palm trees and blue buttercream waves'], ['cake-minecraft', 'Minecraft cake with a figure and candles on top'], ['cake-roses', 'White cake with pink buttercream roses']],
     cookies: [['cookies-1', 'Christmas sweater cookies'], ['cookies-2', 'Snow globe cookies'], ['cookies-3', 'Christmas tree cookies'], ['cookies-oilers', 'Edmonton Oilers logo and jersey cookies'], ['cookies-toy-story', 'Toy Story cookies for a baby shower'],
       ['cookies-easter', 'Easter cookies: bunnies, eggs and spring flowers'], ['cookies-coffee-bureau', 'Cookies with a coffee shop’s logo, packed in gift boxes'], ['cookies-paris', 'Pink Eiffel Tower and heart cookies'], ['jersey-cookie', 'Sugar cookie iced as a hockey jersey'], ['cookies-gnomes', 'Gnome cookies with red and green hats']],
@@ -60,7 +60,7 @@
   for (const box of $$('[data-part=reviews]')) box.innerHTML = `
     <h2>Reviews</h2>
     <div class="quotes">
-      <div class="card big"><img src="img/review-cake.webp" width="162" height="300" loading="lazy" alt="Four-tier wedding cake in sunset colours"><div>${review('“Jenn went above and beyond my expectations. She made a masterpiece that was beautiful and absolutely delicious!”', 'Michelle', 'Wedding cake')}</div></div>
+      <div class="card big"><img src="img/review-cake.webp" width="162" height="300" loading="lazy" alt="Three-tier wedding cake in sunset colours"><div>${review('“Jenn went above and beyond my expectations. She made a masterpiece that was beautiful and absolutely delicious!”', 'Michelle', 'Wedding cake')}</div></div>
       <div class="card">${review('“She made the most beautiful specialty cookies for my daughter’s wedding and baby shower, and they were absolutely perfect for both occasions!”', 'Michelle', 'Wedding and baby shower cookies')}</div>
       <div class="card">${review('“Christmas morning wouldn’t be the same without her cinnamon buns. They’ve become a tradition in our family that we look forward to every year.”', 'Patti', 'Cinnamon buns')}</div>
     </div>
@@ -87,15 +87,15 @@
       <div class="arrows"><button class="round" type="button" aria-label="Previous photo">${icon('prev')}</button><button class="round" type="button" aria-label="Next photo">${icon('next')}</button></div>`;
 
     const track = $('.track', car), slides = [...track.children];
-    let pitch = 0, target = null, held = false, timer;
+    let pitch = 0, width = 0, current = 2 * n + start, target = null, held = false, timer;
     const at = () => Math.round(track.scrollLeft / pitch);
     const paint = () => { const x = track.scrollLeft / pitch; slides.forEach((s, i) => s.style.setProperty('--d', Math.min(1, Math.abs(i - x)).toFixed(3))); };
-    const place = i => { track.scrollLeft = i * pitch; paint(); };
+    const place = i => { current = i; track.scrollLeft = i * pitch; paint(); };
     const rest = () => { if (held || !pitch) return; target = null; const i = at(), home = 2 * n + i % n; if (i !== home) place(home); };
     const wait = () => { clearTimeout(timer); timer = setTimeout(rest, 160); };
     const go = by => { target = Math.max(0, Math.min(slides.length - 1, (target ?? at()) + by)); track.scrollTo({ left: target * pitch, behavior: still.matches ? 'auto' : 'smooth' }); };
 
-    track.addEventListener('scroll', () => { if (pitch) { paint(); wait(); } }, { passive: true });
+    track.addEventListener('scroll', () => { if (pitch && track.clientWidth === width) { current = at(); paint(); wait(); } }, { passive: true });
     track.addEventListener('touchstart', () => { held = true; target = null; }, { passive: true });
     for (const end of ['touchend', 'touchcancel']) track.addEventListener(end, e => { held = e.touches.length > 0; wait(); }, { passive: true });
     track.addEventListener('keydown', e => { const by = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (by) { e.preventDefault(); go(by); } });
@@ -103,9 +103,16 @@
     prev.addEventListener('click', () => go(-1));
     next.addEventListener('click', () => go(1));
 
-    // Measures again whenever the page is shown or the phone is turned, and stays on the same photo.
+    // Measures again whenever the page is shown or the phone is turned, and stays on the same photo. When the phone is turned,
+    // the browser moves the row by itself first, so the photo is the one remembered from before that.
     const centre = s => { const r = s.getBoundingClientRect(); return r.left + r.width / 2; };
-    const measure = () => { const was = pitch, i = was ? at() : 2 * n + start; pitch = centre(slides[1]) - centre(slides[0]); if (pitch && Math.abs(pitch - was) > .01) place(i); };
+    const measure = () => {
+      const was = pitch;
+      pitch = centre(slides[1]) - centre(slides[0]);
+      width = track.clientWidth;
+      if (!pitch) current = 2 * n + start; // the page is hidden, and starts with this photo when it opens again
+      else if (Math.abs(pitch - was) > .01) place(current);
+    };
     const sizes = new ResizeObserver(measure);
     sizes.observe(track);
     return measure;
@@ -117,7 +124,7 @@
   const spots = Object.fromEntries($$('[data-spot]').map(s => [s.dataset.spot, s.closest('[data-page]').dataset.page]));
   const here = () => { const h = location.hash.slice(1); return spots[h] || pages.some(p => p.dataset.page === h) ? h : 'home'; };
   const scrolls = new Map();
-  let now = null, clicked = false;
+  let now = null, clicked = false, ordered = null;
   history.scrollRestoration = 'manual';
 
   const show = (name, back) => {
@@ -127,9 +134,15 @@
     for (const a of $$('nav a', nav)) a.hash === '#' + page ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
     const behavior = changed || back || still.matches ? 'instant' : 'smooth';
     if (back) scrollTo({ top: scrolls.get(name) || 0, behavior });
-    else if (spots[name]) $(`[data-spot="${name}"]`).scrollIntoView({ behavior });
+    else if (spots[name]) {
+      // With more items in the form, the one just ordered can lie below the screen. Then the page goes to that item, not to the title.
+      const spot = $(`[data-spot="${name}"]`), rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+      const below = ordered && $('.box', ordered).getBoundingClientRect().bottom - spot.getBoundingClientRect().top + 7.5 * rem > innerHeight;
+      (below ? ordered : spot).scrollIntoView({ behavior });
+    }
     else scrollTo({ top: 0, behavior });
     now = name;
+    ordered = null;
   };
 
   const bar = $('.site > .top');
@@ -163,13 +176,14 @@
     const a = e.target.closest('a[href^="#"]');
     if (!a) return;
     if (a.dataset.item) choose(a.dataset.item);
+    if (a.hash === '#custom-form') reopen($('[data-form=custom]'));
     lock(false);
     closeNav();
     const name = a.hash.slice(1);
     if (name === here() && (location.hash || name === 'home')) { e.preventDefault(); show(name); }
     else clicked = true;
   });
-  addEventListener('hashchange', () => { scrolls.set(now, scrollY); show(here(), !clicked); clicked = false; });
+  addEventListener('hashchange', () => { lock(false); closeNav(); scrolls.set(now, scrollY); show(here(), !clicked); clicked = false; });
 
   /* ---------- Forms: they look and feel real, but nothing is sent ---------- */
 
@@ -243,9 +257,10 @@
   // "Order" on a menu item puts that item in the form.
   function choose(name) {
     reopen($('[data-form=order]'));
-    if (open().some(r => $('select', r).value === name)) return;
-    const r = open().find(r => !$('select', r).value) || list.find(r => r.hidden);
-    if (r) { r.hidden = false; set($('select', r), name); tidy(); }
+    ordered = open().find(r => $('select', r).value === name);
+    if (ordered) return;
+    ordered = open().find(r => !$('select', r).value) || list.find(r => r.hidden);
+    if (ordered) { ordered.hidden = false; set($('select', ordered), name); tidy(); }
   }
 
   tidy();
@@ -274,13 +289,20 @@
   // A function declaration, because the page code above calls it too.
   function reopen(box) { $('.ask', box).hidden = false; $('.done', box).hidden = true; }
 
+  // Return puts the phone's keyboard away. Only the button sends the form.
+  for (const form of $$('form')) form.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' || !e.target.matches('input:not([type=file])')) return;
+    e.preventDefault();
+    if (e.target.matches('.box')) e.target.blur();
+  });
+
   for (const box of $$('[data-form]')) $('form', box).addEventListener('submit', e => {
     e.preventDefault();
     const missing = box.dataset.form === 'order' && open().find(unfinished);
     if (missing) {
       missing.classList.add('missing');
       $(mixing(missing) ? '[data-by="1"]' : '.top-up input', missing).focus({ preventScroll: true });
-      missing.scrollIntoView({ block: 'center', behavior: still.matches ? 'instant' : 'smooth' });
+      (mixing(missing) ? $('.mix', missing) : missing).scrollIntoView({ block: 'center', behavior: still.matches ? 'instant' : 'smooth' });
       return;
     }
     e.target.reset();

@@ -50,7 +50,7 @@ button { font: inherit; letter-spacing: inherit; color: inherit; background: non
 .site > .top.stuck { clip-path: inset(0 0 1.3125rem); }
 .site > .top::after { content: ''; position: absolute; inset: auto 0 1.3125rem; height: 1px; background: var(--hair); opacity: 0; transition: opacity .15s; }
 .site > .top.stuck::after { opacity: 1; }
-html { scroll-padding-top: 4.75rem; }
+html { scroll-padding-top: 4.75rem; scrollbar-gutter: stable; } /* the room for a scroll bar stays when the menu opens */
 .logo { display: grid; border-radius: .25rem; transition: translate .15s; }
 .logo img { grid-area: 1 / 1; width: 7.9375rem; height: auto; transition: opacity .15s; }
 .stuck .logo { translate: 0 -.3125rem; } /* the short bar has no room for the arched text */
@@ -169,14 +169,14 @@ textarea.box { height: 9rem; padding-block: 1rem; line-height: 1.5625rem; resize
 .box:focus, .box:focus-within { outline: 0; border: 2px solid var(--dark); box-shadow: var(--ring); }
 .box .i { flex: none; width: 1.5rem; height: 1.5rem; color: var(--brick); pointer-events: none; }
 .pick .i { position: absolute; right: 1rem; }
-.pick select { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0 3.25rem 0 1rem; border: 0; border-radius: inherit; background: none; color: var(--ink); font: inherit; letter-spacing: inherit; appearance: none; -webkit-appearance: none; outline: 0; box-shadow: none; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.pick select { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0 3.25rem 0 1rem; border: 0; border-radius: inherit; background: none; color: var(--ink); font: inherit; line-height: 1.4375rem; letter-spacing: inherit; appearance: none; -webkit-appearance: none; outline: 0; box-shadow: none; overflow: hidden; white-space: normal; text-overflow: ellipsis; } /* the longest name takes two lines */
 .pick select:invalid { color: var(--hint); }
 .date { justify-content: space-between; color: var(--hint); }
 .date.filled { color: var(--ink); }
 .date input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; opacity: 0; font-size: 16px; }
 .date input::-webkit-calendar-picker-indicator { position: absolute; inset: 0; width: 100%; height: 100%; cursor: pointer; }
 .rows { display: grid; gap: 1.5rem; }
-.row { display: grid; gap: 1rem; }
+.row { display: grid; gap: 1rem; scroll-margin-top: 1.5rem; }
 .qty { display: flex; align-items: flex-end; gap: .75rem; }
 .qty .field { flex: 1; }
 .qty .round { display: none; margin-bottom: .375rem; }
@@ -206,6 +206,7 @@ textarea.box { height: 9rem; padding-block: 1rem; line-height: 1.5625rem; resize
 .pills label:has(:checked)::before { width: calc(1rem - 1.5px); }
 .pills label:has(:checked) { background: var(--brick); border-color: var(--brick); color: var(--cream); font-weight: 600; }
 .pills :checked + .i { display: block; }
+.pills span { flex: none; }
 .pills label:has(:focus-visible) { box-shadow: var(--ring); }
 .photos { display: flex; flex-wrap: wrap; gap: 1rem; }
 .drop { display: flex; align-items: center; justify-content: center; gap: 1rem; width: 100%; height: 6rem; border: 1.5px dashed var(--edge); border-radius: .75rem; background: var(--cream); color: var(--brick); cursor: pointer; }

@@ -12,7 +12,8 @@
     { id: 'christmas-classics', name: 'Christmas Classics', count: 'Min. 12 items', price: '$12 per dozen', alt: 'Rows of shortbread, thumbprints and almond crescents', text: 'Whipped shortbread, thumbprints, and almond crescents, by the dozen. Mix and match any of the three.', mix: ['Whipped shortbread', 'Thumbprints', 'Almond crescents'], dozen: 12 },
     { id: 'butter-tarts', name: 'Butter Tarts', count: '12 items', price: '$14 per box', alt: 'Trays of butter tarts', text: '12 Butter Tarts. Choose to add raisins or pecans, or both.', add: [['Add Raisin', 'Add Pecan'], ['Add Raisin and Pecan'], ['Plain']] },
     { id: 'cinnamon-buns', name: 'Cinnamon Buns', count: '12 items', price: '$24 per box', alt: 'Trays of cinnamon buns beside a rolling pin', text: '12 cinnamon buns with cream cheese frosting.' },
-    { id: 'nanaimo-bars-and-turtle-squares', name: 'Nanaimo Bars and Turtle Squares', count: '12 items', price: '$12 per box', alt: 'A Nanaimo bar and a Turtle square, each held up close', text: 'Gluten friendly Turtle squares available.' },
+    { id: 'nanaimo-bars', name: 'Nanaimo Bars', count: '12 items', price: '$12 per box', alt: 'Nanaimo bar held up close, showing its three layers', text: '12 Nanaimo bars.' },
+    { id: 'turtle-squares', name: 'Turtle Squares', count: '12 items', price: '$12 per box', alt: 'Turtle square held up in front of a full tray', text: '12 Turtle squares. Gluten friendly available.' },
     { id: 'decorated-sugar-cookies', name: 'Decorated Sugar Cookies', count: '12 items', price: '$36 per box', alt: 'Christmas sugar cookies decorated by hand', text: '12 hand decorated cookies. Gluten friendly available.' },
     { id: 'cookie-decorating-kit', name: 'Cookie Decorating Kit', count: '12 cookies', home: true, price: '$30 per box', alt: 'Bags of coloured icing on a counter', text: '12 plain cookies to decorate, with 3 bags of icing and sprinkles. Gluten friendly available.' }
   ];
@@ -52,7 +53,7 @@
 
   for (const ul of $$('[data-items]')) ul.innerHTML = items.filter(i => ul.dataset.items === 'menu' || i.home).map(i => `
     <li class="item">
-      <figure><img src="img/item-${i.id}.webp" width="377" height="284" loading="lazy" alt="${i.alt}"><figcaption><h3>${i.name}${i.name.length > 26 ? '<br>' : ' '}<span>(${i.count})</span></h3></figcaption></figure>
+      <figure><img src="img/item-${i.id}.webp" width="377" height="284" loading="lazy" alt="${i.alt}"><figcaption><h3>${i.name} <span>(${i.count})</span></h3></figcaption></figure>
       <p>${i.text}</p>
       <div class="buy"><strong>${i.price}</strong><a class="btn line" href="#order-form" data-item="${i.name}" aria-label="Order ${i.name}">Order</a></div>
     </li>`).join('');

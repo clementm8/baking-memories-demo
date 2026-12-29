@@ -60,7 +60,7 @@
   for (const box of $$('[data-part=reviews]')) box.innerHTML = `
     <h2>Reviews</h2>
     <div class="quotes">
-      <div class="card big"><img src="img/review-cake.webp" width="162" height="300" loading="lazy" alt="Four-tier wedding cake in sunset colours"><div>${review('“Jenn went above and beyond my expectations. She made a masterpiece that was beautiful and absolutely delicious!”', 'Michelle', 'Wedding cake')}</div></div>
+      <div class="card big"><img src="img/review-cinnamon-buns.webp" width="377" height="284" loading="lazy" alt="Tray of cinnamon buns with white icing and Biscoff drizzle"><div>${review('“I ordered Biscoff Cinnamon buns from Jenn for a Christmas dinner and they were so delicious!!”', 'Clem', 'Biscoff cinnamon buns')}</div></div>
       <div class="card">${review('“She made the most beautiful specialty cookies for my daughter’s wedding and baby shower, and they were absolutely perfect for both occasions!”', 'Michelle', 'Wedding and baby shower cookies')}</div>
       <div class="card">${review('“Christmas morning wouldn’t be the same without her cinnamon buns. They’ve become a tradition in our family that we look forward to every year.”', 'Patti', 'Cinnamon buns')}</div>
     </div>

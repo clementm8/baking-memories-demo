@@ -111,16 +111,18 @@ figcaption { position: absolute; left: 1rem; bottom: .875rem; padding: .375rem .
 .buy strong { display: block; color: var(--brick); }
 .buy .btn { flex: none; }
 .menu { display: grid; gap: 3rem; }
-.custom-link { display: grid; justify-items: center; gap: 1.5rem; margin-inline: -2rem; padding: 2rem; background: var(--blush); } /* across the whole page, also over the space at its sides */
+.custom-link { display: grid; justify-items: center; gap: 1.5rem; margin-inline: -2rem; padding: 2rem; background: var(--deep); } /* across the whole page, also over the space at its sides */
 .picks .custom-link { justify-self: stretch; margin-top: 1rem; }
-.custom-link h2 { font-size: 1.625rem; line-height: 2.125rem; color: var(--dark); }
+.custom-link h2 { font-size: 1.625rem; line-height: 2.125rem; }
+.custom-link h2, .custom-link .btn:not(:active) { color: var(--cream); }
 
 /* Reviews */
 .reviews { display: grid; justify-items: center; }
 .quotes { display: grid; gap: 1rem; width: 100%; margin-block: 3rem 2rem; }
 .quotes .card { padding: 1.5rem; }
-.quotes .big { display: grid; justify-items: center; gap: 1.5rem; padding: 2rem 1.5rem; }
-.big > img { width: 10.1rem; height: 18.75rem; object-fit: contain; }
+.quotes .big { padding: 0; overflow: hidden; }
+.big > img { width: 100%; height: 17.75rem; object-fit: cover; }
+.big > div { padding: 1.5rem; }
 .quotes blockquote { margin: 0 0 1.5rem; color: var(--dark); }
 .quotes cite { display: block; font: 700 1.5rem/2rem Kalam, cursive; color: var(--brick); text-align: right; }
 .quotes small { display: block; text-align: right; font-size: 1rem; line-height: 1.5rem; color: var(--soft); }
@@ -285,7 +287,7 @@ textarea.box { height: 9rem; padding-block: 1rem; line-height: 1.5625rem; resize
 .shown .burger span:nth-child(3) { translate: 0 -.53125rem; rotate: -45deg; }
 .nav.shown { background: var(--cream); transition: background-color 0s .2s; } /* once the sheet is there, so Safari colours the edges of the screen to match */
 .go nav { display: grid; justify-items: center; gap: clamp(.5rem, 3.4vh, 2rem); }
-.go nav a { border-radius: .5rem; font-weight: 600; font-size: 2rem; line-height: 2.5rem; letter-spacing: 0; color: var(--brick); }
+.go nav a { border-radius: .5rem; font-weight: 600; font-size: 2rem; line-height: 2.5rem; letter-spacing: 0; color: var(--dark); }
 .go nav a[aria-current] { text-decoration: underline; text-decoration-thickness: .08em; text-underline-offset: .19em; text-decoration-skip-ink: none; }
 .nav .contact { display: grid; justify-items: start; gap: .75rem; padding-inline: 2.75rem; color: var(--dark); text-decoration: underline; text-underline-offset: .15em; }
 .nav .contact .round { background: var(--paper); color: var(--dark); }

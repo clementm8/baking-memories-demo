@@ -57,13 +57,14 @@
       <div class="buy"><strong>${i.price}</strong><a class="btn line" href="#order-form" data-item="${i.name}" aria-label="Order ${i.name}">Order</a></div>
     </li>`).join('');
 
-  const review = (quote, name, what) => `<blockquote>${quote}</blockquote><cite>${name}</cite><small>${what}</small>`;
+  const review = (quote, name, what, picture = '') => `
+      <div class="card"><blockquote>${quote}</blockquote><div class="who"><img src="img/stars.svg" width="126" height="22" alt="Five stars"><cite>${name}</cite><small>${what}</small></div>${picture}</div>`;
   for (const box of $$('[data-part=reviews]')) box.innerHTML = `
     <h2>Reviews</h2>
     <div class="quotes">
-      <div class="card big"><img src="img/review-cake.webp" width="162" height="300" loading="lazy" alt="Three-tier wedding cake in sunset colours"><div>${review('“Jenn went above and beyond my expectations. She made a masterpiece that was beautiful and absolutely delicious!”', 'Michelle', 'Wedding cake')}</div></div>
-      <div class="card photo"><img src="img/review-cinnamon-buns.webp" width="377" height="284" loading="lazy" alt="Tray of cinnamon buns with white icing and Biscoff drizzle"><div>${review('“I ordered Biscoff Cinnamon buns from Jenn for a Christmas dinner and they were so delicious!!”', 'Clem', 'Biscoff cinnamon buns')}</div></div>
-      <div class="card">${review('“Christmas morning wouldn’t be the same without her cinnamon buns. They’ve become a tradition in our family that we look forward to every year.”', 'Patti', 'Cinnamon buns')}</div>
+      ${review('“Jenn went above and beyond my expectations. She made a masterpiece that was beautiful and absolutely delicious!”', 'Michelle', 'Wedding cake', '<img class="cake" src="img/review-cake.webp" width="162" height="300" loading="lazy" alt="Three-tier wedding cake in sunset colours">')}
+      ${review('“I ordered Biscoff Cinnamon buns from Jenn for a Christmas dinner and they were so delicious!!”', 'Clem', 'Biscoff cinnamon buns', '<img class="shot" src="img/review-cinnamon-buns.webp" width="377" height="284" loading="lazy" alt="Tray of cinnamon buns with white icing and Biscoff drizzle">')}
+      ${review('“Christmas morning wouldn’t be the same without her cinnamon buns. They’ve become a tradition in our family that we look forward to every year.”', 'Patti', 'Cinnamon buns')}
     </div>
     <p class="stars"><img src="img/stars.svg" width="126" height="22" alt="">5.0 on Google</p>
     <a class="btn line" href="https://share.google/gN1J8Z1OR7b7aXRw3" target="_blank" rel="noopener">See my reviews on Google</a>`;

@@ -23,7 +23,8 @@
     ['Is every order made fresh to order?', 'Yes, everything is baked fresh in my kitchen.', 'At Christmas I bake ahead and freeze for up to two weeks, and freezing is part of the process. Cakes, cupcakes, and cookies decorate better, and the icing sets better, when they have been chilled first.'],
     ['Do you sell cake stands?', 'No, I do not sell cake stands. Every cake comes on a cake board, ready to serve.'],
     ['Can I send inspiration photos for my cake?', 'Yes, please do! Inspiration photos are welcome, and they help me create exactly what you are picturing. Send them with your order.'],
-    ['Do you offer delivery, or is it pickup only?', 'Pickup in Edmonton is preferred, especially for Christmas baking.', 'Delivery is available at a cost for custom orders. I’ll share the price when I confirm your order. I also make one delivery trip to Calgary at Christmas.']
+    ['Do you offer delivery, or is it pickup only?', 'Pickup in Edmonton is preferred, especially for Christmas baking.', 'Delivery is available at a cost for custom orders. I’ll share the price when I confirm your order. I also make one delivery trip to Calgary at Christmas.'],
+    ['What forms of payment do you accept?', 'Cash and e-transfer.']
   ];
 
   /* [photo, description, label shown on the photo]. The second photo starts in the middle, as in the design. */

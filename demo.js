@@ -160,13 +160,15 @@
     if (back) scrollTo({ top: scrolls.get(step()) || 0, behavior });
     else if (spots[name]) {
       // With more items in the form, the one just ordered can lie below the screen. Then the page goes to that item, not to the title.
+      // 7.5rem is the room for the header that sticks on phones and for the space above a title.
       const spot = $(`[data-spot="${name}"]`), rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
       const below = ordered && $('.box', ordered).getBoundingClientRect().bottom - spot.getBoundingClientRect().top + 7.5 * rem > innerHeight;
       (below ? ordered : spot).scrollIntoView({ behavior });
       (ordered || $('h2', spot)).focus({ preventScroll: true });
     } else {
       scrollTo({ top: 0, behavior });
-      if (changed && now) $(`[data-page=${page}] h1`).focus({ preventScroll: true });
+      const focus = () => $(`[data-page=${page}] h1`).focus({ preventScroll: true });
+      if (changed && now) nav.open ? nav.addEventListener('close', focus, { once: true }) : focus(); // nothing behind the open menu can take it
     }
     now = step();
     ordered = null;
@@ -289,7 +291,7 @@
   const count = el => { const d = el.value.replace(/\D/g, ''), n = d && String(+d.slice(0, 2)); if (el.value !== n) el.value = n; };
   // Quantity takes a whole number of boxes, 1 to 999. Anything else typed or pasted is left out ("2 boxes" becomes 2).
   const whole = el => { const n = (el.value.match(/[1-9]\d*/) || [''])[0].slice(0, 3); if (el.value !== n) el.value = n; };
-  // Values put back after an update of the page show their row again.
+  // The copy on claude.ai puts the values back, by id, after it was updated. Their row then shows again.
   rows.addEventListener('input', e => { if (e.target.matches('.step input')) count(e.target); else if (e.target.matches('.qty input')) whole(e.target); const i = list.indexOf(e.target.closest('.row')); if (!['', '0'].includes(e.target.value)) list.slice(0, i + 1).forEach(r => { r.hidden = false; }); tidy(); });
 
   // "Order" on a menu item puts that item in the form.

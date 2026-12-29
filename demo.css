@@ -1,5 +1,5 @@
 /* Baking Memories. Phone first, then tablet (from 46rem) and desktop (from 75rem).
-   Colours, spaces, corners, text sizes and widths are tokens, with their names and values from Figma. A larger screen mostly gives the
+   Colours, spaces, corners, text sizes and widths are tokens, with their values from Figma. A larger screen mostly gives the
    same tokens other values, so the rules themselves hardly change. Rows and columns are flexbox. */
 
 /* ---------- Tokens ---------- */
@@ -96,7 +96,7 @@
   --page-top: var(--space-24);
   --section: var(--space-96);
   --between: var(--space-48);                                  /* between menu items, and between reviews */
-  --title: var(--space-32);                                    /* under a title on Home */
+  --title: var(--space-32);                                    /* under the title Menu on Home */
   --under: var(--space-24);                                    /* above and below a row of photos */
   --intro: var(--space-20);                                    /* between a title, its text and its button */
 
@@ -117,6 +117,7 @@
   --field: 3.5rem;
   --field-tall: 9rem;
   --pill: 3rem;
+  --line: 1.5px;                                               /* edge of fields and choices */
   --thumb: 6rem;
   --stars: 6.5rem;
 
@@ -337,7 +338,7 @@ figcaption { position: absolute; left: var(--label-in); bottom: var(--label-in);
 .one figure { width: 100%; height: var(--portrait); }
 .arrows { display: flex; gap: var(--space-24); }
 .arrows .round { width: var(--arrow); height: var(--arrow); }
-.arrows .round:active { background: var(--brick); color: var(--cream); }
+:is(.arrows, .step) .round:active { background: var(--brick); color: var(--cream); }
 [data-car=hero]:empty { height: calc(var(--slide-tall) + var(--under) + var(--arrow)); } /* keeps the room free until the script has arrived */
 
 /* ---------- Home ---------- */
@@ -353,7 +354,7 @@ figcaption { position: absolute; left: var(--label-in); bottom: var(--label-in);
 .hello .words { display: contents; } /* on phones and tablets the photo comes between the title and the text */
 .hello h2 { order: -1; }
 .story { color: var(--ink-80); text-align: center; }
-.story p + p { margin-top: 1.4em; } /* one empty line */
+.story p + p, .answer p + p { margin-top: 1.4em; } /* one empty line */
 .hello .story { max-width: var(--wide-story); }
 
 .picks { gap: var(--title); }
@@ -372,7 +373,7 @@ figcaption { position: absolute; left: var(--label-in); bottom: var(--label-in);
 .buy strong { font: 700 var(--text-price) var(--sans); color: var(--brick); }
 
 /* A red band across the whole screen */
-.band { display: flex; flex-direction: column; align-items: center; justify-content: center; align-self: stretch; gap: var(--space-24); margin-inline: var(--bleed); padding: var(--space-32) var(--side); background: var(--deep-brick); }
+.band { display: flex; flex-direction: column; align-items: center; align-self: stretch; gap: var(--space-24); margin-inline: var(--bleed); padding: var(--space-32) var(--side); background: var(--deep-brick); }
 .band h2, .band .btn:not(:active) { color: var(--cream); }
 
 /* ---------- Cards: reviews, questions, forms ---------- */
@@ -390,8 +391,7 @@ blockquote { font: 600 var(--text-quote) var(--sans); color: var(--dark); text-w
 .who small { font: 400 var(--text-caption) var(--sans); color: var(--ink-80); }
 
 .faq ul { display: flex; flex-direction: column; gap: var(--space-12); width: 100%; max-width: var(--wide-faq); }
-.faq button { display: flex; align-items: center; justify-content: space-between; gap: var(--space-16); width: 100%; padding: var(--space-16) var(--space-16) var(--space-16) var(--space-20); border-radius: var(--radius-lg); text-align: start; }
-.faq button { --ring: inset 0 0 0 3px var(--dark); } /* inside, clear of the answer */
+.faq button { display: flex; align-items: center; justify-content: space-between; gap: var(--space-16); width: 100%; padding: var(--space-16) var(--space-16) var(--space-16) var(--space-20); border-radius: var(--radius-lg); text-align: start; --ring: inset 0 0 0 3px var(--dark); } /* the ring lies inside, clear of the answer */
 .faq .round { width: var(--toggle); height: var(--toggle); transition: rotate var(--calm) var(--ease); }
 .faq [aria-expanded=true] .round { rotate: 180deg; }
 .answer { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows var(--calm) var(--ease), visibility var(--calm); } /* the one grid: it can glide open to the height of the answer */
@@ -399,7 +399,6 @@ blockquote { font: 600 var(--text-quote) var(--sans); color: var(--dark); text-w
 .answer > div { overflow: hidden; }
 .answer p { padding-inline: var(--space-20); font: 400 var(--text-answer) var(--sans); color: var(--ink-80); }
 .answer p:first-child { margin-top: calc(-1 * var(--space-4)); }
-.answer p + p { margin-top: 1.4em; }
 .answer p:last-child { padding-bottom: var(--space-24); }
 
 /* ---------- Custom Order and About Me ---------- */
@@ -432,7 +431,7 @@ blockquote { font: 600 var(--text-quote) var(--sans); color: var(--dark); text-w
 .fields { display: flex; flex-wrap: wrap; gap: var(--space-24); } /* fields share a row where there is room for them */
 .fields > .field { flex: 1 1 var(--least-field); }
 
-.box { position: relative; display: flex; align-items: center; width: 100%; height: var(--field); padding-inline: var(--space-16); border: 1.5px solid var(--ink-55); border-radius: var(--radius-md); background: var(--cream); color: var(--ink); font: inherit; font-size: max(16px, 1em); appearance: none; } /* below 16px, iPhones zoom in on a field */
+.box { position: relative; display: flex; align-items: center; width: 100%; height: var(--field); padding-inline: var(--space-16); border: var(--line) solid var(--ink-55); border-radius: var(--radius-md); background: var(--cream); color: var(--ink); font: inherit; font-size: max(16px, 1em); appearance: none; } /* below 16px, iPhones zoom in on a field */
 .box::placeholder { color: var(--ink-70); opacity: 1; }
 textarea.box { height: var(--field-tall); padding-block: var(--space-16); resize: none; }
 .field:has(textarea) { flex-grow: 1; } /* a long text field fills what is left of its column */
@@ -463,7 +462,6 @@ textarea.box { height: var(--field-tall); padding-block: var(--space-16); resize
 .kind { justify-content: space-between; }
 .step { flex: none; }
 .step .box { width: var(--space-40); height: var(--round); padding: 0; text-align: center; }
-.step .round:active { background: var(--brick); color: var(--cream); }
 .step [aria-disabled=true] { opacity: .45; }
 .sum { color: var(--ink-70); }
 .sum.some { font-weight: 600; color: var(--ink); }
@@ -474,19 +472,19 @@ textarea.box { height: var(--field-tall); padding-block: var(--space-16); resize
 /* Choices. The side space gives way when one is picked and gets its check, so the row never breaks. */
 .pills, .pills > div { gap: var(--space-12); }
 .pills > div { display: flex; }
-.pills label { position: relative; display: flex; align-items: center; height: var(--pill); white-space: nowrap; border: 1.5px solid var(--ink-55); border-radius: var(--radius-full); background: var(--cream); cursor: pointer; }
-.pills label::before, .pills label::after { content: ''; flex-shrink: 1; width: calc(var(--space-20) - 1.5px); }
+.pills label { position: relative; display: flex; align-items: center; height: var(--pill); white-space: nowrap; border: var(--line) solid var(--ink-55); border-radius: var(--radius-full); background: var(--cream); cursor: pointer; }
+.pills label::before, .pills label::after { content: ''; width: calc(var(--space-20) - var(--line)); }
 .pills input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
 .pills .i { display: none; flex: none; width: var(--space-20); height: var(--space-20); margin-right: var(--space-8); }
-.pills label:has(:checked)::before { width: calc(var(--space-16) - 1.5px); }
+.pills label:has(:checked)::before { width: calc(var(--space-16) - var(--line)); }
 .pills label:has(:checked) { background: var(--brick); border-color: var(--brick); color: var(--cream); font-weight: 600; }
 .pills :checked + .i { display: block; }
 .pills span { flex: none; }
 .types { container-type: inline-size; }
-@container (min-width: 39rem) { .types .pills { flex-direction: row; } .types .pills > div { display: contents; } } /* all five in one row */
+@container (min-width: 39rem) { .types .pills { flex-direction: row; } } /* all five in one row */
 
 .photos { display: flex; flex-wrap: wrap; gap: var(--space-16); }
-.drop { display: flex; align-items: center; justify-content: center; gap: var(--space-16); width: 100%; height: var(--thumb); border: 1.5px dashed var(--ink-55); border-radius: var(--radius-md); background: var(--cream); color: var(--brick); cursor: pointer; }
+.drop { display: flex; align-items: center; justify-content: center; gap: var(--space-16); width: 100%; height: var(--thumb); border: var(--line) dashed var(--ink-55); border-radius: var(--radius-md); background: var(--cream); color: var(--brick); cursor: pointer; }
 .drop b { font-weight: 600; }
 .photos.has .drop { width: var(--thumb); }
 .photos.has .drop b { display: none; }
@@ -535,7 +533,7 @@ textarea.box { height: var(--field-tall); padding-block: var(--space-16); resize
 .credit img { width: var(--space-24); height: var(--space-24); border-radius: var(--radius-full); object-fit: cover; }
 .credit svg { display: block; width: 9.442em; height: 1em; overflow: visible; }
 @property --turn { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
-.credit .plain::before { content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; background: conic-gradient(from var(--turn), rgb(245 245 247 / .45), #FFD45A 70deg, rgb(245 245 247 / .28) 160deg, #F5F5F7 360deg); pointer-events: none; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); animation: turn 3.2s linear infinite; }
+.credit .plain::before { --turn: 0deg; content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; background: conic-gradient(from var(--turn), rgb(245 245 247 / .45), #FFD45A 70deg, rgb(245 245 247 / .28) 160deg, #F5F5F7 360deg); pointer-events: none; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); animation: turn 3.2s linear infinite; }
 .credit .plain canvas { display: none; }
 @keyframes turn { to { --turn: 360deg; } }
 
@@ -687,8 +685,8 @@ nav [aria-current] { text-decoration: underline; text-decoration-thickness: .08e
 /* Everything that can be pressed answers, with the hover states of the Figma components. Only for a real pointer, so nothing stays lit
    after a tap on a phone. The way in is quick, the way out a little slower, and a press shows at once. */
 @media (hover: hover) {
-  .btn, .round, .faq .round, .pills label, .drop, .box, .add, nav a, .contact a, .call a, .burger span { transition: --from var(--calm), --to var(--calm), background-color var(--calm), color var(--calm), border-color var(--calm), box-shadow var(--calm), rotate var(--calm) var(--ease), opacity .1s; }
-  :is(.btn, .round, .pills label, .drop, .box, .add, nav a, .contact a, .call a):hover, :is(.add, .drop, .faq button, .contact a):hover .round { transition-duration: var(--quick), var(--quick), var(--quick), var(--quick), var(--quick), var(--quick), var(--calm), .1s; }
+  .btn, .round, .faq .round, .pills label, .drop, .box, .add, nav a, .contact a, .call a, .burger span { --speed: var(--calm); transition: --from var(--speed), --to var(--speed), background-color var(--speed), color var(--speed), border-color var(--speed), box-shadow var(--speed), rotate var(--calm) var(--ease), opacity .1s; }
+  :is(.btn, .round, .pills label, .drop, .box, .add, nav a, .contact a, .call a):hover, :is(.add, .drop, .faq button, .contact a):hover .round { --speed: var(--quick); }
   .btn:active { transition: none; }
   .btn.main:hover:not(:active, :focus-visible) { --from: var(--brick); --to: var(--deep-brick); box-shadow: var(--shadow-button-hover); }
   .btn.line:hover:not(:active) { color: var(--deep-brick); background: var(--blush); }

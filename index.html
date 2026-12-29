@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400..700&family=Kalam:wght@700&display=swap">
-<link rel="stylesheet" href="demo.css?v=2af1e977">
+<link rel="stylesheet" href="demo.css?v=ea96e742">
 </head>
 <body>
 
@@ -91,7 +91,7 @@
           <p class="legend" id="set-1">Your order</p>
           <div class="rows" id="rows"></div>
           <button class="add" id="add-item" type="button"><span class="round"><svg class="i"><use href="#i-plus"/></svg></span>Add another item</button>
-          <div class="field"><label for="pickup-date">Pickup date</label><div class="box date"><span>Choose a date</span><svg class="i"><use href="#i-calendar"/></svg><input id="pickup-date" type="date"></div></div>
+          <div class="field"><label for="pickup-date">Pickup date</label><div class="box date"><span>Choose a date</span><svg class="i"><use href="#i-calendar"/></svg><input id="pickup-date" type="date" max="9999-12-31"></div></div>
           <div class="field"><label for="order-notes">Notes <small>(optional)</small></label><textarea class="box" id="order-notes" placeholder="For example, a gift message"></textarea></div>
         </div>
         <div class="set" role="group" aria-labelledby="set-2">
@@ -156,7 +156,7 @@
             </div>
             <div class="set">
               <div class="field types" role="radiogroup" aria-labelledby="types-label"><span class="label" id="types-label">Event type</span><div class="pills" id="types"></div></div>
-              <div class="field"><label for="event-date">Event date</label><div class="box date"><span>Choose a date</span><svg class="i"><use href="#i-calendar"/></svg><input id="event-date" type="date"></div></div>
+              <div class="field"><label for="event-date">Event date</label><div class="box date"><span>Choose a date</span><svg class="i"><use href="#i-calendar"/></svg><input id="event-date" type="date" max="9999-12-31"></div></div>
               <div class="field"><label for="custom-photos">Inspiration photos <small>(optional)</small></label><div class="photos" id="photos"><label class="drop" for="custom-photos"><span class="round"><svg class="i"><use href="#i-plus"/></svg></span><b>Add photos</b></label></div><input class="file" id="custom-photos" type="file" accept="image/*" multiple></div>
             </div>
           </div>
@@ -232,6 +232,6 @@
   </div>
 </dialog>
 
-<script src="demo.js?v=007803c3"></script>
+<script src="demo.js?v=21ddc028"></script>
 </body>
 </html>

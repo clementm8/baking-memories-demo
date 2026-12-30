@@ -160,7 +160,7 @@
     --text-body: 1.375rem/1.875rem;
     --text-answer: 1.375rem/1.875rem;
     --text-price: 1.375rem/1.875rem;
-    --text-nav: 1.375rem/1.875rem;
+    --text-nav: 1.25rem/1.75rem;
 
     --gutter: var(--space-48);
     --out: 0px;
@@ -281,6 +281,7 @@ a, button, label { -webkit-tap-highlight-color: transparent; touch-action: manip
 
 .top { display: flex; align-items: center; justify-content: space-between; height: var(--header); padding-inline: var(--side); background: var(--cream); }
 .links { display: none; }
+.icons { display: flex; flex: none; gap: var(--space-12); }
 header { position: relative; z-index: 5; }
 .top.stuck { clip-path: inset(0 0 var(--tuck)); }
 .top::after { content: ''; position: absolute; inset: auto 0 var(--tuck); height: 1px; background: var(--ink-12); opacity: 0; transition: opacity var(--quick); }
@@ -574,7 +575,9 @@ nav [aria-current] { text-decoration: underline; text-decoration-thickness: .08e
      at the top of the page and only as tall as the logo needs after that. */
   header { position: sticky; top: calc(-1 * var(--tuck)); }
   html { scroll-padding-top: calc(var(--header) - 2 * var(--tuck)); }
-  .top .phone { order: -1; }
+  .icons { order: -1; }
+  .burger { margin-left: calc(var(--round) + var(--space-12)); } /* the room that the second icon takes, so the logo stays in the middle */
+  .icons:has([hidden]) ~ .burger { margin-left: 0; }
 
   .hero > p, .hero > .pair { order: 1; } /* the photos come before the text */
   .top, .hero { reading-flow: flex-visual; } /* the Tab key follows what is seen, in browsers that know this */
@@ -588,11 +591,11 @@ nav [aria-current] { text-decoration: underline; text-decoration-thickness: .08e
 /* ---------- Tablet ---------- */
 
 @media (min-width: 46rem) {
-  /* Header: logo, links, phone. It scrolls away with the page. */
+  /* Header: three groups, the logo, the links and the two icons, with the same space between them. It scrolls away with the page. */
   .top { gap: var(--space-24); }
   .top .logo { translate: 0 var(--logo-lift); }
   .top .arch, .burger { display: none; }
-  .links { display: flex; gap: var(--space-24); margin-left: auto; font: 400 var(--text-nav) var(--sans); text-align: center; color: var(--dark); }
+  .links { display: flex; gap: var(--space-16); font: 400 var(--text-nav) var(--sans); text-align: center; color: var(--dark); }
   .links a { padding-block: var(--space-8); border-radius: var(--radius-sm); }
   .links [aria-current] { font-weight: 700; }
   .links a::after { content: attr(data-text); display: block; height: 0; visibility: hidden; font-weight: 700; } /* room for the bold version, so the links stay in place */

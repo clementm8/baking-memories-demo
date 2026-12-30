@@ -182,6 +182,9 @@
   addEventListener('scroll', stick, { passive: true });
   addEventListener('resize', stick);
 
+  // Windows and Linux have nothing that opens a text link, so the text button only shows where it works. An iPad calls itself a Mac.
+  if (!/Android|iPhone|iPad|Mac/.test(navigator.userAgent)) for (const a of $$('[href^="sms:"]')) a.hidden = true;
+
   const lock = on => { document.documentElement.style.overflow = on ? 'hidden' : ''; };
   // Puts the menu's copy of the header exactly where the page header is.
   const align = () => {

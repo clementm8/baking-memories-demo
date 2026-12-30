@@ -12,13 +12,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400..700&family=Kalam:wght@700&display=swap">
-<link rel="stylesheet" href="demo.css?v=05f9735f">
+<link rel="stylesheet" href="demo.css?v=59f3f38a">
 </head>
 <body>
 
 <!-- Icons, copied from the Figma components -->
 <svg class="defs" aria-hidden="true">
   <symbol id="i-phone" viewBox="0 0 44 44"><path d="M16.1667 14.5H18.6667L20.3333 18.6667L18.25 19.9167C18.7109 21.0396 19.3902 22.0599 20.2485 22.9182C21.1068 23.7765 22.127 24.4558 23.25 24.9167L24.5 22.8333L28.6667 24.5V27C28.6667 27.442 28.4911 27.866 28.1785 28.1785C27.866 28.4911 27.442 28.6667 27 28.6667C23.7494 28.4691 20.6835 27.0887 18.3807 24.786C16.0779 22.4832 14.6975 19.4173 14.5 16.1667C14.5 15.7246 14.6756 15.3007 14.9882 14.9882C15.3007 14.6756 15.7246 14.5 16.1667 14.5Z"/></symbol>
+  <symbol id="i-text" viewBox="0 0 44 44"><path d="M29.5 24.5C29.5 24.942 29.3244 25.366 29.0118 25.6785C28.6993 25.9911 28.2754 26.1667 27.8333 26.1667H17.8333L14.5 29.5V16.1667C14.5 15.7246 14.6756 15.3007 14.9882 14.9882C15.3007 14.6756 15.7246 14.5 16.1667 14.5H27.8333C28.2754 14.5 28.6993 14.6756 29.0118 14.9882C29.3244 15.3007 29.5 15.7246 29.5 16.1667V24.5ZM18.6667 20.3333H18.675M22 20.3333H22.0083M25.3333 20.3333H25.3417"/></symbol>
   <symbol id="i-mail" viewBox="0 0 44 44"><path d="M16.1667 16.167H27.8333C28.7538 16.167 29.5 16.9132 29.5 17.8337V26.167C29.5 27.0875 28.7538 27.8337 27.8333 27.8337H16.1667C15.2462 27.8337 14.5 27.0875 14.5 26.167V17.8337C14.5 16.9132 15.2462 16.167 16.1667 16.167Z"/><path d="M14.5 17.833L22 22.833L29.5 17.833"/></symbol>
   <symbol id="i-prev" viewBox="0 0 44 44"><path stroke-width="2.25" d="M28.875 22H15.125M20.625 27.5L15.125 22L20.625 16.5"/></symbol>
   <symbol id="i-next" viewBox="0 0 44 44"><path stroke-width="2.25" d="M15.125 22H28.875M23.375 16.5L28.875 22L23.375 27.5"/></symbol>
@@ -40,7 +41,10 @@
     <a href="#custom-order" data-text="Custom Order">Custom Order</a>
     <a href="#about-me" data-text="About Me">About Me</a>
   </nav>
-  <a class="round phone" href="tel:+15879265935" aria-label="Call (587) 926-5935"><svg class="i"><use href="#i-phone"/></svg></a>
+  <div class="icons">
+    <a class="round" href="tel:+15879265935" aria-label="Call (587) 926-5935"><svg class="i"><use href="#i-phone"/></svg></a>
+    <a class="round" href="sms:+15879265935" aria-label="Text (587) 926-5935"><svg class="i"><use href="#i-text"/></svg></a>
+  </div>
   <button class="burger" id="open-nav" aria-label="Open the menu" aria-haspopup="dialog"><span></span><span></span><span></span></button>
 </header>
 
@@ -215,7 +219,10 @@
 <dialog class="nav" id="nav" aria-label="Menu" tabindex="-1">
   <div class="top">
     <a class="logo" href="#home" aria-label="Baking Memories, home"><img src="img/logo-name.svg" width="190" height="135" alt=""><img class="arch" src="img/logo-arch.svg" width="190" height="135" alt=""></a>
-    <a class="round phone" href="tel:+15879265935" aria-label="Call (587) 926-5935"><svg class="i"><use href="#i-phone"/></svg></a>
+    <div class="icons">
+      <a class="round" href="tel:+15879265935" aria-label="Call (587) 926-5935"><svg class="i"><use href="#i-phone"/></svg></a>
+      <a class="round" href="sms:+15879265935" aria-label="Text (587) 926-5935"><svg class="i"><use href="#i-text"/></svg></a>
+    </div>
     <button class="burger" id="close-nav" aria-label="Close the menu"><span></span><span></span><span></span></button>
   </div>
   <div class="go">
@@ -232,6 +239,6 @@
   </div>
 </dialog>
 
-<script src="demo.js?v=21ddc028"></script>
+<script src="demo.js?v=199c5d77"></script>
 </body>
 </html>

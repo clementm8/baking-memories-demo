@@ -343,16 +343,14 @@ figcaption { position: absolute; left: var(--label-in); bottom: var(--label-in);
 
 /* ---------- Home ---------- */
 
-.hero, .hello, .picks { display: flex; flex-direction: column; align-items: center; }
+.hero, .hello, .hello .words, .picks { display: flex; flex-direction: column; align-items: center; }
 .hero { gap: var(--space-24); }
 .hero > p { color: var(--dark); text-align: center; }
 .badge { display: none; }
 
-.hello { gap: var(--space-32); }
+.hello, .hello .words { gap: var(--space-32); }
 .hello figure { align-self: stretch; margin-inline: var(--out); }
 .hello figcaption, .item figcaption { left: var(--label-left); }
-.hello .words { display: contents; } /* on phones and tablets the photo comes between the title and the text */
-.hello h2 { order: -1; }
 .story { color: var(--ink-80); text-align: center; }
 .story p + p, .answer p + p { margin-top: 1.4em; } /* one empty line */
 .hello .story { max-width: var(--wide-story); }
@@ -618,7 +616,7 @@ nav [aria-current] { text-decoration: underline; text-decoration-thickness: .08e
   .item figure { width: var(--photo-item); }
   .item img { position: absolute; inset: 0; height: 100%; }
   .item .words { flex: 1; justify-content: space-between; padding: var(--space-24); }
-  .band { flex-direction: row; justify-content: space-between; }
+  .band { flex-direction: row; justify-content: center; gap: var(--space-40); }
 
   /* Cards with corners, inside the content */
   .post, .form, .sent { border-width: 1px; border-radius: var(--radius-xl); }
@@ -649,15 +647,16 @@ nav [aria-current] { text-decoration: underline; text-decoration-thickness: .08e
   [data-page=home] { --page-top: var(--space-24); }
   .hero .car { margin-top: var(--space-24); }
   .car:not(.one) figcaption { left: calc(var(--label-in) + var(--left)); opacity: 1; }
-  .hello { flex-direction: row; gap: var(--space-96); }
-  .hello .words { display: flex; flex: 1; flex-direction: column; align-items: flex-start; gap: var(--space-24); }
+  .hello { flex-flow: row wrap; gap: var(--title) var(--space-96); } /* the title on a row of its own, then the photo beside the text */
+  .hello h2 { width: 100%; }
+  .hello .words { flex: 1; align-items: flex-start; gap: var(--space-24); }
   .story { text-align: start; }
   .picks > .band { margin-top: var(--space-16); }
 
   .menu { gap: var(--space-64); }
   .item figcaption { padding-block: var(--space-8); }
   .item .words { padding: var(--space-40) var(--space-48); }
-  .band { justify-content: center; gap: var(--space-40); padding-block: var(--space-40); }
+  .band { padding-block: var(--space-40); }
   .buy, .form { --button: 3.25rem; --button-side: 1.75rem; --text-button: 1.125rem/1.5rem; } /* buttons in a card keep the smaller size */
 
   .faq button { padding: var(--space-24) var(--space-24) var(--space-24) var(--space-32); }

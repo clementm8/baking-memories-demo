@@ -575,9 +575,8 @@ nav [aria-current] { text-decoration: underline; text-decoration-thickness: .08e
      at the top of the page and only as tall as the logo needs after that. */
   header { position: sticky; top: calc(-1 * var(--tuck)); }
   html { scroll-padding-top: calc(var(--header) - 2 * var(--tuck)); }
-  .icons { order: -1; }
-  .burger { margin-left: calc(var(--round) + var(--space-12)); } /* the room that the second icon takes, so the logo stays in the middle */
-  .icons:has([hidden]) ~ .burger { margin-left: 0; }
+  .icons { order: -1; width: var(--round); } /* as wide as one button, so the logo stays in the middle. The second one stands beside it. */
+  @media (max-width: 17rem) { .top [href^="sms:"] { display: none; } } /* a phone zoomed in so far that it would lie on the logo. The open menu has it too. */
 
   .hero > p, .hero > .pair { order: 1; } /* the photos come before the text */
   .top, .hero { reading-flow: flex-visual; } /* the Tab key follows what is seen, in browsers that know this */
@@ -644,7 +643,6 @@ nav [aria-current] { text-decoration: underline; text-decoration-thickness: .08e
 /* ---------- Desktop ---------- */
 
 @media (min-width: 75rem) {
-  .top { gap: var(--space-40); }
   .links { gap: var(--space-48); }
 
   [data-page=home] { --page-top: var(--space-24); }

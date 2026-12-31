@@ -67,7 +67,7 @@
     ['cinnamon-bun-wide', 'Cinnamon bun on a plate with coloured dots', '“Christmas morning wouldn’t be the same without her cinnamon buns. They’ve become a tradition in our family that we look forward to every year.”', 'Patti', 'Cinnamon buns']
   ];
   for (const box of $$('[data-part=reviews]')) box.innerHTML = `
-    <h2>Reviews</h2>
+    <h2>Customer Reviews</h2>
     <ul class="quotes">${reviews.map(([picture, alt, quote, name, what]) => `
       <li class="card post">${photo(picture, alt)}<div class="words"><blockquote>${quote}</blockquote><div class="who"><img src="img/stars.svg" width="126" height="22" alt="Five stars"><b>${name}</b><small>${what}</small></div></div></li>`).join('')}
     </ul>

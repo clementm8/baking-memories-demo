@@ -160,9 +160,9 @@
     if (back) scrollTo({ top: scrolls.get(step()) || 0, behavior });
     else if (spots[name]) {
       // With more items in the form, the one just ordered can lie below the screen. Then the page goes to that item, not to the title.
-      // 7.5rem is the room for the header that sticks on phones and for the space above a title.
-      const spot = $(`[data-spot="${name}"]`), rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
-      const below = ordered && $('.box', ordered).getBoundingClientRect().bottom - spot.getBoundingClientRect().top + 7.5 * rem > innerHeight;
+      const spot = $(`[data-spot="${name}"]`), px = (e, name) => parseFloat(getComputedStyle(e)[name]);
+      const room = px(document.documentElement, 'scrollPaddingTop') + px(spot, 'scrollMarginTop'); // for the header and above the title
+      const below = ordered && $('.box', ordered).getBoundingClientRect().bottom - spot.getBoundingClientRect().top + room > innerHeight;
       (below ? ordered : spot).scrollIntoView({ behavior });
       (ordered || $('h2', spot)).focus({ preventScroll: true });
     } else {

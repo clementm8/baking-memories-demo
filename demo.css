@@ -102,7 +102,7 @@
 
   /* Header and logos */
   --header: 7.375rem;
-  --tuck: 1.3125rem;                                           /* what scrolls away above and below the logo, on phones */
+  --tuck: 1.3125rem;                                           /* what scrolls away above and below the logo */
   --logo: 7.9375rem;
   --logo-foot: 11.875rem;
   --logo-lift: -5.5%;                                          /* centres the name when the arched text is hidden */
@@ -170,6 +170,7 @@
     --under: var(--space-32);
 
     --header: 8.125rem;
+    --tuck: var(--space-24);
     --logo: 8.75rem;
     --logo-hero: 16.25rem;
     --logo-foot: 12.5rem;
@@ -219,6 +220,7 @@
     --intro: var(--space-24);
 
     --header: 8rem;
+    --tuck: 1.125rem;
     --logo: 10rem;
     --logo-hero: 18.75rem;
     --logo-foot: 15rem;
@@ -252,6 +254,7 @@ html {
   font-size: clamp(var(--smallest), 100vw / var(--frame) * 16, 100%);
   -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
   scrollbar-gutter: stable; /* the room for a scroll bar stays when the menu opens */
+  scroll-padding-top: calc(var(--header) - 2 * var(--tuck) + var(--space-16)); /* what a link or the Tab key leads to stops clear of the header */
 }
 body { background: var(--cream); color: var(--ink); font: 400 var(--text-body) var(--sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
 
@@ -282,7 +285,9 @@ a, button, label { -webkit-tap-highlight-color: transparent; touch-action: manip
 .top { display: flex; align-items: center; justify-content: space-between; height: var(--header); padding-inline: var(--side); background: var(--cream); }
 .links { display: none; }
 .icons { display: flex; flex: none; gap: var(--space-12); }
-header { position: relative; z-index: 5; }
+/* The header sticks. The top of it scrolls away first. Once it sticks, the same amount is cut off below, so it is drawn as designed
+   at the top of the page and only as tall as the logo needs after that. */
+header { position: sticky; top: calc(-1 * var(--tuck)); z-index: 5; }
 .top.stuck { clip-path: inset(0 0 var(--tuck)); }
 .top::after { content: ''; position: absolute; inset: auto 0 var(--tuck); height: 1px; background: var(--ink-12); opacity: 0; transition: opacity var(--quick); }
 .top.stuck::after { opacity: 1; }
@@ -416,7 +421,7 @@ blockquote { font: 600 var(--text-quote) var(--sans); color: var(--dark); text-w
 
 /* ---------- Forms ---------- */
 
-[data-spot] { scroll-margin-top: var(--space-32); }
+[data-spot] { scroll-margin-top: var(--space-16); }
 .ask, .done { display: flex; flex-direction: column; }
 .ask { gap: var(--space-48); }
 .done { gap: var(--space-16); }
@@ -446,7 +451,7 @@ textarea.box { height: var(--field-tall); padding-block: var(--space-16); resize
 
 /* Menu items in the order form. The item takes the room that the quantity leaves; without enough room they stand under each other. */
 .rows { gap: var(--space-24); }
-.row { display: flex; flex-wrap: wrap; gap: var(--space-16); scroll-margin-top: var(--space-24); }
+.row { display: flex; flex-wrap: wrap; gap: var(--space-16); scroll-margin-top: var(--space-8); }
 .row > .field { flex: 999 1 var(--least-item); }
 .qty { display: flex; flex: 1 1 var(--least-quantity); align-items: flex-end; gap: var(--space-12); }
 .qty .field, .qty .label { flex: 1; }
@@ -571,10 +576,6 @@ nav [aria-current] { text-decoration: underline; text-decoration-thickness: .08e
 /* ---------- Only on phones ---------- */
 
 @media not all and (min-width: 46rem) {
-  /* The header sticks. The top of it scrolls away first. Once it sticks, the same amount is cut off below, so it is drawn as designed
-     at the top of the page and only as tall as the logo needs after that. */
-  header { position: sticky; top: calc(-1 * var(--tuck)); }
-  html { scroll-padding-top: calc(var(--header) - 2 * var(--tuck)); }
   .icons { order: -1; width: var(--round); } /* as wide as one button, so the logo stays in the middle. The second one stands beside it. */
   @media (max-width: 17rem) { .top [href^="sms:"] { display: none; } } /* a phone zoomed in so far that it would lie on the logo. The open menu has it too. */
 
@@ -590,7 +591,7 @@ nav [aria-current] { text-decoration: underline; text-decoration-thickness: .08e
 /* ---------- Tablet ---------- */
 
 @media (min-width: 46rem) {
-  /* Header: three groups, the logo, the links and the two icons, with the same space between them. It scrolls away with the page. */
+  /* Header: three groups, the logo, the links and the two icons, with the same space between them. */
   .top { gap: var(--space-24); }
   .top .logo { translate: 0 var(--logo-lift); }
   .top .arch, .burger { display: none; }

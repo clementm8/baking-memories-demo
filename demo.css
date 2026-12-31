@@ -65,6 +65,7 @@
   --ease: cubic-bezier(.2, .8, .2, 1);
   --quick: .12s;
   --calm: .25s;
+  --show: 5s;                                                  /* how long the hero shows a photo */
 
   /* Text: size/line height */
   --sans: 'Google Sans Flex', 'Google Sans', system-ui, sans-serif;
@@ -345,6 +346,12 @@ figcaption { position: absolute; left: var(--label-in); bottom: var(--label-in);
 .arrows { display: flex; gap: var(--space-24); }
 .arrows .round { width: var(--arrow); height: var(--arrow); }
 :is(.arrows, .step) .round:active { background: var(--brick); color: var(--cream); }
+/* A row that moves by itself. The ring round the right arrow is its clock: when it is full, the next photo comes. It stands still
+   under the mouse, while the Tab key is on it, and out of sight. */
+@media (prefers-reduced-motion: no-preference) {
+  .auto .round:last-child::before { --turn: 0deg; content: ''; position: absolute; inset: calc(-1 * var(--space-8)); border-radius: inherit; padding: .1875rem; background: conic-gradient(var(--brick) var(--turn), var(--ink-12) 0); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); pointer-events: none; animation: turn var(--show) linear infinite; }
+  .auto:is(:hover, :has(:focus-visible), .away) .round:last-child::before { animation-play-state: paused; }
+}
 [data-car=hero]:empty { height: calc(var(--slide-tall) + var(--under) + var(--arrow)); } /* keeps the room free until the script has arrived */
 
 /* ---------- Home ---------- */
@@ -407,7 +414,7 @@ blockquote { font: 600 var(--text-quote) var(--sans); color: var(--dark); text-w
 
 /* ---------- Custom Order and About Me ---------- */
 
-.custom, .work, .galleries, .gallery, .about, .life { display: flex; flex-direction: column; }
+.custom, .work, .galleries, .gallery, .about, .life, .life .words { display: flex; flex-direction: column; }
 .custom { gap: var(--section); }
 .intro { display: flex; flex-direction: column; align-items: center; gap: var(--intro); text-align: center; }
 .intro .pair { margin-top: var(--intro); }
@@ -416,7 +423,7 @@ blockquote { font: 600 var(--text-quote) var(--sans); color: var(--dark); text-w
 .work { gap: var(--space-48); }
 .galleries { gap: var(--space-64); }
 .gallery { gap: var(--under); }
-.about, .life { gap: var(--space-64); }
+.about, .life, .life .words { gap: var(--space-64); }
 .about .story { margin-inline: max(-1 * var(--space-4), (100% - var(--wide-life)) / 2); } /* a touch wider than its column on phones, in the middle of a wide tablet */
 
 /* ---------- Forms ---------- */
@@ -651,7 +658,7 @@ nav [aria-current] { text-decoration: underline; text-decoration-thickness: .08e
   .car:not(.one) figcaption { left: calc(var(--label-in) + var(--left)); opacity: 1; }
   .hello { flex-flow: row wrap; gap: var(--title) var(--space-96); } /* the title on a row of its own, then the photo beside the text */
   .hello h2 { width: 100%; }
-  .hello .words { flex: 1; align-items: flex-start; gap: var(--space-24); }
+  .hello .words { flex: 1; align-items: flex-end; gap: var(--space-24); }
   .story { text-align: start; }
   .picks > .band { margin-top: var(--space-16); }
 
@@ -668,6 +675,9 @@ nav [aria-current] { text-decoration: underline; text-decoration-thickness: .08e
   .galleries { gap: var(--space-96); }
   .life { flex-direction: row; }
   .life > * { flex: 1; }
+  .life .words { gap: var(--space-24); } /* the buttons stand under the text and share its width */
+  .life .pair { flex-wrap: nowrap; }
+  .life .btn { flex: 1 1 50%; }
   .about .story { margin-inline: 0; }
   .car.one { align-self: flex-start; }
   .ask .intro + .form { margin-top: var(--space-16); }

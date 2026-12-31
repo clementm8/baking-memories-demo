@@ -95,6 +95,12 @@
     // current: the photo in the middle. target: the one an arrow is moving to. turned: the phone was just turned. looked: rest looked once already.
     // pad: a trackpad moved the row. again: the row may start for the target once more.
     let pitch = 0, current = first + start, target = null, held = false, turned = false, looked = false, pad = false, again = false, timer;
+    // The hero moves by itself. The ring round its right arrow is the clock (see demo.css), and it starts again when someone moves the row.
+    // A finger has no hover to stop it, so there the first swipe or tap on an arrow ends it.
+    const [prev, next] = $$('.arrows button', car);
+    const restart = () => { for (const a of next.getAnimations({ subtree: true })) if (a.animationName === 'turn') a.currentTime -= a.currentTime % a.effect.getComputedTiming().duration; };
+    const press = by => { restart(); go(by); };
+    const end = () => car.classList.remove('auto');
     const paint = () => { const x = track.scrollLeft / pitch; slides.forEach((s, i) => s.style.setProperty('--x', Math.max(-1, Math.min(1, i - x)).toFixed(3))); }; // -1 left, 0 middle, 1 right
     const place = i => { current = i; track.scrollLeft = i * pitch; paint(); };
     // The page is not told when fingers leave a trackpad. So a row that a trackpad left beside a photo gets a second longer, or it would jump under resting fingers.
@@ -125,14 +131,16 @@
       turned = looked = pad = false;
     };
 
-    track.addEventListener('scroll', () => { measure(); if (!pitch) return; if (!turned) current = Math.round(track.scrollLeft / pitch); looked = false; paint(); wait(); }, { passive: true });
+    track.addEventListener('scroll', () => { if (held) end(); measure(); if (!pitch) return; if (!turned) current = Math.round(track.scrollLeft / pitch); looked = false; paint(); wait(); }, { passive: true });
     track.addEventListener('touchstart', () => { held = true; target = null; turned = false; }, { passive: true });
-    for (const end of ['touchend', 'touchcancel']) track.addEventListener(end, e => { held = [...e.touches].some(t => track.contains(t.target)); wait(); }, { passive: true });
-    track.addEventListener('wheel', e => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { pad = true; target = null; } }, { passive: true });
-    track.addEventListener('keydown', e => { const by = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (by) { e.preventDefault(); go(by); } });
-    const [prev, next] = $$('.arrows button', car);
-    prev.addEventListener('click', () => go(-1));
-    next.addEventListener('click', () => go(1));
+    for (const up of ['touchend', 'touchcancel']) track.addEventListener(up, e => { held = [...e.touches].some(t => track.contains(t.target)); wait(); }, { passive: true });
+    track.addEventListener('wheel', e => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { pad = true; target = null; restart(); } }, { passive: true });
+    track.addEventListener('keydown', e => { const by = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (by) { e.preventDefault(); press(by); } });
+    prev.addEventListener('click', () => press(-1));
+    next.addEventListener('click', () => press(1));
+    next.addEventListener('animationiteration', () => { if (!held) go(1); });
+    $('.arrows', car).addEventListener('touchstart', end, { passive: true });
+    if (car.matches('.auto')) new IntersectionObserver(([seen]) => car.classList.toggle('away', !seen.isIntersecting), { threshold: .5 }).observe(track);
 
     const sizes = new ResizeObserver(measure);
     sizes.observe(track);

@@ -407,7 +407,7 @@ figcaption { position: absolute; left: var(--label-in); bottom: var(--label-in);
 /* Where it is tight, the first column breaks a line. Tighter still, as with very large text, the second one goes below it. */
 .what ul { flex-grow: 1; width: min-content; max-width: max-content; padding-left: var(--space-20); list-style: disc; }
 .what ul + ul { width: max-content; }
-.what p { text-wrap: pretty; }
+.what p, .faq button, .answer { text-wrap: pretty; }
 .what > div + p { margin-top: var(--space-8); } /* a note is not one of the things in the box */
 .buy { display: flex; align-items: center; justify-content: space-between; gap: var(--space-16); }
 .buy strong { font: 700 var(--text-price) var(--sans); color: var(--brick); }
@@ -724,7 +724,7 @@ nav [aria-current] { text-decoration: underline; text-decoration-thickness: .08e
   .about .story { margin-inline: 0; }
   .car.one { align-self: flex-start; }
   .ask .intro + .form { margin-top: var(--space-16); }
-  .finish { align-items: center; gap: var(--space-32); text-align: center; }
+  .finish { align-items: center; gap: var(--space-32); text-align: center; text-wrap: balance; }
 
   .foot { gap: var(--space-40); padding-block: var(--space-64) var(--space-48); }
   .reach { column-gap: var(--space-128); }

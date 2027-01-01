@@ -7,9 +7,11 @@
 :root {
   color-scheme: light;
 
-  /* 1rem is 16 pixels of the Figma screen. On a smaller screen it shrinks along, so the layout and the line breaks stay the same. */
+  /* 1rem is 16 pixels of the Figma screen. On a smaller screen it shrinks along, so the layout and the line breaks stay the same.
+     In a window between phone and tablet it grows a little. */
   --frame: 443;
   --smallest: 70%;
+  --largest: 112.5%;
 
   /* Colours */
   --cream: #FEFBF5;
@@ -56,7 +58,6 @@
   /* Shadows and the ring round what the keyboard is on */
   --shadow-label: 0 6px 18px -8px rgb(0 0 0 / .35);
   --shadow-button: inset 0 1px 0 rgb(255 255 255 / .35), inset 0 -2px 0 rgb(0 0 0 / .2), 0 1px 2px rgb(0 0 0 / .4);
-  --shadow-button-hover: var(--shadow-button), 0 12px 28px -6px rgb(174 51 43 / .75);
   --shadow-button-pressed: inset 0 2px 4px rgb(0 0 0 / .27);
   --ring: 0 0 0 2px var(--cream), 0 0 0 5px var(--dark);
 
@@ -69,8 +70,8 @@
   /* Text: size/line height */
   --sans: 'Google Sans Flex', 'Google Sans', system-ui, sans-serif;
   --script: Kalam, cursive;
-  --text-h1: 3rem/3.5rem;
-  --text-h1-home: 2.625rem/2.875rem;
+  --text-h1: 2.625rem/2.875rem;
+  --text-h1-home: var(--text-h1);
   --text-h2: 2rem/2.5rem;
   --text-h3: 1.625rem/2.125rem;
   --text-h4: 1.375rem/1.875rem;
@@ -150,9 +151,23 @@
   --wide-faq: none;
 }
 
+@media (max-height: 30rem) { :root { --largest: 100%; } } /* a phone on its side has no height to spare */
+
+@media (min-width: 36rem) { /* between phone and tablet, such as a folding phone: larger text beside photos that are as wide as the screen */
+  :root {
+    --text-body: 1.25rem/1.75rem;
+    --wide-story: 27rem;
+    --wide-custom: 22rem;
+    --wide-ask: 24.5rem;
+    --wide-got: 21rem;
+    --wide-call: 20rem;
+  }
+}
+
 @media (min-width: 46rem) {
   :root {
     --frame: 834;
+    --largest: 100%;
 
     --text-h1: 3.75rem/4.25rem;
     --text-h1-home: 4.5rem/4.75rem;
@@ -253,7 +268,7 @@
 [hidden] { display: none !important; }
 
 html {
-  font-size: clamp(var(--smallest), 100vw / var(--frame) * 16, 100%);
+  font-size: clamp(var(--smallest), 100vw / var(--frame) * 16, var(--largest));
   -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
   scrollbar-gutter: stable; /* the room for a scroll bar stays when the menu opens */
   scroll-padding-top: calc(var(--header) - 2 * var(--tuck) + var(--space-64)); /* what the Tab key leads to stops clear of the header, label included */
@@ -261,11 +276,11 @@ html {
 body { background: var(--cream); color: var(--ink); font: 400 var(--text-body) var(--sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
 
 h1, h2, h3 { color: var(--deep-brick); text-align: center; }
-h1 { font: 700 var(--text-h1) var(--script); }
+h1 { font: 600 var(--text-h1) var(--sans); letter-spacing: -.015em; }
 h2 { font: 600 var(--text-h2) var(--sans); }
 h3, .band h2 { font: 600 var(--text-h3) var(--sans); }
 .legend { font: 600 var(--text-h4) var(--sans); color: var(--dark); }
-h1, h2, h3, .legend, .buy strong, blockquote, .btn { letter-spacing: 0; }
+h2, h3, .legend, .buy strong, blockquote, .btn { letter-spacing: 0; }
 
 ul { list-style: none; }
 img { display: block; max-width: 100%; height: auto; }
@@ -353,10 +368,10 @@ figcaption { position: absolute; left: var(--label-in); bottom: var(--label-in);
 .arrows .round { width: var(--arrow); height: var(--arrow); }
 :is(.arrows, .step) .round:active { background: var(--brick); color: var(--cream); }
 /* A row that moves by itself. The ring round the right arrow is its clock: when it is full, the next photo comes. It stands still
-   under the mouse, while the Tab key is on it, and out of sight. */
+   while the mouse is on a photo or an arrow, while the Tab key is on the row, and out of sight. */
 @media (prefers-reduced-motion: no-preference) {
   .auto .round:last-child::before { --turn: 0deg; content: ''; position: absolute; inset: calc(-1 * var(--space-8)); border-radius: inherit; padding: .1875rem; background: conic-gradient(var(--brick) var(--turn), var(--ink-12) 0); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); pointer-events: none; animation: turn var(--show) linear infinite; }
-  .auto:is(:hover, :has(:focus-visible), .away) .round:last-child::before { animation-play-state: paused; }
+  .auto:is(.away, :has(figure:hover, .round:hover, :focus-visible)) .round:last-child::before { animation-play-state: paused; }
 }
 [data-car=hero]:empty { height: calc(var(--slide-tall) + var(--under) + var(--arrow)); } /* keeps the room free until the script has arrived */
 
@@ -365,7 +380,7 @@ figcaption { position: absolute; left: var(--label-in); bottom: var(--label-in);
 .hero, .hello, .hello .words, .picks { display: flex; flex-direction: column; align-items: center; }
 /* On phones and tablets one column: heading, photos, buttons, text. On wider screens the words stand beside the photos. */
 .hero { gap: var(--space-24); reading-flow: flex-visual; } /* the Tab key follows what is seen, in browsers that know this */
-.hero h1 { font: 600 var(--text-h1-home) var(--sans); letter-spacing: -.015em; }
+.hero h1 { font: 600 var(--text-h1-home) var(--sans); }
 .hero p { color: var(--dark); text-align: center; }
 .hero .pair, .hero p { order: 1; }
 .hero .car { margin-bottom: var(--space-8); }
@@ -405,7 +420,7 @@ figcaption { position: absolute; left: var(--label-in); bottom: var(--label-in);
 .post { display: flex; flex: 1 1 var(--least-post); flex-direction: column; border-width: 0 0 1px; border-radius: 0; overflow: hidden; }
 .post .words { display: flex; flex: 1; flex-direction: column; justify-content: space-between; gap: var(--space-24); padding: var(--space-32); }
 blockquote { font: 600 var(--text-quote) var(--sans); color: var(--dark); text-wrap: pretty; }
-.who { display: flex; flex-direction: column; align-items: flex-start; }
+.who { display: flex; flex-direction: column; align-items: flex-end; text-align: end; }
 .who img { width: var(--stars); margin-bottom: var(--space-12); }
 .who b { font: 700 var(--text-name) var(--script); letter-spacing: .01em; color: var(--deep-brick); }
 .who small { font: 400 var(--text-caption) var(--sans); color: var(--ink-80); }
@@ -719,7 +734,7 @@ nav [aria-current] { text-decoration: underline; text-decoration-thickness: .08e
   .btn, .icons a, .round, .faq .round, .pills label, .drop, .box, .add, nav a, .contact a, .call a, .burger span { --speed: var(--calm); transition: --from var(--speed), --to var(--speed), background-color var(--speed), color var(--speed), border-color var(--speed), box-shadow var(--speed), rotate var(--calm) var(--ease), opacity .1s; }
   :is(.btn, .icons a, .round, .pills label, .drop, .box, .add, nav a, .contact a, .call a):hover, :is(.add, .drop, .faq button, .contact a):hover .round { --speed: var(--quick); }
   .btn:active { transition: none; }
-  .btn.main:hover:not(:active, :focus-visible) { --from: var(--brick); --to: var(--deep-brick); box-shadow: var(--shadow-button-hover); }
+  .btn.main:hover:not(:active) { --from: var(--brick); --to: var(--deep-brick); }
   .btn.line:hover:not(:active) { color: var(--deep-brick); background: var(--blush); }
   .band .btn.line:hover:not(:active) { color: var(--deep-brick); background: var(--cream); border-color: var(--cream); }
   .round:hover:not([aria-disabled=true]), :is(.add, .drop, .faq button, .nav .contact a):hover .round { background: var(--brick); color: var(--cream); }

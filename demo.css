@@ -197,7 +197,7 @@
     --photo-jenn: 30rem;
     --wide-hero: 27rem;
     --photo-item: 22.5rem;
-    --item: 17.25rem;                                          /* as tall as the tallest menu card, so all are the same */
+    --item: 17rem;                                             /* as tall as the tallest menu card, so all are the same */
     --photo-post: 20rem;                                       /* highest photo on a review card */
     --least-post: 20rem;
     --label-left: var(--label-in);

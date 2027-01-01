@@ -13,7 +13,7 @@
   const items = [
     { photo: 'christmas-baking-gift-box', name: 'Gift Boxes', count: '12 items', home: true, price: '$22 per box', alt: 'Open gift box of assorted Christmas baking', list: ['2 shortbread', '2 thumbprints', '2 crescents', '2 butter tarts', '2 sugar cookies', '1 Nanaimo bar', '1 Turtle square'] },
     { photo: 'christmas-party-platter', name: 'Christmas Party Platter', count: '33 items', home: true, price: '$70 per box', alt: 'Wrapped platter of Christmas treats with a red ribbon', list: ['6 whipped shortbread', '6 thumbprints', '6 crescents', '6 butter tarts', '6 sugar cookies', '3 Turtle squares'] },
-    { photo: 'christmas-classics', name: 'Christmas Classics', count: 'Min. 12 items', price: '$12 per dozen', alt: 'Rows of shortbread, thumbprints and almond crescents', lead: 'Choose from', mix: ['Whipped shortbread', 'Thumbprints', 'Almond crescents'], note: 'Sold by the dozen. Mix and match any of the three.', dozen: 12 },
+    { photo: 'christmas-classics', name: 'Christmas Classics', price: '$12 per dozen', alt: 'Rows of shortbread, thumbprints and almond crescents', lead: 'Customize your box', list: ['12 Whipped shortbread', '12 Thumbprints', '12 Almond crescents'], mix: ['Whipped shortbread', 'Thumbprints', 'Almond crescents'], dozen: 12 },
     { photo: 'butter-tarts', name: 'Butter Tarts', count: '12 items', price: '$14 per box', alt: 'Trays of butter tarts', list: ['12 butter tarts'], note: 'Choose to add raisins or pecans, or&nbsp;both.', add: [['Add Raisin', 'Add Pecan'], ['Add Raisin and Pecan'], ['Plain']] },
     { photo: 'cinnamon-buns', name: 'Cinnamon Buns', count: '12 items', price: '$24 per box', alt: 'Trays of cinnamon buns beside a rolling pin', list: ['12 cinnamon buns', 'Cream cheese frosting'] },
     { photo: 'nanaimo-bar-wide', name: 'Nanaimo Bars', count: '12 items', price: '$12 per box', alt: 'Nanaimo bar held up close, showing its three layers', list: ['12 Nanaimo bars'] },
@@ -55,9 +55,9 @@
     const all = ul.dataset.items === 'menu', h = all ? 'h2' : 'h3'; // one level under the title Menu
     ul.innerHTML = items.filter(i => all || i.home).map(i => `
     <li class="item">
-      <figure>${photo(i.photo, i.alt)}<figcaption><${h}>${i.name} <span>(${i.count})</span></${h}></figcaption></figure>
+      <figure>${photo(i.photo, i.alt)}<figcaption><${h}>${i.name}${i.count ? ` <span>(${i.count})</span>` : ''}</${h}></figcaption></figure>
       <div class="words">
-        <div class="what"><p><strong>${i.lead || 'Includes'}:</strong></p><div>${lists(i.list || i.mix)}</div>${i.note ? `<p>${i.note}</p>` : ''}</div>
+        <div class="what"><p><strong>${i.lead || 'Includes'}:</strong></p><div>${lists(i.list)}</div>${i.note ? `<p>${i.note}</p>` : ''}</div>
         <div class="buy"><strong>${i.price}</strong><a class="btn line" href="#order-form" data-item="${i.name}" aria-label="Order ${i.name}">Order</a></div>
       </div>
     </li>`).join('');

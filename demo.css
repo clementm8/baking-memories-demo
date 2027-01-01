@@ -1,6 +1,6 @@
-/* Baking Memories. Phone first, then tablet (from 46rem) and desktop (from 75rem).
+/* Baking Memories. Phone first, then tablet (from 46rem), tablet on its side (from 64rem, only for the hero) and desktop (from 75rem).
    Colours, spaces, corners, text sizes and widths are tokens, with their values from Figma. A larger screen mostly gives the
-   same tokens other values, so the rules themselves hardly change. Rows and columns are flexbox. */
+   same tokens other values, so the rules themselves hardly change. Rows and columns are flexbox; only the hero with two columns is a grid. */
 
 /* ---------- Tokens ---------- */
 
@@ -174,13 +174,14 @@
     --tuck: var(--space-24);
     --logo: 8.75rem;
     --logo-foot: 12.5rem;
-    --button-pair: 13.75rem;
+    --button-pair: 14.25rem;                                   /* two of them are as wide as the photo of Jenn */
 
     --slide: 24rem;
     --slide-tall: var(--slide);
     --portrait: 35rem;
     --photo-most: none;
     --photo-jenn: 30rem;
+    --wide-hero: 27rem;
     --photo-item: 22.5rem;
     --item: 17rem;
     --photo-post: 20rem;                                       /* highest photo on a review card */
@@ -233,6 +234,7 @@
     --slide: 37.5rem;
     --portrait: 37.5rem;
     --photo-jenn: 35rem;
+    --wide-hero: var(--photo-jenn);                            /* the words end on the same line as the photo of Jenn below */
     --photo-item: 28rem;
     --item: 17.5rem;
     --label-pad: .625rem 1.25rem;
@@ -361,11 +363,10 @@ figcaption { position: absolute; left: var(--label-in); bottom: var(--label-in);
 /* ---------- Home ---------- */
 
 .hero, .hello, .hello .words, .picks { display: flex; flex-direction: column; align-items: center; }
-/* On phones and tablets one column: heading, photos, buttons, text. On desktop the words stand beside the photos. */
+/* On phones and tablets one column: heading, photos, buttons, text. On wider screens the words stand beside the photos. */
 .hero { gap: var(--space-24); reading-flow: flex-visual; } /* the Tab key follows what is seen, in browsers that know this */
 .hero h1 { font: 600 var(--text-h1-home) var(--sans); letter-spacing: -.015em; }
 .hero p { color: var(--dark); text-align: center; }
-.hero .words { display: contents; }
 .hero .pair, .hero p { order: 1; }
 .hero .car { margin-bottom: var(--space-8); }
 
@@ -591,7 +592,7 @@ nav [aria-current] { text-decoration: underline; text-decoration-thickness: .08e
 /* ---------- Only on phones ---------- */
 
 @media not all and (min-width: 46rem) {
-  .icons { order: -1; gap: var(--space-4); width: var(--round); margin-right: var(--space-8); } /* as wide as one button, so the logo stays in the middle. The second one stands beside it. */
+  .icons { order: -1; gap: var(--space-8); width: var(--round); margin-right: var(--space-8); } /* as wide as one button, so the logo stays in the middle. The second one stands beside it. */
   @media (max-width: 17rem) { .top [href^="sms:"] { display: none; } } /* a phone zoomed in so far that it would lie on the logo. The open menu has it too. */
 
   .top { reading-flow: flex-visual; }
@@ -608,14 +609,14 @@ nav [aria-current] { text-decoration: underline; text-decoration-thickness: .08e
   /* Header: three groups, the logo, the links and the two icons, with the same space between them. */
   .top { gap: var(--space-24); }
   .burger { display: none; }
-  .links { display: flex; gap: var(--space-16); font: 400 var(--text-nav) var(--sans); text-align: center; color: var(--dark); }
+  .links { display: flex; gap: var(--space-24); font: 400 var(--text-nav) var(--sans); text-align: center; color: var(--dark); }
   .links a { padding-block: var(--space-8); border-radius: var(--radius-sm); }
   .links [aria-current] { font-weight: 700; }
   .links a::after { content: attr(data-text); display: block; height: 0; visibility: hidden; font-weight: 700; } /* room for the bold version, so the links stay in place */
 
   /* Home */
   .hero p br { display: none; }
-  .hero .car { --slide: 28.5rem; --slide-tall: 30rem; margin-block: var(--space-24); }
+  .hero .car { --slide: var(--photo-jenn); --slide-tall: var(--photo-jenn); margin-block: var(--space-24); }
   .hello figure { align-self: center; width: var(--photo-jenn); }
   .hello img { border-radius: var(--radius-xl); }
 
@@ -652,6 +653,19 @@ nav [aria-current] { text-decoration: underline; text-decoration-thickness: .08e
   .legal { gap: var(--space-12); }
 }
 
+/* ---------- Tablet on its side, and desktop: the words of the hero beside its photos ---------- */
+
+@media (min-width: 64rem) {
+  .hero { display: grid; grid-template: auto auto 1fr / var(--wide-hero) 1fr; align-items: start; gap: var(--space-32) var(--space-48); }
+  .hero h1 { margin: calc(-1 * var(--space-12)) 0 var(--space-8) -.07em; text-align: start; } /* the letters start level with the photos, and on the edge of the buttons */
+  .hero h1 br { display: none; }
+  .hero p { text-align: start; }
+  .hero p br { display: inline; }
+  .hero .pair { --button-side: var(--space-16); flex-wrap: nowrap; gap: var(--space-16); }
+  .hero .btn { flex: 1 1 50%; }
+  .hero .car { --slide: 20rem; --slide-tall: 24.5rem; grid-area: 1 / 2 / -1; margin-block: 0; }
+}
+
 /* ---------- Desktop ---------- */
 
 @media (min-width: 75rem) {
@@ -659,14 +673,9 @@ nav [aria-current] { text-decoration: underline; text-decoration-thickness: .08e
   .stuck .logo:focus-visible::after { top: var(--space-24); }
 
   [data-page=home] { --page-top: var(--space-96); }
-  .hero { flex-direction: row; align-items: flex-start; gap: var(--space-48); }
-  .hero .words { display: flex; flex: none; flex-direction: column; gap: var(--space-40); width: var(--photo-jenn); } /* ends on the same line as Jenn’s photo below */
-  .hero h1 { margin-block: calc(-1 * var(--space-16)) var(--space-16); text-align: start; } /* the letters start level with the photos */
-  .hero p { text-align: start; }
-  .hero h1 br { display: none; }
-  .hero p br { display: inline; }
-  .hero .pair { --button-side: var(--space-16); gap: var(--space-16); }
-  .hero .car { --slide: 27.5rem; --slide-tall: 32rem; flex: 1; margin-block: 0; }
+  .hero { row-gap: var(--space-40); }
+  .hero h1 { margin-block: calc(-1 * var(--space-16)) var(--space-16); }
+  .hero .car { --slide: 27.5rem; --slide-tall: 32rem; }
   .hello { flex-flow: row wrap; gap: var(--title) var(--space-96); } /* the title on a row of its own, then the photo beside the text */
   .hello h2 { width: 100%; }
   .hello .words { flex: 1; align-items: flex-end; gap: var(--space-24); }
@@ -687,8 +696,8 @@ nav [aria-current] { text-decoration: underline; text-decoration-thickness: .08e
   .life { flex-direction: row; }
   .life > * { flex: 1; }
   .life .words { gap: var(--space-24); } /* the buttons stand under the text and share its width */
-  :is(.hero, .life) .pair { flex-wrap: nowrap; } /* two buttons share the width of the text */
-  :is(.hero, .life) .btn { flex: 1 1 50%; }
+  .life .pair { flex-wrap: nowrap; }
+  .life .btn { flex: 1 1 50%; }
   .about .story { margin-inline: 0; }
   .car.one { align-self: flex-start; }
   .ask .intro + .form { margin-top: var(--space-16); }

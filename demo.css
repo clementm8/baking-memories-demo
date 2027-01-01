@@ -221,7 +221,7 @@
     --intro: var(--space-24);
 
     --header: 10rem;
-    --tuck: 2.125rem;
+    --tuck: var(--space-32);
     --logo: 10.5rem;
     --logo-foot: 15rem;
     --button: 4rem;

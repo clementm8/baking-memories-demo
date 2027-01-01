@@ -66,7 +66,7 @@
 
   /* [photo, its description, review, name, what was ordered] */
   const reviews = [
-    ['sunset-wedding-cake-on-stand', 'Three-tier wedding cake in sunset colours', '“Jenn went above and beyond my expectations. She made a masterpiece that was beautiful and absolutely delicious for my wedding!”', 'Michelle', 'Wedding cake'],
+    ['sunset-wedding-cake-on-stand', 'Three-tier wedding cake in sunset colours', '“I had a vision of a sunset cake for my wedding, and Jenn went above and beyond my expectations. She made a masterpiece that was beautiful and absolutely delicious!”', 'Michelle', 'Wedding cake'],
     ['biscoff-cinnamon-buns', 'Tray of cinnamon buns with white icing and Biscoff drizzle', '“I ordered Biscoff Cinnamon buns from Jenn for a Christmas dinner and everyone loved them!!”', 'Clem', 'Biscoff cinnamon buns'],
     ['cinnamon-bun-wide', 'Cinnamon bun on a plate with coloured dots', '“Christmas morning wouldn’t be the same without her cinnamon buns. They’ve become a tradition in our family that we look forward to every year.”', 'Patti', 'Cinnamon buns']
   ];

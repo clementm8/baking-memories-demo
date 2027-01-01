@@ -9,16 +9,17 @@
 
   /* ---------- Content that shows in more than one place ---------- */
 
+  // list: what is in it. lead: the word above the list, if not "Includes". note: a line under it.
   const items = [
-    { photo: 'christmas-baking-gift-box', name: 'Gift Boxes', count: '12 items', home: true, price: '$22 per box', alt: 'Open gift box of assorted Christmas baking', text: '2 shortbread, 2 thumbprints, 2 crescents, 2 butter tarts, and 2 sugar&nbsp;cookies.<br>Plus 1 Nanaimo bar and 1 Turtle square.' },
-    { photo: 'christmas-party-platter', name: 'Christmas Party Platter', count: '33 items', home: true, price: '$70 per box', alt: 'Wrapped platter of Christmas treats with a red ribbon', text: '6 whipped shortbread, 6 thumbprints, 6 crescents, 6 butter tarts, and 6 sugar&nbsp;cookies.<br>Plus 3 Turtle squares.' },
-    { photo: 'christmas-classics', name: 'Christmas Classics', count: 'Min. 12 items', price: '$12 per dozen', alt: 'Rows of shortbread, thumbprints and almond crescents', text: 'Whipped shortbread, thumbprints, and almond crescents, by the dozen. Mix and match any of the three.', mix: ['Whipped shortbread', 'Thumbprints', 'Almond crescents'], dozen: 12 },
-    { photo: 'butter-tarts', name: 'Butter Tarts', count: '12 items', price: '$14 per box', alt: 'Trays of butter tarts', text: '12 Butter Tarts. Choose to add raisins or pecans, or&nbsp;both.', add: [['Add Raisin', 'Add Pecan'], ['Add Raisin and Pecan'], ['Plain']] },
-    { photo: 'cinnamon-buns', name: 'Cinnamon Buns', count: '12 items', price: '$24 per box', alt: 'Trays of cinnamon buns beside a rolling pin', text: '12 cinnamon buns with cream cheese&nbsp;frosting.' },
-    { photo: 'nanaimo-bar-wide', name: 'Nanaimo Bars', count: '12 items', price: '$12 per box', alt: 'Nanaimo bar held up close, showing its three layers', text: '12 Nanaimo bars.' },
-    { photo: 'turtle-squares', name: 'Turtle Squares', count: '12 items', price: '$12 per box', alt: 'Turtle square held up in front of a full tray', text: '12 Turtle squares. Gluten friendly&nbsp;available.' },
-    { photo: 'decorated-christmas-sugar-cookies', name: 'Decorated Sugar Cookies', count: '12 items', price: '$36 per box', alt: 'Christmas sugar cookies decorated by hand', text: '12 hand decorated cookies. Gluten friendly&nbsp;available.' },
-    { photo: 'cookie-decorating-kit-icing', name: 'Cookie Decorating Kit', count: '12 cookies', home: true, price: '$30 per box', alt: 'Bags of coloured icing on a counter', text: '12 plain cookies to decorate, with 3 bags of icing and sprinkles. Gluten friendly&nbsp;available.' }
+    { photo: 'christmas-baking-gift-box', name: 'Gift Boxes', count: '12 items', home: true, price: '$22 per box', alt: 'Open gift box of assorted Christmas baking', list: ['2 shortbread', '2 thumbprints', '2 crescents', '2 butter tarts', '2 sugar cookies', '1 Nanaimo bar', '1 Turtle square'] },
+    { photo: 'christmas-party-platter', name: 'Christmas Party Platter', count: '33 items', home: true, price: '$70 per box', alt: 'Wrapped platter of Christmas treats with a red ribbon', list: ['6 whipped shortbread', '6 thumbprints', '6 crescents', '6 butter tarts', '6 sugar cookies', '3 Turtle squares'] },
+    { photo: 'christmas-classics', name: 'Christmas Classics', count: 'Min. 12 items', price: '$12 per dozen', alt: 'Rows of shortbread, thumbprints and almond crescents', lead: 'Choose from', mix: ['Whipped shortbread', 'Thumbprints', 'Almond crescents'], note: 'By the dozen. Mix and match any of the three.', dozen: 12 },
+    { photo: 'butter-tarts', name: 'Butter Tarts', count: '12 items', price: '$14 per box', alt: 'Trays of butter tarts', list: ['12 butter tarts'], note: 'Choose to add raisins or pecans, or&nbsp;both.', add: [['Add Raisin', 'Add Pecan'], ['Add Raisin and Pecan'], ['Plain']] },
+    { photo: 'cinnamon-buns', name: 'Cinnamon Buns', count: '12 items', price: '$24 per box', alt: 'Trays of cinnamon buns beside a rolling pin', list: ['12 cinnamon buns', 'Cream cheese frosting'] },
+    { photo: 'nanaimo-bar-wide', name: 'Nanaimo Bars', count: '12 items', price: '$12 per box', alt: 'Nanaimo bar held up close, showing its three layers', list: ['12 Nanaimo bars'] },
+    { photo: 'turtle-squares', name: 'Turtle Squares', count: '12 items', price: '$12 per box', alt: 'Turtle square held up in front of a full tray', list: ['12 Turtle squares'], note: 'Gluten friendly available.' },
+    { photo: 'decorated-christmas-sugar-cookies', name: 'Decorated Sugar Cookies', count: '12 items', price: '$36 per box', alt: 'Christmas sugar cookies decorated by hand', list: ['12 hand decorated cookies'], note: 'Gluten friendly available.' },
+    { photo: 'cookie-decorating-kit-icing', name: 'Cookie Decorating Kit', count: '12 cookies', home: true, price: '$30 per box', alt: 'Bags of coloured icing on a counter', list: ['12 plain cookies to decorate', '3 bags of icing', 'Sprinkles'], note: 'Gluten friendly available.' }
   ];
 
   /* [question, then one entry per paragraph of the answer] */
@@ -48,13 +49,15 @@
     about: [['jenn-in-the-kitchen', 'Jenn in the kitchen, holding two big bags of dough', 'Baker/Owner'], ['jenn-and-her-mom', 'Jenn and her mom with boxes of baking', 'Christmas Market 2026, with my mom']]
   };
 
+  // Four things or more stand in two columns, read from top to bottom.
+  const lists = all => { const half = all.length > 3 ? Math.ceil(all.length / 2) : all.length; return [all.slice(0, half), all.slice(half)].filter(l => l.length).map(l => `<ul>${l.map(t => `<li>${t}</li>`).join('')}</ul>`).join(''); };
   for (const ul of $$('[data-items]')) {
     const all = ul.dataset.items === 'menu', h = all ? 'h2' : 'h3'; // one level under the title Menu
     ul.innerHTML = items.filter(i => all || i.home).map(i => `
     <li class="item">
       <figure>${photo(i.photo, i.alt)}<figcaption><${h}>${i.name} <span>(${i.count})</span></${h}></figcaption></figure>
       <div class="words">
-        <p>${i.text}</p>
+        <div class="what"><p><strong>${i.lead || 'Includes'}:</strong></p><div>${lists(i.list || i.mix)}</div>${i.note ? `<p>${i.note}</p>` : ''}</div>
         <div class="buy"><strong>${i.price}</strong><a class="btn line" href="#order-form" data-item="${i.name}" aria-label="Order ${i.name}">Order</a></div>
       </div>
     </li>`).join('');

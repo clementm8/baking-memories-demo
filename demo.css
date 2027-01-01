@@ -596,6 +596,7 @@ nav [aria-current] { text-decoration: underline; text-decoration-thickness: .08e
   @media (max-width: 17rem) { .top [href^="sms:"] { display: none; } } /* a phone zoomed in so far that it would lie on the logo. The open menu has it too. */
 
   .top { reading-flow: flex-visual; }
+  .hero h1 { margin-inline: calc(-1 * var(--space-16)); } /* stays on two lines next to a scroll bar too */
 
   /* The order form is the last thing on the Menu page and stands right on the footer */
   [data-page=menu] { padding-bottom: 0; }
@@ -616,7 +617,7 @@ nav [aria-current] { text-decoration: underline; text-decoration-thickness: .08e
 
   /* Home */
   .hero p br { display: none; }
-  .hero .car { --slide: var(--photo-jenn); --slide-tall: var(--photo-jenn); margin-block: var(--space-24); }
+  .hero .car { --slide: var(--photo-jenn); --slide-tall: min(var(--photo-jenn), 75vh); margin-block: var(--space-24); } /* 75vh: so a phone on its side shows a whole photo */
   .hello figure { align-self: center; width: var(--photo-jenn); }
   .hello img { border-radius: var(--radius-xl); }
 
@@ -738,9 +739,9 @@ nav [aria-current] { text-decoration: underline; text-decoration-thickness: .08e
   .date input::-webkit-calendar-picker-indicator { opacity: 0; }
 }
 
-@media (forced-colors: active) { .burger span { background: ButtonText; } .top::after { background: CanvasText; } } /* high contrast mode */
+@media (forced-colors: active) { .burger span { background: ButtonText; } .top::after { background: CanvasText; } .icons a { --dots: Canvas !important; } } /* high contrast mode */
 
-@media print { header { position: static; } .top.stuck { clip-path: none; } .top::after { display: none; } } /* on paper the header stands on the first page only */
+@media print { header { position: static; } .top.stuck { clip-path: none; } .top::after, .arrows { display: none; } } /* on paper the header stands on the first page only, and there is nothing to press */
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }

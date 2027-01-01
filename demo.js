@@ -73,7 +73,7 @@
   for (const box of $$('[data-part=reviews]')) box.innerHTML = `
     <h2>Customer Reviews</h2>
     <ul class="quotes">${reviews.map(([picture, alt, quote, name, what]) => `
-      <li class="card post">${photo(picture, alt)}<div class="words"><blockquote>${quote}</blockquote><div class="who"><img src="img/stars.svg" width="126" height="22" alt="Five stars"><b>${name}</b><small>${what}</small></div></div></li>`).join('')}
+      <li class="card post">${photo(picture, alt)}<div class="words"><blockquote>${quote}</blockquote><div class="who"><b>${name}</b><small>${what}</small><img src="img/stars.svg" width="126" height="22" alt="Five stars"></div></div></li>`).join('')}
     </ul>
     <a class="btn line" href="https://share.google/gN1J8Z1OR7b7aXRw3" target="_blank" rel="noopener">See my reviews on Google</a>`;
 

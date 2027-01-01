@@ -426,9 +426,9 @@ figcaption { position: absolute; left: var(--label-in); bottom: var(--label-in);
 .post .words { display: flex; flex: 1; flex-direction: column; justify-content: space-between; gap: var(--space-24); padding: var(--space-32); }
 blockquote { font: 600 var(--text-quote) var(--sans); color: var(--dark); text-wrap: pretty; }
 .who { display: flex; flex-direction: column; align-items: flex-end; text-align: end; }
-.who img { width: var(--stars); margin-bottom: var(--space-12); }
 .who b { font: 700 var(--text-name) var(--script); letter-spacing: .01em; color: var(--deep-brick); }
 .who small { font: 400 var(--text-caption) var(--sans); color: var(--ink-80); }
+.who img { width: var(--stars); margin-top: var(--space-8); }
 
 .faq ul { display: flex; flex-direction: column; gap: var(--space-12); width: 100%; max-width: var(--wide-faq); }
 .faq button { display: flex; align-items: center; justify-content: space-between; gap: var(--space-16); width: 100%; padding: var(--space-16) var(--space-16) var(--space-16) var(--space-20); border-radius: var(--radius-lg); text-align: start; --ring: inset 0 0 0 3px var(--dark); } /* the ring lies inside, clear of the answer */

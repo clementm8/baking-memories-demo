@@ -29,7 +29,8 @@
     ['Do you sell cake stands?', 'No, I do not sell cake stands. Every cake comes on a cake board, ready to serve.'],
     ['Can I send inspiration photos for my cake?', 'Yes, please do! Inspiration photos are welcome, and they help me create exactly what you are picturing. Send them with your order.'],
     ['Do you offer delivery, or is it pickup only?', 'Pickup in Edmonton is preferred, especially for Christmas baking.', 'Delivery is available at a cost for custom orders. I’ll share the price when I confirm your order. I also make one delivery trip to Calgary at Christmas.'],
-    ['What forms of payment do you accept?', 'Cash and e-transfer.']
+    ['What forms of payment do you accept?', 'Cash and e-transfer. Orders should be paid two days before pickup or delivery.'],
+    ['Do you require a deposit?', 'Deposits may only be required for custom orders. I’ll confirm this when I confirm your order.']
   ];
 
   /* [photo, description, label shown on the photo]. The second photo starts in the middle, as in the design. */

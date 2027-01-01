@@ -407,7 +407,6 @@ figcaption { position: absolute; left: var(--label-in); bottom: var(--label-in);
 /* Where it is tight, the first column breaks a line. Tighter still, as with very large text, the second one goes below it. */
 .what ul { flex-grow: 1; width: min-content; max-width: max-content; padding-left: var(--space-20); list-style: disc; }
 .what ul + ul { width: max-content; }
-.what li::marker { color: var(--brick); }
 .what p { text-wrap: pretty; }
 .what > div + p { margin-top: var(--space-8); } /* a note is not one of the things in the box */
 .buy { display: flex; align-items: center; justify-content: space-between; gap: var(--space-16); }

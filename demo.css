@@ -7,11 +7,10 @@
 :root {
   color-scheme: light;
 
-  /* 1rem is 16 pixels of the Figma screen. On a smaller screen it shrinks along, so the layout and the line breaks stay the same.
-     In a window between phone and tablet it grows a little. */
+  /* 1rem is 16 pixels of the Figma screen. On a smaller screen it shrinks along, so the layout and the line breaks stay the same. */
   --frame: 443;
   --smallest: 70%;
-  --largest: 112.5%;
+  --largest: 100%;
 
   /* Colours */
   --cream: #FEFBF5;
@@ -151,10 +150,12 @@
   --wide-faq: none;
 }
 
-@media (max-height: 30rem) { :root { --largest: 100%; } } /* a phone on its side has no height to spare */
-
-@media (min-width: 36rem) { /* between phone and tablet, such as a folding phone: larger text beside photos that are as wide as the screen */
+/* Between phone and tablet, such as a folding phone: everything a little larger, and the text a bit more, because the photos are as
+   wide as the screen. Not on a phone on its side, which has no height to spare. */
+@media (min-width: 36rem) and (min-height: 30rem) {
   :root {
+    --smallest: 112.5%;
+    --largest: 112.5%;
     --text-body: 1.25rem/1.75rem;
     --wide-story: 27rem;
     --wide-custom: 22rem;
@@ -167,6 +168,7 @@
 @media (min-width: 46rem) {
   :root {
     --frame: 834;
+    --smallest: 70%;
     --largest: 100%;
 
     --text-h1: 3.75rem/4.25rem;

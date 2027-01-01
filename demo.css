@@ -31,7 +31,6 @@
   --cream-82: rgb(254 251 245 / .82);
   --cream-22: rgb(254 251 245 / .22);
   --cream-14: rgb(254 251 245 / .14);
-  --cream-10: rgb(254 251 245 / .1);
 
   /* Spaces */
   --space-4: .25rem;
@@ -535,7 +534,7 @@ textarea.box { height: var(--field-tall); padding-block: var(--space-16); resize
 .foot .round { background: var(--cream-14); color: var(--cream); }
 .foot hr { align-self: stretch; height: 1px; border: 0; background: var(--cream-22); }
 .legal { display: flex; flex-direction: column; align-items: center; align-self: stretch; gap: var(--space-20); color: var(--cream-82); }
-.note { display: flex; align-items: center; align-self: stretch; gap: var(--space-12); padding: var(--space-12) var(--space-16); border-radius: var(--radius-lg); background: var(--cream-10); }
+.note { display: flex; align-items: center; gap: var(--space-8); }
 .note .i { flex: none; width: var(--space-20); height: var(--space-20); color: var(--cream); }
 
 /* Clem's credit, the same as on the Avenue Boxing Club site: a black bar with the photo and wordmark in a pill, and a light moving round its edge */
@@ -648,7 +647,6 @@ nav [aria-current] { text-decoration: underline; text-decoration-thickness: .08e
 
   .contact { gap: var(--space-24); }
   .legal { gap: var(--space-12); }
-  .note { align-self: center; }
 }
 
 /* ---------- Desktop ---------- */
@@ -691,7 +689,6 @@ nav [aria-current] { text-decoration: underline; text-decoration-thickness: .08e
   .reach { column-gap: var(--space-128); }
   .foot .legend { display: block; }
   .contact, .legal { gap: var(--space-20); }
-  .note { padding: 0; background: none; }
   .note .i { display: none; }
 }
 

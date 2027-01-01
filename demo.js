@@ -168,7 +168,7 @@
     if (back) scrollTo({ top: scrolls.get(step()) || 0, behavior });
     else if (spots[name]) {
       // With more items in the form, the one just ordered can lie below the screen. Then the page goes to that item, not to the title.
-      const spot = $(`[data-spot="${name}"]`), px = (e, name) => parseFloat(getComputedStyle(e)[name]);
+      const spot = $(`[data-spot="${name}"]`), px = (e, rule) => parseFloat(getComputedStyle(e)[rule]);
       const room = px(document.documentElement, 'scrollPaddingTop') + px(spot, 'scrollMarginTop'); // for the header and above the title
       const below = ordered && $('.box', ordered).getBoundingClientRect().bottom - spot.getBoundingClientRect().top + room > innerHeight;
       (below ? ordered : spot).scrollIntoView({ behavior });

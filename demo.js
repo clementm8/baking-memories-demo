@@ -24,7 +24,7 @@
 
   /* [question, then one entry per paragraph of the answer] */
   const questions = [
-    ['Do you accommodate allergies or dietary restrictions?', 'Yes! Just let me know about any allergies or things you do not like when you order, and I will swap them out for you. I also offer gluten friendly sugar cookies.'],
+    ['Can you use different ingredients if I have an allergy or preference?', 'Yes! Just let me know about any allergies or things you do not like when you order, and I will swap them out for you. I also offer gluten friendly sugar cookies.'],
     ['Is every order made fresh to order?', 'Yes, everything is baked fresh in my kitchen.', 'At Christmas I bake ahead and freeze for up to two weeks, and freezing is part of the process. Cakes, cupcakes, and cookies decorate better, and the icing sets better, when they have been chilled first.'],
     ['Do you sell cake stands?', 'No, I do not sell cake stands. Every cake comes on a cake board, ready to serve.'],
     ['Can I send inspiration photos for my cake?', 'Yes, please do! Inspiration photos are welcome, and they help me create exactly what you are picturing. Send them with your order.'],

@@ -70,7 +70,7 @@
   --sans: 'Google Sans Flex', 'Google Sans', system-ui, sans-serif;
   --script: Kalam, cursive;
   --text-h1: 3rem/3.5rem;
-  --text-h1-home: 2.375rem/2.75rem;
+  --text-h1-home: 2.625rem/2.875rem;
   --text-h2: 2rem/2.5rem;
   --text-h3: 1.625rem/2.125rem;
   --text-h4: 1.375rem/1.875rem;
@@ -112,6 +112,7 @@
   --button-side: 1.75rem;
   --button-pair: 17.0625rem;
   --round: 2.75rem;
+  --icon: 2.25rem;
   --arrow: 2.75rem;
   --toggle: 2rem;
   --field: 3.5rem;
@@ -154,7 +155,7 @@
     --frame: 834;
 
     --text-h1: 3.75rem/4.25rem;
-    --text-h1-home: var(--text-h1);
+    --text-h1-home: 4.5rem/4.75rem;
     --text-h2: 2.5rem/3rem;
     --text-h3: 1.75rem/2.25rem;
     --text-body: 1.375rem/1.875rem;
@@ -172,7 +173,6 @@
     --header: 8.125rem;
     --tuck: var(--space-24);
     --logo: 8.75rem;
-    --logo-hero: 16.25rem;
     --logo-foot: 12.5rem;
     --button-pair: 13.75rem;
 
@@ -203,6 +203,7 @@
     --smallest: 87.5%;
 
     --text-h1: 4.5rem/5rem;
+    --text-h1-home: 6rem/6.25rem;
     --text-h2: 3rem/3.5rem;
     --text-h3: 2rem/2.5rem;
     --text-h4: 1.5rem/2rem;
@@ -219,10 +220,9 @@
     --section: var(--space-128);
     --intro: var(--space-24);
 
-    --header: 8rem;
-    --tuck: 1.125rem;
-    --logo: 10rem;
-    --logo-hero: 18.75rem;
+    --header: 10rem;
+    --tuck: 2.125rem;
+    --logo: 10.5rem;
     --logo-foot: 15rem;
     --button: 4rem;
     --button-side: 2.25rem;
@@ -260,7 +260,6 @@ body { background: var(--cream); color: var(--ink); font: 400 var(--text-body) v
 
 h1, h2, h3 { color: var(--deep-brick); text-align: center; }
 h1 { font: 700 var(--text-h1) var(--script); }
-h1.long { font: 700 var(--text-h1-home) var(--script); }
 h2 { font: 600 var(--text-h2) var(--sans); }
 h3, .band h2 { font: 600 var(--text-h3) var(--sans); }
 .legend { font: 600 var(--text-h4) var(--sans); color: var(--dark); }
@@ -284,7 +283,10 @@ a, button, label { -webkit-tap-highlight-color: transparent; touch-action: manip
 
 .top { display: flex; align-items: center; justify-content: space-between; height: var(--header); padding-inline: var(--side); background: var(--cream); }
 .links { display: none; }
-.icons { display: flex; flex: none; gap: var(--space-12); }
+.icons { display: flex; flex: none; gap: var(--space-12); margin-inline: calc(-1 * var(--space-8)); } /* the icon stands on the edge of the content, not the room around it */
+.icons a { display: flex; flex: none; align-items: center; justify-content: center; width: var(--round); height: var(--round); --dots: var(--cream); border-radius: var(--radius-full); color: var(--brick); }
+.icons .i { width: var(--icon); height: var(--icon); fill: currentColor; }
+.icons a:active { --dots: var(--blush); color: var(--deep-brick); background: var(--blush); }
 /* The header sticks. The top of it scrolls away first. Once it sticks, the same amount is cut off below, so it is drawn as designed
    at the top of the page and only as tall as the logo needs after that. */
 header { position: sticky; top: calc(-1 * var(--tuck)); z-index: 5; }
@@ -359,9 +361,13 @@ figcaption { position: absolute; left: var(--label-in); bottom: var(--label-in);
 /* ---------- Home ---------- */
 
 .hero, .hello, .hello .words, .picks { display: flex; flex-direction: column; align-items: center; }
-.hero { gap: var(--space-24); }
-.hero > p { color: var(--dark); text-align: center; }
-.badge { display: none; }
+/* On phones and tablets one column: heading, photos, buttons, text. On desktop the words stand beside the photos. */
+.hero { gap: var(--space-24); reading-flow: flex-visual; } /* the Tab key follows what is seen, in browsers that know this */
+.hero h1 { font: 600 var(--text-h1-home) var(--sans); letter-spacing: -.015em; }
+.hero p { color: var(--dark); text-align: center; }
+.hero .words { display: contents; }
+.hero .pair, .hero p { order: 1; }
+.hero .car { margin-bottom: var(--space-8); }
 
 .hello, .hello .words { gap: var(--space-32); }
 .hello figure { align-self: stretch; margin-inline: var(--out); }
@@ -578,18 +584,17 @@ nav [aria-current] { text-decoration: underline; text-decoration-thickness: .08e
 .nav.shown { background: var(--cream); transition: background-color 0s .2s; } /* once the sheet is there, so Safari colours the edges of the screen to match */
 
 /* Tap areas stay about 44px when the design shrinks to a narrower phone */
-.top .round, .burger, .arrows .round, .qty .round, .step .round, .add, .contact a { position: relative; }
-:is(.top .round, .burger, .arrows .round, .qty .round, .step .round, .add, .contact a)::after { content: ''; position: absolute; inset: calc(-1 * var(--space-8)); }
+.icons a, .burger, .arrows .round, .qty .round, .step .round, .add, .contact a { position: relative; }
+:is(.icons a, .burger, .arrows .round, .qty .round, .step .round, .add, .contact a)::after { content: ''; position: absolute; inset: calc(-1 * var(--space-8)); }
 .thumb .round::after { content: ''; position: absolute; inset: calc(-1 * var(--space-12)); }
 
 /* ---------- Only on phones ---------- */
 
 @media not all and (min-width: 46rem) {
-  .icons { order: -1; width: var(--round); } /* as wide as one button, so the logo stays in the middle. The second one stands beside it. */
+  .icons { order: -1; gap: var(--space-4); width: var(--round); margin-right: var(--space-8); } /* as wide as one button, so the logo stays in the middle. The second one stands beside it. */
   @media (max-width: 17rem) { .top [href^="sms:"] { display: none; } } /* a phone zoomed in so far that it would lie on the logo. The open menu has it too. */
 
-  .hero > p, .hero > .pair { order: 1; } /* the photos come before the text */
-  .top, .hero { reading-flow: flex-visual; } /* the Tab key follows what is seen, in browsers that know this */
+  .top { reading-flow: flex-visual; }
 
   /* The order form is the last thing on the Menu page and stands right on the footer */
   [data-page=menu] { padding-bottom: 0; }
@@ -602,17 +607,15 @@ nav [aria-current] { text-decoration: underline; text-decoration-thickness: .08e
 @media (min-width: 46rem) {
   /* Header: three groups, the logo, the links and the two icons, with the same space between them. */
   .top { gap: var(--space-24); }
-  .top .logo { translate: 0 var(--logo-lift); }
-  .top .arch, .burger { display: none; }
+  .burger { display: none; }
   .links { display: flex; gap: var(--space-16); font: 400 var(--text-nav) var(--sans); text-align: center; color: var(--dark); }
   .links a { padding-block: var(--space-8); border-radius: var(--radius-sm); }
   .links [aria-current] { font-weight: 700; }
   .links a::after { content: attr(data-text); display: block; height: 0; visibility: hidden; font-weight: 700; } /* room for the bold version, so the links stay in place */
 
   /* Home */
-  .hero > p br { display: none; }
-  .badge { display: block; width: var(--logo-hero); }
-  .hero .car { margin-top: var(--space-16); }
+  .hero p br { display: none; }
+  .hero .car { --slide: 28.5rem; --slide-tall: 30rem; margin-block: var(--space-24); }
   .hello figure { align-self: center; width: var(--photo-jenn); }
   .hello img { border-radius: var(--radius-xl); }
 
@@ -655,9 +658,15 @@ nav [aria-current] { text-decoration: underline; text-decoration-thickness: .08e
   .links { gap: var(--space-48); }
   .stuck .logo:focus-visible::after { top: var(--space-24); }
 
-  [data-page=home] { --page-top: var(--space-24); }
-  .hero .car { margin-top: var(--space-24); }
-  .car:not(.one) figcaption { left: calc(var(--label-in) + var(--left)); opacity: 1; }
+  [data-page=home] { --page-top: var(--space-96); }
+  .hero { flex-direction: row; align-items: flex-start; gap: var(--space-48); }
+  .hero .words { display: flex; flex: none; flex-direction: column; gap: var(--space-40); width: var(--photo-jenn); } /* ends on the same line as Jenn’s photo below */
+  .hero h1 { margin-block: calc(-1 * var(--space-16)) var(--space-16); text-align: start; } /* the letters start level with the photos */
+  .hero p { text-align: start; }
+  .hero h1 br { display: none; }
+  .hero p br { display: inline; }
+  .hero .pair { --button-side: var(--space-16); gap: var(--space-16); }
+  .hero .car { --slide: 27.5rem; --slide-tall: 32rem; flex: 1; margin-block: 0; }
   .hello { flex-flow: row wrap; gap: var(--title) var(--space-96); } /* the title on a row of its own, then the photo beside the text */
   .hello h2 { width: 100%; }
   .hello .words { flex: 1; align-items: flex-end; gap: var(--space-24); }
@@ -678,8 +687,8 @@ nav [aria-current] { text-decoration: underline; text-decoration-thickness: .08e
   .life { flex-direction: row; }
   .life > * { flex: 1; }
   .life .words { gap: var(--space-24); } /* the buttons stand under the text and share its width */
-  .life .pair { flex-wrap: nowrap; }
-  .life .btn { flex: 1 1 50%; }
+  :is(.hero, .life) .pair { flex-wrap: nowrap; } /* two buttons share the width of the text */
+  :is(.hero, .life) .btn { flex: 1 1 50%; }
   .about .story { margin-inline: 0; }
   .car.one { align-self: flex-start; }
   .ask .intro + .form { margin-top: var(--space-16); }
@@ -697,13 +706,14 @@ nav [aria-current] { text-decoration: underline; text-decoration-thickness: .08e
 /* Everything that can be pressed answers, with the hover states of the Figma components. Only for a real pointer, so nothing stays lit
    after a tap on a phone. The way in is quick, the way out a little slower, and a press shows at once. */
 @media (hover: hover) {
-  .btn, .round, .faq .round, .pills label, .drop, .box, .add, nav a, .contact a, .call a, .burger span { --speed: var(--calm); transition: --from var(--speed), --to var(--speed), background-color var(--speed), color var(--speed), border-color var(--speed), box-shadow var(--speed), rotate var(--calm) var(--ease), opacity .1s; }
-  :is(.btn, .round, .pills label, .drop, .box, .add, nav a, .contact a, .call a):hover, :is(.add, .drop, .faq button, .contact a):hover .round { --speed: var(--quick); }
+  .btn, .icons a, .round, .faq .round, .pills label, .drop, .box, .add, nav a, .contact a, .call a, .burger span { --speed: var(--calm); transition: --from var(--speed), --to var(--speed), background-color var(--speed), color var(--speed), border-color var(--speed), box-shadow var(--speed), rotate var(--calm) var(--ease), opacity .1s; }
+  :is(.btn, .icons a, .round, .pills label, .drop, .box, .add, nav a, .contact a, .call a):hover, :is(.add, .drop, .faq button, .contact a):hover .round { --speed: var(--quick); }
   .btn:active { transition: none; }
   .btn.main:hover:not(:active, :focus-visible) { --from: var(--brick); --to: var(--deep-brick); box-shadow: var(--shadow-button-hover); }
   .btn.line:hover:not(:active) { color: var(--deep-brick); background: var(--blush); }
   .band .btn.line:hover:not(:active) { color: var(--deep-brick); background: var(--cream); border-color: var(--cream); }
   .round:hover:not([aria-disabled=true]), :is(.add, .drop, .faq button, .nav .contact a):hover .round { background: var(--brick); color: var(--cream); }
+  .icons a:hover { --dots: var(--blush); color: var(--deep-brick); background: var(--blush); }
   .foot .contact a:hover .round { background: var(--cream); color: var(--deep-brick); }
   .add:hover, .call a:hover { color: var(--deep-brick); }
   nav a:hover, .nav .contact a:hover { color: var(--brick); }

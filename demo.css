@@ -10,7 +10,6 @@
   /* 1rem is 16 pixels of the Figma screen. On a smaller screen it shrinks along, so the layout and the line breaks stay the same. */
   --frame: 443;
   --smallest: 70%;
-  --largest: 100%;
 
   /* Colours */
   --cream: #FEFBF5;
@@ -155,7 +154,6 @@
 @media (min-width: 36rem) and (min-height: 30rem) {
   :root {
     --smallest: 112.5%;
-    --largest: 112.5%;
     --text-body: 1.25rem/1.75rem;
     --wide-story: 27rem;
     --wide-custom: 22rem;
@@ -169,7 +167,6 @@
   :root {
     --frame: 834;
     --smallest: 70%;
-    --largest: 100%;
 
     --text-h1: 3.75rem/4.25rem;
     --text-h1-home: 4.5rem/4.75rem;
@@ -200,7 +197,7 @@
     --photo-jenn: 30rem;
     --wide-hero: 27rem;
     --photo-item: 22.5rem;
-    --item: 17rem;
+    --item: 17.25rem;                                          /* as tall as the tallest menu card, so all are the same */
     --photo-post: 20rem;                                       /* highest photo on a review card */
     --least-post: 20rem;
     --label-left: var(--label-in);
@@ -253,7 +250,7 @@
     --photo-jenn: 35rem;
     --wide-hero: var(--photo-jenn);                            /* the words end on the same line as the photo of Jenn below */
     --photo-item: 28rem;
-    --item: 17.5rem;
+    --item: 19.25rem;
     --label-pad: .625rem 1.25rem;
     --label-in: var(--space-20);
 
@@ -270,7 +267,7 @@
 [hidden] { display: none !important; }
 
 html {
-  font-size: clamp(var(--smallest), 100vw / var(--frame) * 16, var(--largest));
+  font-size: clamp(var(--smallest), 100vw / var(--frame) * 16, 100%);
   -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
   scrollbar-gutter: stable; /* the room for a scroll bar stays when the menu opens */
   scroll-padding-top: calc(var(--header) - 2 * var(--tuck) + var(--space-64)); /* what the Tab key leads to stops clear of the header, label included */
@@ -406,9 +403,10 @@ figcaption { position: absolute; left: var(--label-in); bottom: var(--label-in);
 .item :is(h2, h3) span { font: 400 var(--text-tag) var(--sans); color: var(--ink-85); white-space: nowrap; }
 .item .words { display: flex; flex-direction: column; gap: var(--space-16); padding: var(--space-24) var(--gutter) 0; }
 .what { display: flex; flex-direction: column; gap: var(--space-4); font: 400 var(--text-card) var(--sans); color: var(--ink-85); }
-.what > div { display: flex; gap: var(--space-16); }
-.what ul { padding-left: var(--space-20); list-style: disc; }
-.what ul + ul { flex: none; } /* where it is tight, only the first column breaks a line */
+.what > div { display: flex; flex-wrap: wrap; gap: 0 var(--space-16); }
+/* Where it is tight, the first column breaks a line. Tighter still, as with very large text, the second one goes below it. */
+.what ul { flex-grow: 1; width: min-content; max-width: max-content; padding-left: var(--space-20); list-style: disc; }
+.what ul + ul { width: max-content; }
 .what li::marker { color: var(--brick); }
 .what p { text-wrap: pretty; }
 .buy { display: flex; align-items: center; justify-content: space-between; gap: var(--space-16); }
@@ -679,6 +677,8 @@ nav [aria-current] { text-decoration: underline; text-decoration-thickness: .08e
 /* ---------- Tablet on its side, and desktop: the words of the hero beside its photos ---------- */
 
 @media (min-width: 64rem) {
+  .what > div { column-gap: var(--space-32); }
+
   .hero { display: grid; grid-template: auto auto 1fr / var(--wide-hero) 1fr; align-items: start; gap: var(--space-32) var(--space-48); }
   .hero h1 { margin: calc(-1 * var(--space-12)) 0 var(--space-8) -.07em; text-align: start; } /* the letters start level with the photos, and on the edge of the buttons */
   .hero h1 br { display: none; }

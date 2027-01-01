@@ -250,7 +250,7 @@
     --photo-jenn: 35rem;
     --wide-hero: var(--photo-jenn);                            /* the words end on the same line as the photo of Jenn below */
     --photo-item: 28rem;
-    --item: 19.25rem;
+    --item: 19.75rem;
     --label-pad: .625rem 1.25rem;
     --label-in: var(--space-20);
 
@@ -409,6 +409,7 @@ figcaption { position: absolute; left: var(--label-in); bottom: var(--label-in);
 .what ul + ul { width: max-content; }
 .what li::marker { color: var(--brick); }
 .what p { text-wrap: pretty; }
+.what > div + p { margin-top: var(--space-8); } /* a note is not one of the things in the box */
 .buy { display: flex; align-items: center; justify-content: space-between; gap: var(--space-16); }
 .buy strong { font: 700 var(--text-price) var(--sans); color: var(--brick); }
 
